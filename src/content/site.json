@@ -1,0 +1,369 @@
+{
+  "name": "Sylvester Arhin Mensah",
+  "headline": "I’m a Mathematical Sciences PhD student at Mississippi State University. My work spans data science, machine learning, and quantitative modeling.",
+  "description": "Sylvester Arhin Mensah is a Mathematical Sciences PhD student at Mississippi State University working in data science, machine learning and quantitative modeling.",
+  "intro": "I use data analysis, machine learning and applied mathematics to build models and test where their predictions break down.",
+  "availability": "Open to Summer 2027 roles",
+  "location": "Starkville, Mississippi",
+  "email": "mensahsylvesterarhin@gmail.com",
+  "github": "https://github.com/Governor6191",
+  "linkedin": "https://www.linkedin.com/in/mensah-sylvester-arhin-62a2b6242/",
+  "bio": [
+    "I’m a PhD student in Mathematical Sciences at Mississippi State University, focused on applied mathematics and statistics. I studied mathematics at Kwame Nkrumah University of Science and Technology in Kumasi, Ghana, where I first worked on routing problems.",
+    "I spend much of my time cleaning, joining and reshaping data in Python and SQL. With highway traffic, that meant turning millions of vehicle positions into a picture of how a traffic jam moves. With satellite radar, it meant lining up two different maps to see where a model missed flooding.",
+    "I’m especially interested in what an average score can hide. I look at errors by region, compare predicted probabilities with observed outcomes and use those differences to decide what to investigate next."
+  ],
+  "education": [
+    {
+      "title": "PhD in Mathematical Sciences",
+      "org": "Mississippi State University",
+      "dates": "Aug 2024 – May 2029 (expected)",
+      "text": "I focus on applied mathematics and statistics, with coursework in regression, numerical analysis, scientific computing, optimization and machine learning."
+    },
+    {
+      "title": "BSc in Mathematics",
+      "org": "Kwame Nkrumah University of Science and Technology",
+      "dates": "Aug 2023",
+      "text": "I studied stochastic and financial modeling, statistics, dynamical systems and scientific computing. My undergraduate thesis explored ambulance routing in Kumasi, Ghana."
+    }
+  ],
+  "experience": [
+    {
+      "title": "Graduate Teaching Assistant",
+      "org": "Mississippi State University",
+      "dates": "Aug 2024 – present",
+      "text": "I taught College Algebra to 45 students and tutored students individually. I also support mathematics labs, help students use computational tools and proctor assessments."
+    },
+    {
+      "title": "Advisor & Scholar Support",
+      "org": "Envision by WorldStrides",
+      "dates": "Jun – Aug 2025 and Jun – Aug 2026",
+      "text": "I guided middle school students through coding, robotics and engineering projects in the residential Explore STEM program and helped coordinate their daily schedules."
+    },
+    {
+      "title": "Junior Software Developer Intern",
+      "org": "Adepts Ghana Ltd",
+      "dates": "Jan – Aug 2024",
+      "text": "I helped build a biomedical sample referral system for a hospital management platform. I managed referral data in PostgreSQL and built web interfaces with HTML, CSS and JavaScript."
+    },
+    {
+      "title": "Teaching and Research Assistant",
+      "org": "Kwame Nkrumah University of Science and Technology",
+      "dates": "Nov 2023 – Aug 2024",
+      "text": "I analyzed research data for faculty, taught undergraduate tutorials and supervised a final-year thesis on optimizing biomedical sample referrals."
+    },
+    {
+      "title": "Customer Service Representative",
+      "org": "Leisure Qatar",
+      "dates": "Nov 2022 – Jan 2023",
+      "text": "I helped customers in Doha compare service options and worked through complaints with them."
+    },
+    {
+      "title": "Accounts and Administration Intern",
+      "org": "Index Advisory",
+      "dates": "Oct 2021 – Jan 2022",
+      "text": "I recorded transactions in Excel, prepared invoices from contract terms and updated client records in the customer database."
+    }
+  ],
+  "teaching": [
+    {
+      "title": "College Algebra and individual tutoring",
+      "org": "Mississippi State University",
+      "dates": "Aug 2024 – present",
+      "text": "I taught a College Algebra section of 45 students. The final class average was 73.5%. In one-on-one tutoring, I helped students trace an error back to a specific step and work through practice problems before exams."
+    },
+    {
+      "title": "Explore STEM",
+      "org": "Envision by WorldStrides",
+      "dates": "Jun – Aug 2025 and Jun – Aug 2026",
+      "text": "Over two summers, I helped middle school students write code, assemble and program robots, and test engineering designs. I also co-led small groups in forensic science and anatomy."
+    },
+    {
+      "title": "Numerical methods and thesis supervision",
+      "org": "Kwame Nkrumah University of Science and Technology",
+      "dates": "Nov 2023 – Aug 2024",
+      "text": "I led undergraduate tutorials in numerical analysis, differential equations and scientific computing. I also mentored a student through a thesis on sample transport, from generating data to checking the optimization model."
+    }
+  ],
+  "skills": [
+    {
+      "label": "Data analysis",
+      "items": ["Python", "SQL", "pandas", "NumPy", "PostgreSQL", "Excel", "Power BI"]
+    },
+    {
+      "label": "Quantitative modeling",
+      "items": ["Regression", "Optimization", "Numerical methods", "MATLAB", "Scientific computing"]
+    },
+    {
+      "label": "Machine learning",
+      "items": ["PyTorch", "scikit-learn", "OpenCV", "Classification", "Segmentation", "Model calibration"]
+    },
+    { "label": "Software and cloud", "items": ["JavaScript", "C", "Git", "GitHub Actions", "Docker", "AWS"] },
+    { "label": "Geospatial analysis", "items": ["QGIS", "Rasterio", "Google Earth Engine"] }
+  ],
+  "projects": [
+    {
+      "id": "sar-flood",
+      "title": "Mapping floods from radar",
+      "category": "Geospatial analysis",
+      "summary": "I trained a model to spot water in satellite images, then used an independent map of Hurricane Harvey to find the flooding it missed.",
+      "tags": ["Python", "PyTorch", "Rasterio", "Sentinel-1"],
+      "sections": [
+        {
+          "title": "Learning to recognize water",
+          "text": "I trained a U-Net with a ResNet-34 encoder on 3,759 Sentinel-1 radar scenes. Adding 3,507 automatically labeled scenes to 252 hand-labeled examples raised water-class intersection over union (IoU) from 0.64 to 0.67 on 105 hand-labeled test scenes. IoU measures how much the predicted and reference areas overlap."
+        },
+        {
+          "title": "Where the average hid a gap",
+          "text": "Across 11 test regions, the water-class F1 score ranged from 0.33 in Pakistan to 0.94 in Nigeria and Sri Lanka. I took the same model to Houston to see how it handled a storm outside the training data."
+        },
+        {
+          "title": "What changed in Houston",
+          "text": "I aligned the August 30, 2017 prediction with the Copernicus emergency map and removed permanent water from both. Flood-only IoU was 0.12. The two maps use different sensors and definitions of water. Flooded streets and vegetation can stay bright in radar images, while the model tended to pick out dark, open water. It caught only 8% of mapped flooding in built-up areas."
+        }
+      ],
+      "metrics": [
+        { "label": "Benchmark F1", "value": "0.80" },
+        { "label": "Benchmark IoU", "value": "0.67" },
+        { "label": "Harvey flood-only IoU", "value": "0.12" }
+      ],
+      "links": [
+        { "label": "Explore flood maps", "href": "/projects/flood-demo.html" },
+        { "label": "Source code", "href": "https://github.com/Governor6191/sar-flood-extent" },
+        {
+          "label": "Model weights",
+          "href": "https://huggingface.co/Governor6191/sar-flood-extent-unet-resnet34"
+        }
+      ]
+    },
+    {
+      "id": "tmc-math-hub",
+      "title": "TMC Math Hub",
+      "category": "Data organization",
+      "summary": "I built a course library for mathematics students at KNUST, bringing notes, practice questions and mock exams into one place.",
+      "tags": ["JavaScript", "JSON", "Education"],
+      "sections": [
+        {
+          "title": "Organizing four years of coursework",
+          "text": "A student looking for a calculus exercise knows the topic and the course. They may have no idea which folder holds the right file. I organized the academic board’s shared materials by year, semester, course and topic so students can follow the structure of their degree."
+        },
+        {
+          "title": "Keeping the catalog current",
+          "text": "A script reads the folder structure into a JSON catalog. I curate the topics and video links separately. The catalog contains 63 course entries, including courses listed under multiple final-year tracks."
+        },
+        {
+          "title": "From reading to practice",
+          "text": "Students can open a resource in the browser, work through practice questions and take mock exams without creating an account. The platform pairs these activities with course materials, including the first-year sequence."
+        }
+      ],
+      "metrics": [
+        { "label": "Years of study", "value": "4" },
+        { "label": "Semesters", "value": "8" },
+        { "label": "Course entries", "value": "63" }
+      ],
+      "links": [
+        { "label": "Open Math Hub", "href": "https://governor6191.github.io/tmc-math-hub/" },
+        { "label": "Source code", "href": "https://github.com/Governor6191/tmc-math-hub" }
+      ]
+    },
+    {
+      "id": "skin-lesion-uncertainty",
+      "title": "Skin lesion classification",
+      "category": "Machine learning",
+      "summary": "How often is a model right when it says it’s 90% confident? I compared three ways to estimate confidence on 450 held-out images.",
+      "tags": ["Model calibration", "PyTorch", "ISIC"],
+      "sections": [
+        {
+          "title": "Comparing confidence with accuracy",
+          "text": "I assembled 3,000 images from the ISIC Archive, split evenly between benign and malignant labels. I trained five ResNet-50 models with different random seeds, then compared a single model, repeated predictions with dropout and the average prediction of all five models."
+        },
+        {
+          "title": "What averaging changed",
+          "text": "On the test set, accuracy rose from 94.2% to 95.1% with the ensemble. The larger relative change was in expected calibration error, which fell from 0.027 to 0.017. This metric groups predictions by confidence and measures the average gap between confidence and accuracy, weighted by group size."
+        },
+        {
+          "title": "What the test leaves open",
+          "text": "The images came from a curated, balanced subset. Rulers, markings and lighting can give the model shortcuts. The experiment tests calibration on that sample and has no clinical validation for diagnosis."
+        }
+      ],
+      "metrics": [
+        { "label": "Test accuracy", "value": "95.1%" },
+        { "label": "Ensemble AUROC", "value": "0.993" },
+        { "label": "Calibration error", "value": "0.017" }
+      ],
+      "links": [
+        {
+          "label": "Research demo",
+          "href": "https://huggingface.co/spaces/Governor6191/isic-skin-lesion-uncertainty"
+        },
+        { "label": "Source code", "href": "https://github.com/Governor6191/medical-imaging-uncertainty" },
+        {
+          "label": "Model weights",
+          "href": "https://huggingface.co/Governor6191/isic-skin-lesion-uncertainty"
+        }
+      ]
+    },
+    {
+      "id": "brain-tumor-uncertainty",
+      "title": "Uncertainty in brain MRI",
+      "category": "Machine learning",
+      "summary": "I trained three models to outline tumor regions on MRI slices and mapped where the models disagreed about the boundary.",
+      "tags": ["Segmentation", "U-Net", "BraTS"],
+      "sections": [
+        {
+          "title": "From one label to a map",
+          "text": "I adapted the evaluation code from my skin lesion project to score predictions at each point in an MRI slice. Three U-Nets used four MRI sequences to label background and three tumor regions. Their average prediction gives the mask, and their disagreement gives an uncertainty map."
+        },
+        {
+          "title": "Keeping patients separate",
+          "text": "I split 368 BraTS 2020 cases by patient before training. Slices from the same person stayed together so the test could measure performance on unseen patients."
+        },
+        {
+          "title": "Reading the score",
+          "text": "Mean Dice overlap across the three tumor classes rose from 0.822 to 0.828, excluding background. Per-voxel expected calibration error fell from 0.0059 to 0.0044. The evaluation covers only 2D slices that contain tumors. It cannot establish screening performance on complete scans or support clinical diagnosis."
+        }
+      ],
+      "metrics": [
+        { "label": "Mean Dice", "value": "0.828" },
+        { "label": "Mean IoU", "value": "0.708" },
+        { "label": "Per-voxel ECE", "value": "0.0044" }
+      ],
+      "links": [
+        {
+          "label": "Research demo",
+          "href": "https://huggingface.co/spaces/Governor6191/brats-brain-tumor-uncertainty"
+        },
+        { "label": "Source code", "href": "https://github.com/Governor6191/medical-imaging-uncertainty" },
+        {
+          "label": "Model weights",
+          "href": "https://huggingface.co/Governor6191/brats-brain-tumor-uncertainty"
+        }
+      ]
+    },
+    {
+      "id": "sar-flood-aws",
+      "title": "A flood mapping API on AWS",
+      "category": "Cloud engineering",
+      "summary": "I deployed the radar model as an asynchronous service and checked whether the cloud and local versions returned the same map.",
+      "tags": ["SageMaker", "Lambda", "Docker", "AWS CDK"],
+      "sections": [
+        {
+          "title": "Letting a request finish in the background",
+          "text": "A radar image can take longer to process than an HTTP request allows. I built an API that accepts an image crop, returns a job ID and lets the caller check progress. Lambda calls SageMaker, DynamoDB tracks the job and S3 stores the raster mask and map polygons."
+        },
+        {
+          "title": "Checking the deployment",
+          "text": "For a crop from Hurricane Harvey, the API output matched the local prediction at every pixel. A separate full-scene comparison between the local container and the research pipeline showed 99.9985% agreement. Both checks measure reproducibility. Only a comparison with an independent reference can tell us how much flooding the model found."
+        },
+        {
+          "title": "Where time goes",
+          "text": "I tracked request volume, latency and errors in CloudWatch. On a Hurricane Harvey crop, the first SageMaker request after idle took 14.41 seconds. Three subsequent requests had a median round trip of 1.16 seconds. Processing full scenes through the API would require additional work."
+        }
+      ],
+      "metrics": [
+        { "label": "Crop agreement", "value": "100%" },
+        { "label": "Warm median", "value": "1.16 s" },
+        { "label": "Cold start", "value": "14.41 s" }
+      ],
+      "links": [
+        { "label": "Source code", "href": "https://github.com/Governor6191/sar-flood-extent-aws" },
+        {
+          "label": "Latency measurements",
+          "href": "https://github.com/Governor6191/sar-flood-extent-aws/blob/main/docs/latency_baseline.md"
+        },
+        { "label": "Explore flood maps", "href": "/projects/flood-demo.html" },
+        { "label": "Model evaluation", "href": "/projects/sar-flood/" }
+      ]
+    }
+  ],
+  "research": [
+    {
+      "id": "lwr",
+      "title": "Why traffic jams move backward",
+      "category": "Quantitative modeling",
+      "status": "Course paper · Spring 2026",
+      "summary": "Cars move forward while the back of a queue moves upstream. I used highway data to test how fast a simple traffic model predicts that wave will travel.",
+      "tags": ["Numerical analysis", "Regression", "Python"],
+      "sections": [
+        {
+          "title": "From individual cars to traffic flow",
+          "text": "For my MA 8213 course paper at Mississippi State, I grouped roughly three million vehicle observations from the NGSIM US-101 dataset into 50-meter stretches and 30-second intervals. That gave me estimates of speed, density and flow by lane."
+        },
+        {
+          "title": "Fitting a wave model",
+          "text": "I used linear regression to fit the Greenshields relationship between speed and density. I then solved the Lighthill–Whitham–Richards (LWR) conservation law with a Godunov finite-volume scheme. The model tracks how cars entering and leaving each stretch change its density."
+        },
+        {
+          "title": "Right direction, slower waves",
+          "text": "The four example shocks moved upstream at predicted speeds of 1.1 to 7.8 mph. I estimated 10 to 15 mph from the observed traffic patterns. The data covered mostly congested conditions, making free-flow speed difficult to estimate. The one-dimensional model also omits lane changes and merges."
+        }
+      ],
+      "metrics": [
+        { "label": "Observations", "value": "≈3M" },
+        { "label": "Fitted free-flow speed", "value": "34.7 mph" },
+        { "label": "Observed wave speed", "value": "10–15 mph" }
+      ],
+      "links": [{ "label": "Course paper (PDF)", "href": "/research/lwr/lwr-ma8213-report.pdf" }]
+    },
+    {
+      "id": "aco",
+      "title": "Ambulance routing in Kumasi",
+      "category": "Optimization",
+      "status": "Undergraduate thesis · 2023",
+      "summary": "I simulated how an ambulance could reach a hospital that meets a patient’s needs while keeping travel time short.",
+      "tags": ["Ant colony optimization", "Simulation", "Routing"],
+      "sections": [
+        {
+          "title": "Choosing a destination",
+          "text": "The nearest hospital may lack the facilities a patient needs. For my undergraduate thesis at KNUST, I modeled ambulance routing in Kumasi, Ghana, with patient urgency and hospital capability in mind."
+        },
+        {
+          "title": "How the search works",
+          "text": "I developed and simulated an ant colony optimization algorithm. Each simulated ant explores a route. Promising routes gain weight, which makes later searches more likely to follow them while still allowing alternatives."
+        },
+        {
+          "title": "Proposed extension",
+          "text": "A next step would be to compare the method with adaptive large neighborhood search and stochastic programming under the same demand scenarios. The comparison remains a proposal."
+        }
+      ],
+      "metrics": [],
+      "links": []
+    },
+    {
+      "id": "sample-referrals",
+      "title": "Routing biomedical samples",
+      "category": "Optimization",
+      "status": "Thesis supervision · 2024",
+      "summary": "I supervised a KNUST undergraduate who modeled how to route samples between facilities with the goal of reducing transport time.",
+      "tags": ["Python", "Greedy algorithms", "Integer programming"],
+      "sections": [
+        {
+          "title": "Comparing two approaches",
+          "text": "The student developed a greedy algorithm that makes one routing decision at a time and a mixed-integer quadratic programming model that considers decisions together."
+        },
+        {
+          "title": "My role",
+          "text": "I guided the student through the mathematical formulation, data generation and model validation as a teaching and research assistant at KNUST. The student completed the thesis in August 2024."
+        }
+      ],
+      "metrics": [],
+      "links": []
+    },
+    {
+      "id": "pca",
+      "title": "Principal component analysis",
+      "category": "Statistics",
+      "status": "Coauthored · Unpublished",
+      "summary": "I coauthored an unpublished research manuscript on principal component analysis (PCA).",
+      "tags": ["Multivariate statistics", "Linear algebra"],
+      "sections": [
+        {
+          "title": "The method",
+          "text": "PCA describes variation in a dataset through a set of perpendicular directions. The first direction captures the most variance. Each subsequent direction captures as much of the remaining variance as possible."
+        }
+      ],
+      "metrics": [],
+      "links": []
+    }
+  ]
+}

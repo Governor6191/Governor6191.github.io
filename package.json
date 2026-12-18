@@ -1,0 +1,13 @@
+{
+  "name": "sylvester-arhin-mensah",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node preview.mjs",
+    "test": "node verify.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

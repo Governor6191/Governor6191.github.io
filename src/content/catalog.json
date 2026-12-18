@@ -1,0 +1,117 @@
+{
+  "source": "https://github.com/Governor6191/tmc-math-hub/blob/main/data/catalog.json",
+  "generatedAt": "2026-06-11",
+  "terms": [
+    {
+      "year": 1,
+      "semester": 1,
+      "titles": [
+        "Biology for Mathematicians",
+        "Calculus I",
+        "Comm Skills I",
+        "Computing for Mathematics",
+        "Electricity & Magnetism",
+        "Logic & Set Theory",
+        "Physical Chemistry",
+        "Vectors and Mechanics"
+      ]
+    },
+    {
+      "year": 1,
+      "semester": 2,
+      "titles": [
+        "Calculus II",
+        "Computing for Mathematics II",
+        "Discrete Mathematics",
+        "Linear Algebra I",
+        "Statistics & Probability"
+      ]
+    },
+    {
+      "year": 2,
+      "semester": 1,
+      "titles": [
+        "Abstract Algebra I",
+        "Elements of Economics I",
+        "Linear Algebra II",
+        "Literature in English",
+        "Mathematical Methods I",
+        "Mathematical Programing",
+        "Real Analysis I",
+        "Statistics and Probability II"
+      ]
+    },
+    {
+      "year": 2,
+      "semester": 2,
+      "titles": [
+        "Abstract Algebra II",
+        "Differential Equation I",
+        "Elements of Economics II",
+        "French II",
+        "Literature in English II",
+        "Mathematical Methods II",
+        "Numerical Analysis I",
+        "Real Analysis II",
+        "Statistical Inference"
+      ]
+    },
+    {
+      "year": 3,
+      "semester": 1,
+      "titles": [
+        "Complex Analysis",
+        "Differencial Equation II",
+        "Numerical Analysis II",
+        "Regression Analysis",
+        "Theoretical Mechanics I",
+        "Topology I"
+      ]
+    },
+    {
+      "year": 3,
+      "semester": 2,
+      "titles": [
+        "Dynamical System",
+        "Fluid Dynamics",
+        "Numerical Analysis III",
+        "Partial Differential Eqn",
+        "Theoretical Mechanics II",
+        "Topology II"
+      ]
+    },
+    {
+      "year": 4,
+      "semester": 1,
+      "titles": [
+        "Algebraic Topology I",
+        "Geometry I",
+        "Integral Equation",
+        "Integral Equation",
+        "Integral Equation",
+        "Math Economics I",
+        "Mathematical Biology I",
+        "Number Theory I",
+        "Optimization I",
+        "Optimization I",
+        "Real Function I",
+        "Real Function I",
+        "Real Function I",
+        "Scientific Computing I",
+        "Stoc and Final Model I",
+        "Time Series Analysis I"
+      ]
+    },
+    {
+      "year": 4,
+      "semester": 2,
+      "titles": [
+        "Functional Analysis",
+        "Math Biology 2",
+        "Optimization 2",
+        "Real Function 2",
+        "Scientific Computing"
+      ]
+    }
+  ]
+}

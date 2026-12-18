@@ -1,839 +1,214 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Sylvester Arhin Mensah · PhD researcher · Applied math, ML, computer vision, scientific computing</title>
-<meta name="description" content="Sylvester Arhin Mensah. PhD researcher in Applied Mathematics &amp; Statistics at Mississippi State, working at the intersection of deep research and real implementation across applied math, machine learning, computer vision, and scientific computing." />
-<link rel="canonical" href="https://governor6191.github.io/" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sylvester Arhin Mensah — Data Science &amp; Applied Mathematics</title>
+<meta name="description" content="Sylvester Arhin Mensah is a Mathematical Sciences PhD student at Mississippi State University working in data science, machine learning and quantitative modeling.">
+<meta name="author" content="Sylvester Arhin Mensah">
+<link rel="canonical" href="https://governor6191.github.io/">
+<meta property="og:title" content="Sylvester Arhin Mensah — Data Science &amp; Applied Mathematics">
+<meta property="og:description" content="Sylvester Arhin Mensah is a Mathematical Sciences PhD student at Mississippi State University working in data science, machine learning and quantitative modeling.">
+<meta property="og:type" content="website">
+<meta property="og:image:alt" content="Sylvester Arhin Mensah, data science, machine learning and applied mathematics">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://governor6191.github.io/">
+<meta property="og:image" content="https://governor6191.github.io/og/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sylvester Arhin Mensah — Data Science &amp; Applied Mathematics">
+<meta name="twitter:description" content="Sylvester Arhin Mensah is a Mathematical Sciences PhD student at Mississippi State University working in data science, machine learning and quantitative modeling.">
+<meta name="twitter:image" content="https://governor6191.github.io/og/og-image.png">
+<meta name="theme-color" content="#060e20">
+<script src="/src/color.js"></script>
+<link rel="icon" href="/src/identity/mark.svg">
+<link rel="preload" as="font" href="/src/identity/manrope.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/design.css">
+<link rel="stylesheet" href="/src/pages.css">
+<link rel="stylesheet" href="/src/site.css">
 
-<!-- Open Graph + Twitter -->
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Sylvester Arhin Mensah" />
-<meta property="og:title" content="Sylvester Arhin Mensah · PhD researcher · Applied math, ML, computer vision, scientific computing" />
-<meta property="og:description" content="PhD researcher in Applied Mathematics &amp; Statistics at Mississippi State, working at the intersection of deep research and real implementation across applied math, machine learning, computer vision, and scientific computing." />
-<meta property="og:url" content="https://governor6191.github.io/" />
-<meta property="og:image" content="https://governor6191.github.io/og/og-image.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="720" />
-<meta property="og:image:type" content="image/png" />
-<meta property="og:image:alt" content="Sylvester Arhin Mensah. Mathematics for systems in motion. PhD · Mississippi State University." />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Sylvester Arhin Mensah · PhD researcher · Applied math, ML, computer vision, scientific computing" />
-<meta name="twitter:description" content="PhD researcher in Applied Mathematics &amp; Statistics at Mississippi State, working at the intersection of deep research and real implementation across applied math, machine learning, computer vision, and scientific computing." />
-<meta name="twitter:image" content="https://governor6191.github.io/og/og-image.png" />
-<meta name="twitter:image:alt" content="Sylvester Arhin Mensah. Mathematics for systems in motion. PhD · Mississippi State University." />
 
-<link rel="stylesheet" href="shared.css" />
-<style>
-  /* ============================================================
-     Home page. BRIGHT edition.
-     ============================================================ */
-
-  /* ===== HERO ===== */
-  .hero {
-    padding: 60px 0 40px;
-    position: relative;
-  }
-  .hero-top-row {
-    display: flex; justify-content: space-between; align-items: center;
-    gap: 24px;
-    margin-bottom: 32px;
-    flex-wrap: wrap;
-  }
-  .hero-status {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 8px 14px;
-    background: var(--accent-4);
-    color: var(--ink);
-    border: 1.5px solid var(--ink);
-    border-radius: 999px;
-    font-family: var(--mono); font-size: 12px;
-    font-weight: 600;
-    box-shadow: 2px 2px 0 var(--ink);
-  }
-  .hero-status .pulse-dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--bg);
-    animation: pulse 1.6s infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(0.8); }
-  }
-  .hero-locale {
-    font-family: var(--mono); font-size: 12px;
-    color: var(--ink-2);
-    text-transform: uppercase; letter-spacing: 0.14em;
-  }
-
-  .hero h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(72px, 12vw, 200px);
-    line-height: 0.86;
-    letter-spacing: -0.035em;
-    color: var(--ink);
-    margin-bottom: 32px;
-  }
-  .hero h1 .row { display: block; }
-  .hero h1 em.coral {
-    font-style: italic;
-    color: var(--accent-text);
-    position: relative;
-    display: inline-block;
-  }
-  .hero h1 em.coral::after {
-    content: '';
-    position: absolute;
-    left: 0; right: 0; bottom: 0.08em;
-    height: 0.15em;
-    background: var(--accent-3);
-    z-index: -1;
-  }
-  .hero h1 .stamp-blue {
-    background: var(--accent-2);
-    color: var(--ink);
-    padding: 0 0.18em;
-    font-style: italic;
-    transform: rotate(-1.5deg);
-    display: inline-block;
-  }
-  .hero h1 .stamp-yellow {
-    background: var(--accent-3);
-    color: var(--ink);
-    padding: 0 0.12em;
-    display: inline-block;
-  }
-
-  .hero-bottom-row {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 64px;
-    align-items: end;
-    padding-top: 24px;
-    border-top: 1.5px solid var(--ink);
-  }
-  .hero-bio {
-    color: var(--ink-2);
-    font-size: 17px;
-    line-height: 1.6;
-    max-width: 56ch;
-    padding-top: 16px;
-  }
-  .hero-bio b { color: var(--ink); font-weight: 500; }
-
-  .hero-actions {
-    display: flex; flex-wrap: wrap; gap: 12px;
-    padding-top: 16px;
-    align-items: center;
-  }
-
-  /* ===== "CURRENTLY WORKING ON" (replaces stats) ===== */
-  .now-doing {
-    margin-top: 96px;
-  }
-  .now-doing-head {
-    display: flex; justify-content: space-between; align-items: end;
-    margin-bottom: 32px;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-  .now-doing-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
-  .doing-card {
-    padding: 28px 24px 24px;
-    border: 1.5px solid var(--ink);
-    border-radius: 14px;
-    background: var(--bg-2);
-    box-shadow: 4px 4px 0 var(--ink);
-    transition: transform .2s, box-shadow .2s;
-    position: relative;
-    display: flex; flex-direction: column; gap: 14px;
-    color: inherit;
-  }
-  .doing-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
-  .doing-card::after {
-    content: '↗';
-    position: absolute;
-    top: 20px; right: 22px;
-    font-family: var(--mono);
-    font-size: 18px;
-    line-height: 1;
-    color: var(--ink);
-    opacity: 0.35;
-    transition: opacity .15s, transform .15s;
-    pointer-events: none;
-  }
-  .doing-card:hover::after { opacity: 1; transform: translate(2px, -2px); }
-  .doing-card:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
-  .doing-card:nth-child(1) { background: var(--accent); color: var(--ink); }
-  .doing-card:nth-child(2) { background: var(--accent-2); color: var(--ink); }
-  .doing-card:nth-child(3) { background: var(--bg-2); color: var(--ink); }
-
-  .doing-tag {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    align-self: flex-start;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(22,22,29,0.12);
-    border: 1px solid rgba(22,22,29,0.25);
-    color: var(--ink);
-  }
-  .doing-card:nth-child(3) .doing-tag { background: var(--accent-3); border-color: var(--ink); }
-  .doing-card h4 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 28px;
-    line-height: 1.1;
-    letter-spacing: -0.015em;
-  }
-  .doing-card p {
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--ink);
-    opacity: 0.85;
-  }
-  .doing-card .doing-meta {
-    margin-top: auto;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    padding-top: 12px;
-    border-top: 1px solid rgba(22,22,29,0.18);
-    color: var(--ink);
-  }
-
-  /* ===== FEATURED ===== */
-  .featured {
-    margin-top: 120px;
-  }
-  .section-head {
-    display: flex; justify-content: space-between; align-items: end;
-    margin-bottom: 40px;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-  .section-head .more-link {
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink);
-    border-bottom: 2px solid var(--accent);
-    padding-bottom: 2px;
-    transition: color .15s;
-  }
-  .section-head .more-link:hover { color: var(--accent-text); }
-
-  .featured-card {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    border: 1.5px solid var(--ink);
-    border-radius: 18px;
-    overflow: hidden;
-    background: var(--bg-2);
-    box-shadow: 6px 6px 0 var(--ink);
-  }
-  .featured-media {
-    position: relative;
-    background: var(--ink);
-    min-height: 340px;
-    overflow: hidden;
-  }
-  .featured-media .lwr-canvas {
-    position: absolute; inset: 0;
-  }
-  .featured-media .featured-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-  }
-  .featured-media .play-pill {
-    position: absolute; bottom: 24px; left: 24px;
-    background: var(--bg-2);
-    color: var(--ink);
-    border: 1.5px solid var(--ink);
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 600;
-    padding: 8px 14px 8px 8px;
-    border-radius: 999px;
-    display: inline-flex; align-items: center; gap: 10px;
-    box-shadow: 2px 2px 0 var(--ink);
-  }
-  .featured-media .play-pill .play {
-    width: 22px; height: 22px; border-radius: 50%;
-    background: var(--accent);
-    color: var(--ink);
-    display: grid; place-items: center;
-    font-size: 10px;
-  }
-  .featured-media .corner-tag {
-    position: absolute; top: 24px; right: 24px;
-    background: var(--accent-3);
-    color: var(--ink);
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    padding: 6px 12px;
-    border-radius: 999px;
-    border: 1.5px solid var(--ink);
-    box-shadow: 2px 2px 0 var(--ink);
-    transform: rotate(3deg);
-  }
-
-  .featured-body {
-    padding: 40px;
-    display: flex; flex-direction: column; gap: 20px;
-  }
-  .featured-body .tags { display: flex; gap: 8px; flex-wrap: wrap; }
-  .featured-body h2 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 38px;
-    line-height: 1.05;
-    letter-spacing: -0.015em;
-  }
-  .featured-body p {
-    color: var(--ink-2);
-    font-size: 15px;
-    line-height: 1.7;
-  }
-  .featured-body .meta-row {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    padding: 16px 0;
-    border-top: 1.5px solid var(--ink);
-    border-bottom: 1.5px solid var(--ink);
-  }
-  .featured-body .meta-row .mr-cell {
-    font-family: var(--mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--ink-3);
-  }
-  .featured-body .meta-row .mr-cell b {
-    display: block;
-    color: var(--ink);
-    font-weight: 600;
-    font-size: 14px;
-    text-transform: none;
-    letter-spacing: 0;
-    margin-top: 2px;
-  }
-
-  /* ===== NOW + PUBS SPLIT ===== */
-  .split {
-    margin-top: 120px;
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 40px;
-    align-items: start;
-  }
-
-  .now-card {
-    padding: 32px;
-    border: 1.5px solid var(--ink);
-    border-radius: 18px;
-    background: var(--accent-3);
-    box-shadow: 6px 6px 0 var(--ink);
-    color: var(--ink);
-  }
-  .now-head {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 8px;
-  }
-  .now-card .now-stamp {
-    font-family: var(--mono); font-size: 10px;
-    color: var(--ink-2); letter-spacing: 0.16em; text-transform: uppercase;
-    font-weight: 600;
-  }
-  .now-card .eyebrow { color: var(--accent-text); }
-  .now-card h3 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 32px;
-    line-height: 1.1;
-    margin-bottom: 24px;
-    margin-top: 8px;
-  }
-  .now-list { display: flex; flex-direction: column; gap: 0; }
-  .now-item {
-    display: grid; grid-template-columns: 56px 1fr; gap: 16px;
-    padding: 14px 0;
-    border-bottom: 1.5px solid var(--ink);
-    align-items: start;
-  }
-  .now-item:last-child { border-bottom: 0; }
-  .now-item .marker {
-    font-family: var(--mono); font-size: 11px;
-    font-weight: 700;
-    background: var(--ink);
-    color: var(--accent-3);
-    padding: 4px 8px;
-    border-radius: 4px;
-    text-align: center;
-    letter-spacing: 0.08em;
-  }
-  .now-item .body { font-size: 14px; line-height: 1.55; color: var(--ink); }
-  .now-item .body b { font-weight: 600; }
-
-  .pubs-preview h3 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 32px;
-    margin-bottom: 8px;
-    margin-top: 8px;
-  }
-  .pubs-preview > p {
-    color: var(--ink-2); margin-bottom: 28px; font-size: 14px;
-  }
-  .pub-row {
-    display: grid;
-    grid-template-columns: 64px 1fr auto;
-    gap: 20px;
-    padding: 18px 4px;
-    border-bottom: 1.5px solid var(--ink);
-    align-items: start;
-    transition: padding .15s, background .15s;
-    cursor: pointer;
-  }
-  .pub-row:hover { background: var(--accent-3); padding-left: 14px; padding-right: 14px; }
-  .pub-row:hover .pub-title { color: var(--ink); }
-  .pub-year {
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--accent-text);
-    padding-top: 2px;
-  }
-  .pub-title {
-    font-family: var(--serif);
-    font-size: 20px;
-    line-height: 1.25;
-    transition: color .2s;
-    margin-bottom: 6px;
-  }
-  .pub-venue {
-    font-family: var(--mono); font-size: 11px;
-    color: var(--ink-2);
-    text-transform: uppercase; letter-spacing: 0.1em;
-    font-weight: 500;
-  }
-  .pub-link {
-    font-family: var(--mono); font-size: 11px;
-    font-weight: 600;
-    color: var(--ink);
-    padding-top: 4px;
-    white-space: nowrap;
-  }
-
-  /* ===== FOCUS / EQUATION ===== */
-  .focus {
-    margin-top: 120px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
-  .focus .panel {
-    border: 1.5px solid var(--ink);
-    border-radius: 18px;
-    padding: 40px;
-    min-height: 320px;
-    display: flex; flex-direction: column; justify-content: space-between;
-    box-shadow: 6px 6px 0 var(--ink);
-    transition: transform .2s, box-shadow .2s;
-  }
-  .focus .panel:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
-  .focus .panel.equation {
-    background: var(--accent-2);
-    color: var(--ink);
-  }
-  .focus .panel.equation .eyebrow { color: var(--ink); }
-  .focus .panel.equation .eyebrow::before { background: var(--ink); }
-  .focus .panel.reading {
-    background: var(--bg-2);
-  }
-
-  .focus h4 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 32px;
-    line-height: 1.15;
-    margin-bottom: 16px;
-  }
-  .focus p {
-    font-size: 15px; line-height: 1.6;
-    max-width: 38ch;
-  }
-  .focus .equation .equation-display {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 56px;
-    line-height: 1.1;
-    margin: 16px 0;
-    letter-spacing: -0.01em;
-  }
-  .focus .equation-display sub { font-size: 0.5em; font-style: normal; font-family: var(--mono); opacity: 0.8; }
-  .focus .equation-display .op { color: var(--accent-3); }
-
-  .focus .links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
-  .focus .links a {
-    font-family: var(--mono); font-size: 12px;
-    font-weight: 600;
-    border-bottom: 2px solid currentColor;
-    padding-bottom: 2px;
-  }
-  .focus .panel.reading p b { color: var(--accent-text); }
-
-  /* ===== CLOSER ===== */
-  .closer {
-    margin-top: 140px;
-    background: var(--ink);
-    color: var(--bg);
-    padding: 96px 48px;
-    border-radius: 24px;
-    text-align: center;
-    border: 1.5px solid var(--ink);
-    box-shadow: 8px 8px 0 var(--accent);
-    position: relative;
-    overflow: hidden;
-  }
-  .closer::before {
-    content: '';
-    position: absolute;
-    width: 200px; height: 200px;
-    background: var(--accent);
-    border-radius: 50%;
-    top: -80px; left: -80px;
-    opacity: 0.4;
-    filter: blur(40px);
-  }
-  .closer::after {
-    content: '';
-    position: absolute;
-    width: 240px; height: 240px;
-    background: var(--accent-3);
-    border-radius: 50%;
-    bottom: -100px; right: -60px;
-    opacity: 0.35;
-    filter: blur(50px);
-  }
-  .closer .eyebrow {
-    color: var(--accent-3);
-    justify-content: center;
-    margin-bottom: 24px;
-    position: relative;
-  }
-  .closer .eyebrow::before { background: var(--accent-3); }
-  .closer h2 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(48px, 7vw, 96px);
-    line-height: 0.95;
-    letter-spacing: -0.025em;
-    margin-bottom: 24px;
-    max-width: 18ch;
-    margin-left: auto; margin-right: auto;
-    position: relative;
-  }
-  .closer h2 em {
-    color: var(--accent-3);
-    font-style: italic;
-    background: var(--accent);
-    padding: 0 0.15em;
-    display: inline-block;
-    transform: rotate(-1deg);
-  }
-  .closer p {
-    color: rgba(255,255,255,0.75);
-    font-size: 17px;
-    line-height: 1.6;
-    max-width: 48ch;
-    margin: 0 auto 40px;
-    position: relative;
-  }
-  .closer .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
-  .closer .btn { background: var(--bg-2); color: var(--ink); border-color: var(--bg); box-shadow: 3px 3px 0 var(--accent); }
-  .closer .btn.primary { background: var(--accent-3); color: var(--ink); border-color: var(--accent-3); }
-  .closer .btn:hover { box-shadow: 5px 5px 0 var(--accent); }
-
-  /* responsive */
-  @media (max-width: 980px) {
-    .hero-bottom-row { grid-template-columns: 1fr; gap: 24px; }
-    .now-doing-grid { grid-template-columns: 1fr; }
-    .featured-card { grid-template-columns: 1fr; }
-    .featured-media { min-height: 280px; }
-    .split { grid-template-columns: 1fr; }
-    .focus { grid-template-columns: 1fr; }
-  }
-</style>
+<link rel="stylesheet" href="/src/studio.css">
+<script type="module" src="/src/site.js"></script>
 </head>
 <body data-page="home">
-<div id="nav-mount"></div>
-
-<main class="wrap">
-
-  <!-- ============== HERO ============== -->
-  <section class="hero">
-    <div class="hero-top-row">
-      <div class="hero-status">
-        <span class="pulse-dot"></span>
-        Available · Summer '26 internships
-      </div>
-      <div class="hero-locale">Starkville, MS · CT</div>
-    </div>
-
-    <h1>
-      <span class="row">Mathematics</span>
-      <span class="row">for systems</span>
-      <span class="row">in <em class="coral">motion.</em></span>
-    </h1>
-
-    <div class="hero-bottom-row">
-      <p class="hero-bio">
-        Hi, I'm <b>Sylvester</b>. PhD researcher in Applied Mathematics &amp;
-        Statistics at <b>Mississippi State</b>, advised by Prof. Seongjai
-        Kim. I work at the intersection of deep research and real
-        implementation, across applied math, <b>machine learning</b>,
-        <b>computer vision</b>, and <b>data science</b>. The math is the
-        foundation; the projects are the evidence I can build what I study.
-        Right now that means a Godunov scheme for the <b>LWR</b>
-        conservation law on NGSIM trajectory data, an <b>ACO</b> extension
-        of my KNUST undergraduate thesis on ambulance routing through
-        Kumasi's hospital network, and ongoing image-processing work in
-        Prof. Kim's lab.
-      </p>
-      <div class="hero-actions">
-        <a class="btn primary" href="research.html">View research →</a>
-        <a class="btn yellow" href="cv/sylvester-arhin-mensah-cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
-        <a class="btn ghost" href="contact.html">Say hi</a>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- ============== CURRENTLY WORKING ON ============== -->
-  <section class="now-doing">
-    <div class="now-doing-head">
-      <div>
-        <div class="eyebrow" style="margin-bottom: 12px;">In progress</div>
-        <h2 class="section-title">Currently <em class="hl-yellow">working on.</em></h2>
-      </div>
-      <a class="more-link" href="research.html" style="font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--ink); border-bottom: 2px solid var(--accent); padding-bottom: 2px;">All research →</a>
-    </div>
-
-    <div class="now-doing-grid">
-      <a class="doing-card" href="/research/lwr/" aria-label="Read the full LWR research project">
-        <span class="doing-tag">Numerical PDE</span>
-        <h4>Shock waves &amp; the LWR model.</h4>
-        <p>
-          Solving the LWR scalar conservation law with a Godunov finite-volume
-          scheme and validating against vehicle trajectories from the NGSIM
-          US-101 dataset.
-        </p>
-        <div class="doing-meta">MA 8213 · Prof. Yarahmadian</div>
+<a class="skip-nav" href="#main">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap masthead-row" aria-label="Main">
+      <a class="masthead-brand" href="/" aria-label="Sylvester Arhin Mensah, home">
+        <img src="/src/identity/mark.svg" width="44" height="44" alt="">
+        <span>Sylvester A. Mensah</span>
       </a>
-      <a class="doing-card" href="/research/aco/" aria-label="See the ACO ambulance routing project">
-        <span class="doing-tag">Optimization</span>
-        <h4>ACO ambulance routing, extended.</h4>
-        <p>
-          Extending my KNUST thesis from a single-objective ACO router into a
-          multi-method comparison: ALNS, two-stage stochastic programming,
-          and a hybrid ACO+ML pipeline on the Kumasi road network.
-        </p>
-        <div class="doing-meta">Manuscript · drafting</div>
+
+      <details class="palette">
+       <summary aria-label="Color theme" title="Color theme"><i></i><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+       <div class="palette-list">
+        <strong>Color theme</strong>
+        <button type="button" data-mode="auto"><i></i>Auto</button>
+        <button type="button" data-mode="blue"><i></i>Deep blue</button>
+        <button type="button" data-mode="pearl"><i></i>Pearl white</button>
+        <small>Auto follows local time. The page brightens until noon, then fades to deep blue by evening.</small>
+       </div>
+      </details>
+      <a class="masthead-toggle" href="#primary-links" aria-label="Show navigation">
+        <span></span><span></span>
       </a>
-    </div>
-  </section>
-
-  <!-- ============== FEATURED PROJECT ============== -->
-  <section class="featured">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow" style="margin-bottom: 12px;">Featured project</div>
-        <h2 class="section-title">Reading floods <em class="hl-coral">from radar.</em></h2>
-      </div>
-      <a class="more-link" href="projects.html">All projects →</a>
-    </div>
-
-    <article class="featured-card">
-      <div class="featured-media">
-        <img class="featured-img"
-             src="assets/images/harvey_validation.png"
-             alt="Four-panel Hurricane Harvey validation over Houston: Sentinel-1 VV radar input, the model's predicted flood extent in red, the Copernicus EMS observed flood in blue, and the agreement map with permanent water removed."
-             width="1677" height="1374"
-             loading="lazy" />
-        <span class="corner-tag">shipped · 2026</span>
-      </div>
-      <div class="featured-body">
-        <div class="tags">
-          <span class="tag accent">Computer vision</span>
-          <span class="tag blue">Deep learning</span>
-          <span class="tag green">Shipped</span>
+      <button class="masthead-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-links">
+        <span></span><span></span>
+      </button>
+      <div id="primary-links">
+        <div class="masthead-links">
+          <a href="/" aria-current="page"><span>Home</span></a>
+          <a href="/projects.html"><span>Projects</span></a>
+          <a href="/research.html"><span>Research</span></a>
+          <a href="/teaching.html"><span>Teaching</span></a>
+          <a href="/about.html"><span>About</span></a>
         </div>
-        <h2>Sentinel-1 SAR flood-extent pipeline.</h2>
-        <p>
-          A U-Net with a ResNet-34 encoder reads Sentinel-1 radar imagery
-          and maps flood extent. Trained on the <b>Sen1Floods11</b>
-          benchmark, then validated on <b>Hurricane Harvey</b> over Houston,
-          a real US disaster the model never saw. Radar sees through cloud
-          and works at night, so it's the data source you can use while a
-          storm is still overhead.
-        </p>
-        <div class="meta-row">
-          <div class="mr-cell">Model<b>U-Net · ResNet-34</b></div>
-          <div class="mr-cell">Data<b>Sen1Floods11</b></div>
-          <div class="mr-cell">Benchmark<b>IoU 0.67 · F1 0.80</b></div>
-          <div class="mr-cell">Harvey 2017<b>flood-only IoU 0.12</b></div>
-        </div>
-        <div style="display: flex; gap: 12px; margin-top: 4px; flex-wrap: wrap;">
-          <a class="btn primary" href="projects.html#sar-flood">See the project →</a>
-          <a class="btn" href="https://github.com/Governor6191/sar-flood-extent" target="_blank" rel="noopener">Code (GitHub)</a>
-        </div>
+        <a class="masthead-contact btn" href="/contact.html">
+          <span>Get in touch</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
       </div>
-    </article>
-  </section>
+    </nav>
+  </header>
+<main id="main"><section class="scene">
+ <canvas class="field" aria-hidden="true"></canvas>
+ <div class="wrap hero">
+  <div class="intro">
+   <span class="status"><i></i>Open to Summer 2027 roles</span>
+   <h1 aria-label="Sylvester Arhin Mensah">Sylvester<br><span>Arhin Mensah</span></h1>
+   <p>I’m a Mathematical Sciences PhD student at Mississippi State University. My work spans data science, machine learning, and quantitative modeling.</p>
+   <div class="actions"><a class="btn primary" href="/projects.html">Explore my work<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><details class="cv-menu"><summary class="btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> <span>CV</span> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cv-list"><a href="/assets/cv/professional.pdf" download="Sylvester-Arhin-Mensah-Professional-CV.pdf"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 3H5v18h14V8zm0 0v5h5M9 12h6m-6 4h4"/></svg><span>Professional CV <small>PDF</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><a href="/assets/cv/academic.pdf" download="Sylvester-Arhin-Mensah-Academic-CV.pdf"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 3H5v18h14V8zm0 0v5h5M9 12h6m-6 4h4"/></svg><span>Academic CV <small>PDF</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div></details></div>
+   <div class="profile-links"><a class="social-icon" title="GitHub" aria-label="GitHub" href="https://github.com/Governor6191"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16">
+  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+</svg></a><a class="social-icon" title="LinkedIn" aria-label="LinkedIn" href="https://www.linkedin.com/in/mensah-sylvester-arhin-62a2b6242/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-linkedin" viewBox="0 0 16 16">
+  <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
+</svg></a><span></span><button type="button" class="open-lab text-link" aria-haspopup="dialog"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="-24 -24 48 48" fill="none" stroke="#53baff"><ellipse rx="21" ry="6" stroke-width="1.2" transform="rotate(-98)"/><ellipse rx="21" ry="6.25" stroke-width="1.2" transform="rotate(-85)"/><ellipse rx="21" ry="6.5" stroke-width="1.2" transform="rotate(-72)"/><ellipse rx="21" ry="6.75" stroke-width="1.2" transform="rotate(-59)"/><ellipse rx="21" ry="7" stroke-width="1.2" transform="rotate(-46)"/><ellipse rx="21" ry="7.25" stroke-width="1.2" transform="rotate(-33)"/><ellipse rx="21" ry="7.5" stroke-width="1.2" transform="rotate(-20)"/><ellipse rx="21" ry="7.75" stroke-width="1.2" transform="rotate(-7)"/><ellipse rx="21" ry="8" stroke-width="1.2" transform="rotate(6)"/></svg> Graph lab <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
+  </div>
+  <div class="visual">
+   <button type="button" class="portrait glass" aria-label="View full portrait of Sylvester Arhin Mensah" aria-haspopup="dialog"><img src="/assets/images/sylvester-arhin-mensah.jpg" alt="Sylvester Arhin Mensah" width="1024" height="1280"></button>
+   <div class="motion glass"><button class="wave-play circle" type="button" aria-label="Play waves"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 5v14l11-7Z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8.5 5.5v13m7-13v13"/></svg></button>
+   <label for="wave">Harmonic waves</label><input id="wave" aria-label="Wave frequency" type="range" min="0" max="100" value="40"></div>
+  </div>
+ </div></section>
+ <dialog id="photo" aria-label="Portrait of Sylvester Arhin Mensah"><img width="1024" height="1280" src="/assets/images/sylvester-arhin-mensah.jpg" alt="Sylvester Arhin Mensah"><button type="button" class="circle" aria-label="Close portrait"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></dialog>
+ <dialog id="lab" aria-labelledby="lab-title">
+    <div class="lab-head"><div><div class="eyebrow">Interactive mathematics</div><h2 id="lab-title">Graph lab</h2></div>
+    <button class="close-lab circle" aria-label="Close graph lab" autofocus><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+    <figure class="plot" aria-label="Interactive mathematical surfaces">
+  <div class="graph">
+   <canvas width="760" height="530" tabindex="0" role="img" aria-label="Three-dimensional function. Drag or use arrow keys to rotate. Home resets the view. Press Enter to examine each marker and Escape to clear."></canvas><output hidden></output>
+   <span aria-hidden="true" class="drag-hint"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5 6 8l3 3M6 8h7c11 0 12 9-1 9C3 17 0 13 4 10"/></svg> Drag to rotate</span>
+  </div>
+  <figcaption>
+   <button type="button" data-step="-1" aria-label="Previous surface"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+   <span data-label aria-live="polite">Gaussian landscape</span>
+   <button type="button" data-step="1" aria-label="Next surface"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+   <button type="button" data-play aria-label="Pause surface motion"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8.5 5.5v13m7-13v13"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 5v14l11-7Z"/></svg></button>
+  </figcaption>
+ </figure>
+    <div class="lab-notes"><p data-explain></p><small>Rotate with the arrow keys. Press Enter to inspect a marker and Home to reset.</small></div>
+ </dialog><section id="work" class="wrap block"><div class="section-head"><h2>Selected work</h2><a class="text-link" href="/projects.html">All projects<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><div class="works"><article id="sar-flood" class="work-item" data-entry="sar-flood">
 
-  <!-- ============== NOW + MANUSCRIPTS ============== -->
-  <section class="split">
-    <aside class="now-card">
-      <div class="now-head">
-        <div class="eyebrow">Where I am</div>
-        <span class="now-stamp">2nd-year PhD</span>
-      </div>
-      <h3>The shape of the year.</h3>
-      <ul class="now-list">
-        <li class="now-item">
-          <span class="marker">PHD</span>
-          <span class="body">Mississippi State, <b>Applied Math &amp; Statistics</b>. Advisor: Prof. Seongjai Kim.</span>
-        </li>
-        <li class="now-item">
-          <span class="marker">TA</span>
-          <span class="body">Graduate Teaching Assistant at the <b>MSU Math Domain</b>: one-on-one tutoring and lecture support.</span>
-        </li>
-        <li class="now-item">
-          <span class="marker">SU26</span>
-          <span class="body">Summer 2026: <b>Envision by WorldStrides</b>, residential STEM instructor (middle-school cohort).</span>
-        </li>
-        <li class="now-item">
-          <span class="marker">READ</span>
-          <span class="body">Bressan, <b>Hyperbolic Systems of Conservation Laws</b>. For the parts of LWR my scheme isn't quite getting right.</span>
-        </li>
-        <li class="now-item">
-          <span class="marker">CODE</span>
-          <span class="body"><a href="https://github.com/Governor6191" target="_blank" rel="noopener" style="font-family: var(--mono); background: var(--ink); color: var(--accent-3); padding: 2px 6px; border-radius: 3px; font-size: 13px;">github.com/Governor6191</a> · Python, MATLAB, QGIS.</span>
-        </li>
-      </ul>
-    </aside>
+  <a href="/projects/sar-flood/"><div aria-hidden="true" class="cover art-sar-flood"><svg viewBox="0 0 500 310" preserveAspectRatio="xMidYMid slice"><image href="/assets/images/flood-cover.jpg" width="500" height="310"/></svg></div>
+  <div class="eyebrow">Geospatial analysis</div>
+  <h3>Mapping floods from radar<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3></a>
+  <p>I trained a model to spot water in satellite images, then used an independent map of Hurricane Harvey to find the flooding it missed.</p>
+  <a class="text-link" href="/projects/flood-demo.html">Explore flood maps<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+ </article><article id="tmc-math-hub" class="work-item" data-entry="tmc-math-hub">
 
-    <div class="pubs-preview">
-      <div class="eyebrow" style="margin-bottom: 12px;">In preparation</div>
-      <h3>Manuscripts &amp; theses.</h3>
-      <p>One completed course-paper artifact, two manuscripts in active preparation, and the undergraduate thesis the ACO work extends. Drafts and code on request.</p>
-
-      <a class="pub-row" href="/research/lwr/" style="color: inherit;">
-        <span class="pub-year">2026</span>
-        <div>
-          <div class="pub-title">Shock-wave formation in traffic flow via the LWR conservation law.</div>
-          <div class="pub-venue">Course paper, MA 8213 · v1 complete · journal extension drafting</div>
-        </div>
-        <span class="pub-link">Read →</span>
-      </a>
-      <a class="pub-row" href="/research/aco/" style="color: inherit;">
-        <span class="pub-year">prep</span>
-        <div>
-          <div class="pub-title">Optimal routing of accident victims: ACO vs. ALNS vs. stochastic programming.</div>
-          <div class="pub-venue">Journal extension of KNUST thesis · drafting</div>
-        </div>
-        <span class="pub-link">Read →</span>
-      </a>
-      <div class="pub-row">
-        <span class="pub-year">prep</span>
-        <div>
-          <div class="pub-title">α-Test framework: extension and applications.</div>
-          <div class="pub-venue">With Prof. Seongjai Kim · two manuscripts in preparation</div>
-        </div>
-        <span class="pub-link">→</span>
-      </div>
-      <div class="pub-row">
-        <span class="pub-year">2023</span>
-        <div>
-          <div class="pub-title">Optimal Routing of Accident Victims Using Ant Colony Optimization.</div>
-          <div class="pub-venue">Undergraduate thesis · Department of Mathematics, KNUST</div>
-        </div>
-        <span class="pub-link">→</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============== FOCUS PANELS ============== -->
-  <section class="focus">
-    <div class="panel equation">
-      <div>
-        <div class="eyebrow" style="margin-bottom: 16px;">The equation</div>
-        <h4>The simplest equation that already knows about traffic jams.</h4>
-      </div>
-      <div class="equation-display">
-        ∂<sub>t</sub>ρ <span class="op">+</span> ∂<sub>x</sub>(ρ·v(ρ)) <span class="op">=</span> 0
-      </div>
-      <div class="links">
-        <a href="research.html#lwr">Why this one →</a>
-      </div>
-    </div>
-
-    <div class="panel reading">
-      <div>
-        <div class="eyebrow" style="margin-bottom: 16px;">Currently reading</div>
-        <h4>Bressan, <em style="font-style: italic;">Hyperbolic Systems of Conservation Laws.</em></h4>
-        <p style="margin-top: 16px; color: var(--ink-2);">
-          For the parts of LWR my numerical scheme keeps almost-but-not-quite
-          getting right. Working through the <b>front-tracking</b> proofs
-          for BV solutions.
-        </p>
-      </div>
-      <div class="links" style="margin-top: 24px;">
-        <a href="research.html">All projects →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============== CLOSER ============== -->
-  <section class="closer">
-    <div class="eyebrow">Open to collaboration</div>
-    <h2>Looking for Summer&nbsp;'26 <em>research &amp; industry roles.</em></h2>
-    <p>
-      Open to Summer&nbsp;2026 internships in applied ML, research
-      engineering, data science, and scientific computing. The fit I'm
-      best at: roles that want a researcher who also ships. Reach out
-      below.
-    </p>
-    <div class="actions">
-      <a class="btn primary" href="contact.html">Get in touch →</a>
-      <a class="btn" href="cv/sylvester-arhin-mensah-cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
-    </div>
-  </section>
-
-</main>
-
-<div id="foot-mount"></div>
-
-<script src="chrome.js"></script>
+  <a href="/projects/tmc-math-hub/"><div aria-hidden="true" class="cover art-tmc-math-hub"><svg viewBox="0 0 500 310" fill="none" preserveAspectRatio="xMidYMid slice"><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(0 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(5.625 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(11.25 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(16.875 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(22.5 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(28.125 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(33.75 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(39.375 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(45 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(50.625 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(56.25 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(61.875 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(67.5 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(73.125 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(78.75 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(84.375 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(90 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(95.625 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(101.25 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(106.875 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(112.5 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(118.125 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(123.75 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(129.375 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(135 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(140.625 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(146.25 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(151.875 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(157.5 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(163.125 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(168.75 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(174.375 250 155)" stroke="#c9ffec" stroke-width="1.6"/></svg></div>
+  <div class="eyebrow">Data organization</div>
+  <h3>TMC Math Hub<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3></a>
+  <p>I built a course library for mathematics students at KNUST, bringing notes, practice questions and mock exams into one place.</p>
+  <a class="text-link" href="/projects/tmc-math-hub/#catalog">Explore the catalog data<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+ </article><article id="brain-tumor-uncertainty" class="work-item" data-entry="brain-tumor-uncertainty">
+  <span id="brain-tumor" class="anchor"></span>
+  <a href="/projects/brain-tumor-uncertainty/"><div aria-hidden="true" class="cover art-brain-tumor-uncertainty"><svg viewBox="60 151 340 211"><image href="/assets/images/brats_uncertainty.png" width="1920" height="480" style="filter:brightness(.88) contrast(2.05)"/><image href="/assets/images/brats_uncertainty.png" width="1920" height="480" x="-1392" style="mix-blend-mode:screen;filter:saturate(2)"/></svg></div>
+  <div class="eyebrow">Machine learning</div>
+  <h3>Uncertainty in brain MRI<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3></a>
+  <p>I trained three models to outline tumor regions on MRI slices and mapped where the models disagreed about the boundary.</p>
+  <a class="text-link" href="/projects/brain-tumor-uncertainty/#compare">Compare models<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+ </article></div></section>
+ <section id="research" class="wrap block"><div class="section-head"><h2>Research</h2><a class="text-link" href="/research.html">All research<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><div class="works research-list"><article class="work-item research-card" id="lwr">
+ <a href="/research/lwr/"><div aria-hidden="true" class="cover art-lwr"><svg viewBox="0 0 500 310" fill="none" preserveAspectRatio="xMidYMid slice"><path d="M-150 380 Q-28 303 -5 247 T20 125 L225 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="-5" cy="247" r="5" fill="#ffbe79"/><circle cx="9" cy="206" r="3.4" fill="#fff"/><path d="M-130 380 Q-8 298 15 242 T40 120 L245 -200" stroke="#aaf8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="15" cy="242" r="5" fill="#ffbe79"/><circle cx="29" cy="201" r="3.4" fill="#fff"/><path d="M-110 380 Q12 293 35 237 T60 115 L265 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="35" cy="237" r="5" fill="#ffbe79"/><circle cx="49" cy="196" r="3.4" fill="#fff"/><path d="M-90 380 Q32 288 55 232 T80 110 L285 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="55" cy="232" r="5" fill="#ffbe79"/><circle cx="69" cy="191" r="3.4" fill="#fff"/><path d="M-70 380 Q52 283 75 227 T100 105 L305 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="75" cy="227" r="5" fill="#ffbe79"/><circle cx="89" cy="186" r="3.4" fill="#fff"/><path d="M-50 380 Q72 278 95 222 T120 100 L325 -200" stroke="#aaf8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="95" cy="222" r="5" fill="#ffbe79"/><circle cx="109" cy="181" r="3.4" fill="#fff"/><path d="M-30 380 Q92 273 115 217 T140 95 L345 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="115" cy="217" r="5" fill="#ffbe79"/><circle cx="129" cy="176" r="3.4" fill="#fff"/><path d="M-10 380 Q112 268 135 212 T160 90 L365 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="135" cy="212" r="5" fill="#ffbe79"/><circle cx="149" cy="171" r="3.4" fill="#fff"/><path d="M10 380 Q132 263 155 207 T180 85 L385 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="155" cy="207" r="5" fill="#ffbe79"/><circle cx="169" cy="166" r="3.4" fill="#fff"/><path d="M30 380 Q152 258 175 202 T200 80 L405 -200" stroke="#aaf8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="175" cy="202" r="5" fill="#ffbe79"/><circle cx="189" cy="161" r="3.4" fill="#fff"/><path d="M50 380 Q172 253 195 197 T220 75 L425 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="195" cy="197" r="5" fill="#ffbe79"/><circle cx="209" cy="156" r="3.4" fill="#fff"/><path d="M70 380 Q192 248 215 192 T240 70 L445 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="215" cy="192" r="5" fill="#ffbe79"/><circle cx="229" cy="151" r="3.4" fill="#fff"/><path d="M90 380 Q212 243 235 187 T260 65 L465 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="235" cy="187" r="5" fill="#ffbe79"/><circle cx="249" cy="146" r="3.4" fill="#fff"/><path d="M110 380 Q232 238 255 182 T280 60 L485 -200" stroke="#aaf8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="255" cy="182" r="5" fill="#ffbe79"/><circle cx="269" cy="141" r="3.4" fill="#fff"/><path d="M130 380 Q252 233 275 177 T300 55 L505 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="275" cy="177" r="5" fill="#ffbe79"/><circle cx="289" cy="136" r="3.4" fill="#fff"/><path d="M150 380 Q272 228 295 172 T320 50 L525 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="295" cy="172" r="5" fill="#ffbe79"/><circle cx="309" cy="131" r="3.4" fill="#fff"/><path d="M170 380 Q292 223 315 167 T340 45 L545 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="315" cy="167" r="5" fill="#ffbe79"/><circle cx="329" cy="126" r="3.4" fill="#fff"/><path d="M190 380 Q312 218 335 162 T360 40 L565 -200" stroke="#aaf8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="335" cy="162" r="5" fill="#ffbe79"/><circle cx="349" cy="121" r="3.4" fill="#fff"/><path d="M210 380 Q332 213 355 157 T380 35 L585 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="355" cy="157" r="5" fill="#ffbe79"/><circle cx="369" cy="116" r="3.4" fill="#fff"/><path d="M230 380 Q352 208 375 152 T400 30 L605 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="375" cy="152" r="5" fill="#ffbe79"/><circle cx="389" cy="111" r="3.4" fill="#fff"/><path d="M250 380 Q372 203 395 147 T420 25 L625 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="395" cy="147" r="5" fill="#ffbe79"/><circle cx="409" cy="106" r="3.4" fill="#fff"/><path d="M270 380 Q392 198 415 142 T440 20 L645 -200" stroke="#aaf8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="415" cy="142" r="5" fill="#ffbe79"/><circle cx="429" cy="101" r="3.4" fill="#fff"/><path d="M290 380 Q412 193 435 137 T460 15 L665 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="435" cy="137" r="5" fill="#ffbe79"/><circle cx="449" cy="96" r="3.4" fill="#fff"/><path d="M310 380 Q432 188 455 132 T480 10 L685 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="455" cy="132" r="5" fill="#ffbe79"/><circle cx="469" cy="91" r="3.4" fill="#fff"/><path d="M330 380 Q452 183 475 127 T500 5 L705 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="475" cy="127" r="5" fill="#ffbe79"/><circle cx="489" cy="86" r="3.4" fill="#fff"/><path d="M350 380 Q472 178 495 122 T520 0 L725 -200" stroke="#aaf8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="495" cy="122" r="5" fill="#ffbe79"/><circle cx="509" cy="81" r="3.4" fill="#fff"/><path d="M370 380 Q492 173 515 117 T540 -5 L745 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="515" cy="117" r="5" fill="#ffbe79"/><circle cx="529" cy="76" r="3.4" fill="#fff"/><path d="M390 380 Q512 168 535 112 T560 -10 L765 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="535" cy="112" r="5" fill="#ffbe79"/><circle cx="549" cy="71" r="3.4" fill="#fff"/><path d="M410 380 Q532 163 555 107 T580 -15 L785 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="555" cy="107" r="5" fill="#ffbe79"/><circle cx="569" cy="66" r="3.4" fill="#fff"/><path d="M430 380 Q552 158 575 102 T600 -20 L805 -200" stroke="#aaf8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="575" cy="102" r="5" fill="#ffbe79"/><circle cx="589" cy="61" r="3.4" fill="#fff"/><path d="M450 380 Q572 153 595 97 T620 -25 L825 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="595" cy="97" r="5" fill="#ffbe79"/><circle cx="609" cy="56" r="3.4" fill="#fff"/><path d="M470 380 Q592 148 615 92 T640 -30 L845 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="615" cy="92" r="5" fill="#ffbe79"/><circle cx="629" cy="51" r="3.4" fill="#fff"/><path d="M490 380 Q612 143 635 87 T660 -35 L865 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="635" cy="87" r="5" fill="#ffbe79"/><circle cx="649" cy="46" r="3.4" fill="#fff"/><path d="M510 380 Q632 138 655 82 T680 -40 L885 -200" stroke="#aaf8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="655" cy="82" r="5" fill="#ffbe79"/><circle cx="669" cy="41" r="3.4" fill="#fff"/><path d="M530 380 Q652 133 675 77 T700 -45 L905 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="675" cy="77" r="5" fill="#ffbe79"/><circle cx="689" cy="36" r="3.4" fill="#fff"/><path d="M550 380 Q672 128 695 72 T720 -50 L925 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="695" cy="72" r="5" fill="#ffbe79"/><circle cx="709" cy="31" r="3.4" fill="#fff"/><path d="M570 380 Q692 123 715 67 T740 -55 L945 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="715" cy="67" r="5" fill="#ffbe79"/><circle cx="729" cy="26" r="3.4" fill="#fff"/><path d="M590 380 Q712 118 735 62 T760 -60 L965 -200" stroke="#aaf8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="735" cy="62" r="5" fill="#ffbe79"/><circle cx="749" cy="21" r="3.4" fill="#fff"/><path d="M610 380 Q732 113 755 57 T780 -65 L985 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="755" cy="57" r="5" fill="#ffbe79"/><circle cx="769" cy="16" r="3.4" fill="#fff"/><path d="M630 380 Q752 108 775 52 T800 -70 L1005 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="775" cy="52" r="5" fill="#ffbe79"/><circle cx="789" cy="11" r="3.4" fill="#fff"/><path d="M650 380 Q772 103 795 47 T820 -75 L1025 -200" stroke="#76b8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="795" cy="47" r="5" fill="#ffbe79"/><circle cx="809" cy="6" r="3.4" fill="#fff"/><path d="M670 380 Q792 98 815 42 T840 -80 L1045 -200" stroke="#aaf8ff" opacity=".85" stroke-width="1.8"/>
+      <circle cx="815" cy="42" r="5" fill="#ffbe79"/><circle cx="829" cy="1" r="3.4" fill="#fff"/></svg></div><div class="eyebrow">Quantitative modeling</div>
+ <h3>Why traffic jams move backward<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3></a>
+ <p>Cars move forward while the back of a queue moves upstream. I used highway data to test how fast a simple traffic model predicts that wave will travel.</p><div class="meta">Course paper · Spring 2026</div>
+ </article><article class="work-item research-card" id="aco">
+ <a href="/research/aco/"><div aria-hidden="true" class="cover art-aco"><svg viewBox="0 0 500 310" fill="none" preserveAspectRatio="xMidYMid slice"><g transform="rotate(-14 250 155)"><path d="M-100 -50v480M-150 -70h950" fill="none" stroke="#bbf4ff36" stroke-width="5" /><path d="M-72 -50v480M-150 -46h950" fill="none" stroke="#bbf4ff36" stroke-width="1.5" /><path d="M-44 -50v480M-150 -22h950" fill="none" stroke="#bbf4ff36" stroke-width="1.5" /><path d="M-16 -50v480M-150 2h950" fill="none" stroke="#bbf4ff36" stroke-width="1.5" /><path d="M12 -50v480M-150 26h950" fill="none" stroke="#bbf4ff36" stroke-width="5" /><path d="M40 -50v480M-150 50h950" fill="none" stroke="#bbf4ff36" stroke-width="1.5" /><path d="M68 -50v480M-150 74h950" fill="none" stroke="#bbf4ff36" stroke-width="1.5" /><path d="M96 -50v480M-150 98h950" fill="none" stroke="#bbf4ff36" stroke-width="1.5" /><path d="M124 -50v480M-150 122h950" fill="none" stroke="#bbf4ff36" stroke-width="5" /><path d="M152 -50v480M-150 146h950" fill="none" stroke="#bbf4ff36" stroke-width="1.5" /><path d="M180 -50v480M-150 170h950" fill="none" stroke="#bbf4ff36" stroke-width="1.5" /><path d="M208 -50v480M-150 194h950" fill="none" stroke="#bbf4ff36" stroke-width="1.5" /><path d="M236 -50v480M-150 218h950" fill="none" stroke="#bbf4ff36" stroke-width="5" /><path d="M264 -50v480M-150 242h950" fill="none" stroke="#bbf4ff36" stroke-width="1.5" /><path d="M292 -50v480M-150 266h950" fill="none" stroke="#bbf4ff36" stroke-width="1.5" /><path d="M320 -50v480M-150 290h950" fill="none" stroke="#bbf4ff36" stroke-width="1.5" /><path d="M348 -50v480M-150 314h950" fill="none" stroke="#bbf4ff36" stroke-width="5" /><path d="M376 -50v480M-150 338h950" fill="none" stroke="#bbf4ff36" stroke-width="1.5" /><path d="M404 -50v480M-150 362h950" fill="none" stroke="#bbf4ff36" stroke-width="1.5" /><path d="M432 -50v480M-150 386h950" fill="none" stroke="#bbf4ff36" stroke-width="1.5" /><path d="M460 -50v480M-150 410h950" fill="none" stroke="#bbf4ff36" stroke-width="5" /><path d="M488 -50v480M-150 434h950" fill="none" stroke="#bbf4ff36" stroke-width="1.5" /><path d="M516 -50v480M-150 458h950" fill="none" stroke="#bbf4ff36" stroke-width="1.5" /><path d="M544 -50v480M-150 482h950" fill="none" stroke="#bbf4ff36" stroke-width="1.5" /><path d="M-60 0 Q185 0 284 -145 T550 -98" fill="none" stroke="#0e4b5e" stroke-width="7" /><path d="M-60 64 Q185 84 284 -57 T550 -26" fill="none" stroke="#0e4b5e" stroke-width="7" /><path d="M-60 128 Q185 168 284 31 T550 46" fill="none" stroke="#0e4b5e" stroke-width="7" /><path d="M-60 192 Q185 252 284 119 T550 118" fill="none" stroke="#0e4b5e" stroke-width="7" /><path d="M-60 256 Q185 336 284 207 T550 190" fill="none" stroke="#0e4b5e" stroke-width="7" />
+ <path d="M66 225H218V282H396V92H442M152 140V54H358V92" fill="none" stroke="#8ae9e7" stroke-width="2" stroke-dasharray="7 7"/>
+ <path d="M66 225H152V140H264V188H358V92H442" fill="none" stroke="#34effa40" stroke-width="20" /><path d="M66 225H152V140H264V188H358V92H442" fill="none" stroke="#6affe7" stroke-width="6" />
+ <circle cx="66" cy="225" r="10" fill="#128288"/><circle cx="66" cy="225" r="6" fill="#efffff"/><circle cx="152" cy="225" r="10" fill="#128288"/><circle cx="152" cy="225" r="6" fill="#efffff"/><circle cx="152" cy="140" r="10" fill="#128288"/><circle cx="152" cy="140" r="6" fill="#efffff"/><circle cx="264" cy="140" r="10" fill="#128288"/><circle cx="264" cy="140" r="6" fill="#efffff"/><circle cx="264" cy="188" r="10" fill="#128288"/><circle cx="264" cy="188" r="6" fill="#efffff"/><circle cx="358" cy="188" r="10" fill="#128288"/><circle cx="358" cy="188" r="6" fill="#efffff"/><circle cx="358" cy="92" r="10" fill="#128288"/><circle cx="358" cy="92" r="6" fill="#efffff"/><circle cx="442" cy="92" r="10" fill="#128288"/><circle cx="442" cy="92" r="6" fill="#efffff"/>
+ <circle cx="66" cy="225" r="21" fill="#08e4d83d"/><circle cx="66" cy="225" r="10" fill="#ffc782"/>
+ </g><g transform="translate(418 47)"><rect x="-25" y="-25" width="50" height="50" rx="11" fill="#e1ffff"/><path d="M0 -15V15M-15 0H15" stroke="#007685" stroke-width="10"/></g></svg></div><div class="eyebrow">Optimization</div>
+ <h3>Ambulance routing in Kumasi<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3></a>
+ <p>I simulated how an ambulance could reach a hospital that meets a patient’s needs while keeping travel time short.</p><div class="meta">Undergraduate thesis · 2023</div>
+ </article><article class="work-item research-card" id="pca">
+ <a href="/research/pca/"><div aria-hidden="true" class="cover art-pca"><svg viewBox="0 0 500 310" fill="none" preserveAspectRatio="xMidYMid slice"><g transform="translate(250 155) rotate(-25)"><ellipse rx="0" ry="0" stroke="#b8cdf264" stroke-dasharray="5 5"/><ellipse rx="45" ry="16" stroke="#b8cdf264" stroke-dasharray="5 5"/><ellipse rx="90" ry="32" stroke="#b8cdf264" stroke-dasharray="5 5"/><ellipse rx="135" ry="48" stroke="#b8cdf264" stroke-dasharray="5 5"/><ellipse rx="180" ry="64" stroke="#b8cdf264" stroke-dasharray="5 5"/><ellipse rx="225" ry="80" stroke="#b8cdf264" stroke-dasharray="5 5"/>
+ <g opacity=".84"><circle cx="0" cy="0" r="2" fill="#fff"/><circle cx="-12" cy="4" r="3" fill="#8ce4ff"/><circle cx="2" cy="-8" r="4" fill="#8ce4ff"/><circle cx="18" cy="8" r="2" fill="#8ce4ff"/><circle cx="-33" cy="-2" r="3" fill="#8ce4ff"/><circle cx="31" cy="-7" r="4" fill="#8ce4ff"/><circle cx="-11" cy="14" r="2" fill="#fff"/><circle cx="-20" cy="-14" r="3" fill="#8ce4ff"/><circle cx="44" cy="6" r="4" fill="#8ce4ff"/><circle cx="-46" cy="7" r="2" fill="#8ce4ff"/><circle cx="22" cy="-17" r="3" fill="#8ce4ff"/><circle cx="17" cy="19" r="4" fill="#8ce4ff"/><circle cx="-50" cy="-10" r="2" fill="#fff"/><circle cx="59" cy="-5" r="3" fill="#8ce4ff"/><circle cx="-36" cy="18" r="4" fill="#8ce4ff"/><circle cx="-8" cy="-23" r="2" fill="#8ce4ff"/><circle cx="51" cy="15" r="3" fill="#8ce4ff"/><circle cx="-69" cy="1" r="4" fill="#8ce4ff"/><circle cx="50" cy="-18" r="2" fill="#fff"/><circle cx="-3" cy="26" r="3" fill="#8ce4ff"/><circle cx="-48" cy="-20" r="4" fill="#8ce4ff"/><circle cx="76" cy="4" r="2" fill="#8ce4ff"/><circle cx="-64" cy="16" r="3" fill="#8ce4ff"/><circle cx="18" cy="-28" r="4" fill="#8ce4ff"/><circle cx="41" cy="25" r="2" fill="#fff"/><circle cx="-79" cy="-9" r="3" fill="#8ce4ff"/><circle cx="77" cy="-13" r="4" fill="#8ce4ff"/><circle cx="-33" cy="28" r="2" fill="#8ce4ff"/><circle cx="-30" cy="-29" r="3" fill="#8ce4ff"/><circle cx="79" cy="15" r="4" fill="#8ce4ff"/><circle cx="-88" cy="8" r="2" fill="#fff"/><circle cx="50" cy="-28" r="3" fill="#8ce4ff"/><circle cx="16" cy="33" r="4" fill="#8ce4ff"/><circle cx="-76" cy="-21" r="2" fill="#8ce4ff"/><circle cx="97" cy="-3" r="3" fill="#8ce4ff"/><circle cx="-67" cy="26" r="4" fill="#8ce4ff"/><circle cx="1" cy="-35" r="2" fill="#fff"/><circle cx="68" cy="27" r="3" fill="#8ce4ff"/><circle cx="-102" cy="-3" r="4" fill="#8ce4ff"/><circle cx="83" cy="-22" r="2" fill="#8ce4ff"/><circle cx="-19" cy="37" r="3" fill="#8ce4ff"/><circle cx="-57" cy="-32" r="4" fill="#8ce4ff"/><circle cx="104" cy="10" r="2" fill="#fff"/><circle cx="-97" cy="18" r="3" fill="#8ce4ff"/><circle cx="39" cy="-37" r="4" fill="#8ce4ff"/><circle cx="42" cy="37" r="2" fill="#8ce4ff"/><circle cx="-102" cy="-17" r="3" fill="#8ce4ff"/><circle cx="109" cy="-12" r="4" fill="#8ce4ff"/><circle cx="-59" cy="35" r="2" fill="#fff"/><circle cx="-24" cy="-40" r="3" fill="#8ce4ff"/><circle cx="96" cy="24" r="4" fill="#8ce4ff"/><circle cx="-118" cy="5" r="2" fill="#8ce4ff"/><circle cx="78" cy="-32" r="3" fill="#8ce4ff"/><circle cx="4" cy="43" r="4" fill="#8ce4ff"/><circle cx="-86" cy="-31" r="2" fill="#fff"/><circle cx="123" cy="2" r="3" fill="#8ce4ff"/><circle cx="-96" cy="28" r="4" fill="#8ce4ff"/><circle cx="18" cy="-44" r="2" fill="#8ce4ff"/><circle cx="72" cy="37" r="3" fill="#8ce4ff"/><circle cx="-125" cy="-10" r="4" fill="#8ce4ff"/><circle cx="112" cy="-22" r="2" fill="#fff"/><circle cx="-40" cy="44" r="3" fill="#8ce4ff"/><circle cx="-54" cy="-42" r="4" fill="#8ce4ff"/><circle cx="122" cy="18" r="2" fill="#8ce4ff"/><circle cx="-126" cy="16" r="3" fill="#8ce4ff"/><circle cx="63" cy="-42" r="4" fill="#8ce4ff"/><circle cx="34" cy="46" r="2" fill="#fff"/><circle cx="-114" cy="-26" r="3" fill="#8ce4ff"/><circle cx="136" cy="-8" r="4" fill="#8ce4ff"/><circle cx="-86" cy="38" r="2" fill="#8ce4ff"/><circle cx="-10" cy="-49" r="3" fill="#8ce4ff"/><circle cx="102" cy="34" r="4" fill="#8ce4ff"/><circle cx="-141" cy="-1" r="2" fill="#fff"/><circle cx="106" cy="-33" r="3" fill="#8ce4ff"/><circle cx="-14" cy="50" r="4" fill="#8ce4ff"/><circle cx="-86" cy="-41" r="2" fill="#8ce4ff"/><circle cx="143" cy="10" r="3" fill="#8ce4ff"/><circle cx="-124" cy="27" r="4" fill="#8ce4ff"/><circle cx="40" cy="-50" r="2" fill="#fff"/><circle cx="67" cy="47" r="3" fill="#8ce4ff"/><circle cx="-139" cy="-19" r="4" fill="#8ce4ff"/><circle cx="139" cy="-20" r="2" fill="#8ce4ff"/><circle cx="-66" cy="48" r="3" fill="#8ce4ff"/><circle cx="-44" cy="-51" r="4" fill="#8ce4ff"/><circle cx="131" cy="28" r="2" fill="#fff"/><circle cx="-150" cy="11" r="3" fill="#8ce4ff"/><circle cx="90" cy="-44" r="4" fill="#8ce4ff"/><circle cx="18" cy="55" r="2" fill="#8ce4ff"/><circle cx="-118" cy="-36" r="3" fill="#8ce4ff"/><circle cx="157" cy="-2" r="4" fill="#8ce4ff"/><circle cx="-113" cy="39" r="2" fill="#fff"/><circle cx="9" cy="-56" r="3" fill="#8ce4ff"/><circle cx="101" cy="44" r="4" fill="#8ce4ff"/><circle cx="-159" cy="-8" r="2" fill="#8ce4ff"/><circle cx="134" cy="-32" r="3" fill="#8ce4ff"/><circle cx="-38" cy="56" r="4" fill="#8ce4ff"/><circle cx="-79" cy="-50" r="2" fill="#fff"/><circle cx="156" cy="18" r="3" fill="#8ce4ff"/><circle cx="-151" cy="24" r="4" fill="#8ce4ff"/><circle cx="66" cy="-54" r="2" fill="#8ce4ff"/><circle cx="54" cy="56" r="3" fill="#8ce4ff"/><circle cx="-147" cy="-28" r="4" fill="#8ce4ff"/><circle cx="163" cy="-14" r="2" fill="#fff"/><circle cx="-93" cy="50" r="3" fill="#8ce4ff"/><circle cx="-26" cy="-59" r="4" fill="#8ce4ff"/><circle cx="134" cy="38" r="2" fill="#8ce4ff"/><circle cx="-171" cy="4" r="3" fill="#8ce4ff"/><circle cx="119" cy="-44" r="4" fill="#8ce4ff"/><circle cx="-3" cy="61" r="2" fill="#fff"/><circle cx="-115" cy="-46" r="3" fill="#8ce4ff"/><circle cx="174" cy="7" r="4" fill="#8ce4ff"/><circle cx="-141" cy="37" r="2" fill="#8ce4ff"/><circle cx="34" cy="-61" r="3" fill="#8ce4ff"/><circle cx="92" cy="53" r="4" fill="#8ce4ff"/><circle cx="-171" cy="-17" r="2" fill="#fff"/><circle cx="160" cy="-28" r="3" fill="#8ce4ff"/><circle cx="-65" cy="59" r="4" fill="#8ce4ff"/><circle cx="-66" cy="-59" r="2" fill="#8ce4ff"/><circle cx="162" cy="28" r="3" fill="#8ce4ff"/><circle cx="-174" cy="18" r="4" fill="#8ce4ff"/><circle cx="94" cy="-55" r="2" fill="#fff"/><circle cx="36" cy="63" r="3" fill="#8ce4ff"/></g>
+ <path d="M-237 0H237l-15 -9M237 0l-15 9" fill="none" stroke="#fff" stroke-width="4" /><path d="M0 122V-122l-9 15M0 -122l9 15" fill="none" stroke="#ffc86b" stroke-width="4" />
+ <circle cx="0" cy="0" r="8" fill="#efffff"/></g></svg></div><div class="eyebrow">Statistics</div>
+ <h3>Principal component analysis<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3></a>
+ <p>I coauthored an unpublished research manuscript on principal component analysis (PCA).</p><div class="meta">Coauthored · Unpublished</div>
+ </article></div></section>
+ <section id="about" class="wrap block home-about"><div class="orbit"><svg class="journey" viewBox="0 0 420 284" aria-hidden="true" fill="none">
+ <defs><radialGradient id="earth" cx="38%" cy="21%" r="80%"><stop stop-color="currentColor" stop-opacity=".34"/><stop offset=".7" stop-color="currentColor" stop-opacity=".06"/><stop offset="1" stop-color="currentColor" stop-opacity=".27"/></radialGradient></defs>
+ <g transform="translate(210 142) rotate(-21)" stroke="currentColor" stroke-opacity=".38"><circle r="115" fill="url(#earth)"/><ellipse rx="115.0" ry="115"/><ellipse rx="113.6" ry="115"/><ellipse rx="109.5" ry="115"/><ellipse rx="102.8" ry="115"/><ellipse rx="93.6" ry="115"/><ellipse rx="82.2" ry="115"/><ellipse rx="68.8" ry="115"/><ellipse rx="53.7" ry="115"/><ellipse rx="37.4" ry="115"/><ellipse rx="20.1" ry="115"/><ellipse cx="0" cy="-95" rx="64.8" ry="11.0"/><ellipse cx="0" cy="-76" rx="86.3" ry="14.7"/><ellipse cx="0" cy="-57" rx="99.9" ry="17.0"/><ellipse cx="0" cy="-38" rx="108.5" ry="18.5"/><ellipse cx="0" cy="-19" rx="113.4" ry="19.3"/><ellipse cx="0" cy="0" rx="115.0" ry="19.6"/><ellipse cx="0" cy="19" rx="113.4" ry="19.3"/><ellipse cx="0" cy="38" rx="108.5" ry="18.5"/><ellipse cx="0" cy="57" rx="99.9" ry="17.0"/><ellipse cx="0" cy="76" rx="86.3" ry="14.7"/><ellipse cx="0" cy="95" rx="64.8" ry="11.0"/>
+ <ellipse rx="183" ry="56" stroke-dasharray="3 6"/><ellipse rx="163" ry="47" opacity=".55"/></g>
+ <path d="M292 170 Q223 19 125 109" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="6 4"/>
+ <circle cx="292" cy="170" r="14" fill="var(--glow)"/><circle cx="292" cy="170" r="7" fill="var(--ink)"/><circle cx="292" cy="170" r="4" fill="var(--paper)"/><circle cx="125" cy="109" r="14" fill="var(--glow)"/><circle cx="125" cy="109" r="7" fill="var(--ink)"/><circle cx="125" cy="109" r="4" fill="var(--paper)"/>
+ <g fill="var(--ink)" font-size="14" font-weight="730"><text x="26" y="103">Starkville</text><text x="315" y="184">Kumasi</text></g>
+ </svg></div>
+ <div><h2>About me</h2><p>I’m a PhD student in Mathematical Sciences at Mississippi State University, focused on applied mathematics and statistics. I studied mathematics at Kwame Nkrumah University of Science and Technology in Kumasi, Ghana, where I first worked on routing problems.</p><div class="actions"><a class="text-link" href="/about.html">Experience and education<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="text-link" href="/teaching.html">Teaching<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></div></section></main>
+<footer class="wrap end">
+<div class="reach"><div><span class="status"><i></i>Open to Summer 2027 roles</span><h2>Get in touch</h2><div class="email-row"><a href="mailto:mensahsylvesterarhin@gmail.com">mensahsylvesterarhin@gmail.com</a><button type="button" data-copy="mensahsylvesterarhin@gmail.com" aria-label="Copy email address"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg></button><span role="status"></span></div></div><div class="footer-links"><a class="social-icon" title="GitHub" aria-label="GitHub" href="https://github.com/Governor6191"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16">
+  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+</svg></a><a class="social-icon" title="LinkedIn" aria-label="LinkedIn" href="https://www.linkedin.com/in/mensah-sylvester-arhin-62a2b6242/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-linkedin" viewBox="0 0 16 16">
+  <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
+</svg></a><a class="text-link" href="/contact.html">Contact<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></div>
+<div class="copyright"><span>© 2026 Sylvester Arhin Mensah</span><a href="#">Back to top ↑</a></div>
+</footer>
 </body>
 </html>

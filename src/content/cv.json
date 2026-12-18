@@ -1,0 +1,80 @@
+{
+  "website": "https://governor6191.github.io/",
+  "professional": {
+    "profile": "PhD student focusing on applied mathematics and statistics. I use Python and SQL to clean and combine data, build predictive models and check how performance changes across populations and settings.",
+    "work": [
+      [
+        "sar-flood",
+        "Trained a U-Net on 3,759 radar scenes. Across 105 hand-labeled test scenes, water-class F1 was 0.80. I grouped errors by land cover in Houston and found the lowest flood recall in built-up areas."
+      ],
+      [
+        "skin-lesion-uncertainty",
+        "Checked confidence on 450 held-out skin images. Combining five models raised accuracy from 94.2% to 95.1% and lowered expected calibration error from 0.027 to 0.017."
+      ],
+      [
+        "lwr",
+        "Aggregated roughly three million vehicle observations, fitted a speed-density relationship by regression and compared simulated congestion waves with traffic patterns on US-101."
+      ],
+      [
+        "sar-flood-aws",
+        "Built an asynchronous inference service with SageMaker and Lambda. I verified that the API and local model agreed on every pixel of a test crop and monitored latency and errors in CloudWatch."
+      ]
+    ],
+    "experience": {
+      "Mississippi State University": "Taught College Algebra to 45 students and tutored students individually before exams.",
+      "Envision by WorldStrides": "Guided middle school students through hands-on coding, robotics and engineering projects.",
+      "Adepts Ghana Ltd": "Managed referral data in PostgreSQL and built web interfaces for a hospital management platform.",
+      "KNUST": "Analyzed data for faculty and supervised an undergraduate thesis on routing biomedical samples.",
+      "Index Advisory": "Recorded transactions in Excel, prepared invoices from contracts and maintained client records."
+    }
+  },
+  "academic": {
+    "profile": "My interests span applied mathematics, statistics and machine learning. I study how the choice of data, assumptions and evaluation methods affects the conclusions we draw from quantitative models.",
+    "education": [
+      "Focus on applied mathematics and statistics. Coursework includes regression analysis, optimization, machine learning, linear algebra, numerical analysis and scientific computing.",
+      "Studied stochastic and financial modeling, statistics, dynamical systems and scientific computing."
+    ],
+    "research": [
+      [
+        "lwr",
+        "Used NGSIM US-101 trajectories to calibrate a Lighthill-Whitham-Richards traffic model. I implemented a Godunov finite-volume solver and compared four example shocks with observed patterns. The model reproduced the upstream direction but underestimated wave speeds."
+      ],
+      [
+        "aco",
+        "Developed and simulated an ant colony optimization algorithm for my mathematics thesis at KNUST in Kumasi, Ghana. The ambulance routing model considered patient urgency and hospital capabilities alongside travel time."
+      ],
+      ["pca", ""]
+    ],
+    "projects": [
+      [
+        "sar-flood",
+        "Trained a U-Net on 3,759 Sentinel-1 radar scenes. On 105 hand-labeled test scenes, water-class F1 was 0.80. On an independent Hurricane Harvey map, flood-only F1 was 0.22 after excluding permanent water. I analyzed the errors by land cover."
+      ],
+      [
+        "skin-lesion-uncertainty",
+        "Assembled a balanced subset of 3,000 ISIC images. On 450 held-out images, averaging five models reduced expected calibration error from 0.027 to 0.017 and raised accuracy from 94.2% to 95.1%."
+      ],
+      [
+        "sar-flood-aws",
+        "Deployed a radar segmentation model through an asynchronous API using SageMaker and Lambda. Verified exact agreement between the API and local predictions on a Hurricane Harvey image crop."
+      ],
+      [
+        "brain-tumor-uncertainty",
+        "Split BraTS data by patient and evaluated three U-Nets on tumor-bearing MRI slices. The ensemble achieved a mean Dice score of 0.828 across the three tumor classes and reduced per-voxel calibration error from 0.0059 to 0.0044."
+      ]
+    ],
+    "teaching": {
+      "Mississippi State University": "Taught College Algebra to 45 students, with a final class average of 73.5%. Tutored students individually, helping them trace mistakes in their solutions and prepare for exams. I also support mathematics labs and proctor assessments.",
+      "Envision by WorldStrides": "Guided middle school students through coding, robotics and engineering projects in the residential Explore STEM program. Co-led small groups in forensic science and anatomy.",
+      "KNUST": "Led undergraduate tutorials in numerical analysis, differential equations and scientific computing. Analyzed research data for faculty, prepared teaching materials and graded assessments."
+    },
+    "supervision": "Supervised a KNUST student who modeled sample transport with a greedy algorithm and a mixed-integer quadratic program. Guided data generation and validation in Python.",
+    "educationalProject": "Built an online mathematics library for KNUST undergraduates. Organized 63 course entries across four years in a JSON catalog with practice questions and mock exams.",
+    "experience": {
+      "Adepts Ghana Ltd": "Helped develop a sample referral system for a hospital management platform. Managed referral data in PostgreSQL and built interfaces with HTML, CSS and JavaScript.",
+      "Leisure Qatar": "Helped customers compare service options and resolve complaints in Doha, Qatar.",
+      "Index Advisory": "Recorded transactions in Excel, prepared invoices and maintained the client database."
+    },
+    "languages": "Asante Twi (native), English (proficient)"
+  }
+}

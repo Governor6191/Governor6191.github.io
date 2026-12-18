@@ -1,0 +1,86 @@
+{
+  "featured": ["sar-flood", "tmc-math-hub", "brain-tumor-uncertainty"],
+  "featuredResearch": ["lwr","aco","pca"],
+  "pages": {
+    "projects": {
+      "title": "Projects",
+      "summary": "Explore the data, code, and decisions behind my models and tools. Start with a radar scene, compare model confidence, or browse a mathematics course library."
+    },
+    "research": {
+      "title": "Research",
+      "summary": "I use applied mathematics and statistics to study how systems change, how to choose a route, and how to summarize complex data."
+    },
+    "about": {
+      "title": "About me",
+      "summary": "I’m Sylvester Arhin Mensah, a mathematical sciences researcher and educator based in Starkville, Mississippi."
+    },
+    "teaching": {
+      "title": "Teaching",
+      "summary": "I teach mathematics through worked examples, individual tutoring, and hands-on projects. My students have ranged from middle school robotics teams to final-year mathematics majors."
+    },
+    "contact": {
+      "title": "Get in touch",
+      "summary": "I’m interested in data analysis, data science, machine learning, and quantitative research. I’d also welcome a conversation about teaching or collaborating on research."
+    },
+    "flood": {
+      "title": "Flood map explorer",
+      "summary": "Compare a model’s predictions with reference maps across seven radar scenes. Drag the divider to see where the two maps disagree."
+    }
+  },
+  "projectFilters": {
+    "Machine learning": ["sar-flood", "brain-tumor-uncertainty", "skin-lesion-uncertainty"],
+    "Data analysis": ["sar-flood", "tmc-math-hub", "skin-lesion-uncertainty"],
+    "Cloud engineering": ["sar-flood-aws"],
+    "Education": ["tmc-math-hub"]
+  },
+  "traffic": {
+    "freeSpeed": 34.7,
+    "jamDensity": 155,
+    "upstream": 40,
+    "downstream": 100
+  },
+  "figures": {
+    "sar-flood": [
+      [
+        "/assets/images/harvey_validation.png",
+        "Hurricane Harvey over Houston. The lower right panel compares the model and the observed flood extent after removing permanent water."
+      ]
+    ],
+    "sar-flood-aws": [
+      [
+        "/assets/images/sar_flood_aws_architecture.png",
+        "The AWS pipeline separates file upload, model inference, and results retrieval."
+      ]
+    ],
+    "lwr": [
+      [
+        "/research/lwr/figures/fundamental-diagram.png",
+        "US-101 observations and the fitted speed, flow, and density relationships."
+      ],
+      [
+        "/research/lwr/figures/spacetime-contour.png",
+        "A space–time view of the measured traffic patterns on US-101."
+      ]
+    ],
+    "brain-tumor-uncertainty": [
+      [
+        "/assets/images/brats_uncertainty.png",
+        "A BraTS slice, predicted regions, reference mask, and uncertainty map. The highest uncertainty lies along parts of the boundary."
+      ]
+    ],
+    "skin-lesion-uncertainty": [
+      ["/assets/images/isic_single_reliability.png", "Single model reliability on the test images."],
+      ["/assets/images/isic_ensemble_reliability.png", "Ensemble reliability on the same test images."]
+    ]
+  },
+  "researchNotes": {
+    "lwr": {
+      "citation": "Mensah, S. A. (2026). Shock Wave Dynamics in Traffic Flow: LWR Model Calibration and Validation with NGSIM Data. MA 8213 course paper, Mississippi State University.",
+      "references": "Lighthill and Whitham (1955) and Richards (1956) developed the underlying traffic model. The course paper includes the NGSIM data source, numerical scheme, references, and code appendices."
+    },
+    "aco": {
+      "citation": "Mensah, S. A. (2023). Optimal Routing of Accident Victims Using Ant Colony Optimization. Undergraduate thesis, Kwame Nkrumah University of Science and Technology.",
+      "references": "The undergraduate thesis is the basis for this summary. The proposed benchmark comparison is separate from that work."
+    }
+  }
+}

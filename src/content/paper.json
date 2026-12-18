@@ -1,0 +1,62 @@
+[
+  [
+    "Introduction",
+    4,
+    "How fast does a traffic jam travel upstream? The observed speed of a queue gives the model a test beyond reproducing a plausible pattern."
+  ],
+  [
+    "Conservation of vehicles",
+    5,
+    "In a road segment without ramps, the change in the number of vehicles equals arrivals minus departures. With density ρ and flow q, this gives ∂ρ/∂t + ∂q/∂x = 0."
+  ],
+  [
+    "Calibrating the model",
+    10,
+    "I summed the time and distance vehicles traveled inside each space–time cell. The fitted relationship v(ρ) = 34.7 × (1 − ρ/155) turns density into speed in miles per hour."
+  ],
+  [
+    "When waves steepen",
+    13,
+    "A small change in traffic density travels at the derivative of the flow curve. Where the paths of those changes converge, a smooth rise in density can steepen into a jump."
+  ],
+  [
+    "Speed of a moving queue",
+    15,
+    "For two different densities, the Rankine–Hugoniot speed equals the change in flow divided by the change in density. With this fit, the wave stands still when the two densities sum to 155. Try it in the simulator above."
+  ],
+  [
+    "Three traffic scenarios",
+    18,
+    "The examples examine a sudden increase in density, a queue released at a green light, and a finite traffic jam. The simulator above focuses on the first scenario."
+  ],
+  [
+    "A smoother transition",
+    20,
+    "The paper connects the traffic model to Burgers’ equation. A diffusion term smooths a sharp jump over a narrow region."
+  ],
+  [
+    "Numerical method",
+    22,
+    "The Godunov scheme divides the road into cells. At each step, the flow crossing one cell boundary leaves one cell and enters its neighbor."
+  ],
+  [
+    "Checking the predictions",
+    24,
+    "I first checked the solver against analytic scenarios. The comparison with the highway data is a separate test. Table 1 on page 26 reports the four wave speeds."
+  ],
+  [
+    "Limitations",
+    27,
+    "The observations mainly cover congested traffic. Lane changes and merges can change the flow in a single lane, and a one-dimensional conservation law omits them."
+  ],
+  [
+    "Conclusions",
+    27,
+    "The model recovers the direction of the measured congestion waves but consistently underestimates how fast they move."
+  ],
+  [
+    "Python code",
+    29,
+    "Appendix A covers data processing. Appendix B starts the numerical solver on page 31. Appendix C begins the plotting code on page 33."
+  ]
+]

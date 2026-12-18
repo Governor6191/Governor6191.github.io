@@ -1,379 +1,124 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Projects · Sylvester Arhin Mensah · Applied ML, computer vision, MLOps</title>
-<meta name="description" content="Shipped implementation projects by Sylvester Arhin Mensah, where the research turns into code other people can run: SAR flood mapping, a serverless ML API on AWS, and medical imaging with calibrated uncertainty." />
-<link rel="canonical" href="https://governor6191.github.io/projects.html" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects · Sylvester Arhin Mensah</title>
+<meta name="description" content="Explore the data, code, and decisions behind my models and tools. Start with a radar scene, compare model confidence, or browse a mathematics course library.">
+<meta name="author" content="Sylvester Arhin Mensah">
+<link rel="canonical" href="https://governor6191.github.io/projects.html">
+<meta property="og:title" content="Projects · Sylvester Arhin Mensah">
+<meta property="og:description" content="Explore the data, code, and decisions behind my models and tools. Start with a radar scene, compare model confidence, or browse a mathematics course library.">
+<meta property="og:type" content="website">
+<meta property="og:image:alt" content="Sylvester Arhin Mensah, data science, machine learning and applied mathematics">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://governor6191.github.io/projects.html">
+<meta property="og:image" content="https://governor6191.github.io/og/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Projects · Sylvester Arhin Mensah">
+<meta name="twitter:description" content="Explore the data, code, and decisions behind my models and tools. Start with a radar scene, compare model confidence, or browse a mathematics course library.">
+<meta name="twitter:image" content="https://governor6191.github.io/og/og-image.png">
+<meta name="theme-color" content="#060e20">
+<script src="/src/color.js"></script>
+<link rel="icon" href="/src/identity/mark.svg">
+<link rel="preload" as="font" href="/src/identity/manrope.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/design.css">
+<link rel="stylesheet" href="/src/pages.css">
+<link rel="stylesheet" href="/src/site.css">
 
-<!-- Open Graph + Twitter -->
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Sylvester Arhin Mensah" />
-<meta property="og:title" content="Projects · Sylvester Arhin Mensah · Applied ML, computer vision, MLOps" />
-<meta property="og:description" content="Shipped implementation projects where the research turns into code other people can run. SAR flood mapping, a serverless ML API, and medical imaging with calibrated uncertainty." />
-<meta property="og:url" content="https://governor6191.github.io/projects.html" />
-<meta property="og:image" content="https://governor6191.github.io/og/og-image.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="720" />
-<meta property="og:image:type" content="image/png" />
-<meta property="og:image:alt" content="Sylvester Arhin Mensah. Mathematics for systems in motion. PhD · Mississippi State University." />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Projects · Sylvester Arhin Mensah · Applied ML, computer vision, MLOps" />
-<meta name="twitter:description" content="Shipped implementation projects where the research turns into code other people can run." />
-<meta name="twitter:image" content="https://governor6191.github.io/og/og-image.png" />
-<meta name="twitter:image:alt" content="Sylvester Arhin Mensah. Mathematics for systems in motion. PhD · Mississippi State University." />
 
-<link rel="stylesheet" href="shared.css" />
-<style>
-  /* ============================================================
-     Projects index. A list of cards, each linking to its own
-     detail page under /projects/<slug>/, mirroring the research
-     section. To add a project, copy one <article class="project">
-     block, refill it, and create its detail page.
-     ============================================================ */
-
-  .project {
-    border: 1.5px solid var(--ink);
-    border-radius: 16px;
-    overflow: hidden;
-    margin-bottom: 32px;
-    background: var(--bg-2);
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    box-shadow: 4px 4px 0 var(--ink);
-    transition: transform .2s, box-shadow .2s;
-  }
-  .project:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
-  .project.flip { grid-template-columns: 1fr 1.05fr; }
-  .project.flip .proj-media { order: 2; }
-  .project.flip .proj-body { order: 1; }
-
-  .proj-media {
-    position: relative;
-    background: var(--bg);
-    min-height: 420px;
-    display: flex; flex-direction: column;
-    border-right: 1.5px solid var(--ink);
-  }
-  .project.flip .proj-media { border-right: 0; border-left: 1.5px solid var(--ink); }
-
-  .proj-placeholder {
-    flex: 1;
-    background:
-      repeating-linear-gradient(135deg, rgba(22,22,29,0.06) 0 12px, transparent 12px 24px),
-      var(--bg-3);
-    display: grid; place-items: center; text-align: center;
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    line-height: 1.7;
-    color: var(--ink-2);
-    position: relative;
-    padding: 24px;
-  }
-  .proj-placeholder::before {
-    content: '';
-    position: absolute; inset: 16px;
-    border: 1px dashed var(--rule-2);
-    pointer-events: none;
-  }
-
-  /* Image thumbnail variant of the media panel. The detail page shows the
-     full figure; the card just needs to communicate the project visually. */
-  .proj-thumb {
-    flex: 1;
-    background: var(--bg-3);
-    overflow: hidden;
-    position: relative;
-  }
-  .proj-thumb img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-  }
-  /* BraTS panorama is 4:1, so a center-crop lands on a single panel.
-     Bias right to land on the uncertainty map, the project's headline. */
-  .proj-thumb.brats img { object-position: 78% center; }
-
-  .proj-meta-row {
-    display: flex; gap: 0;
-    border-top: 1.5px solid var(--ink);
-    background: var(--bg-3);
-  }
-  .proj-meta-row .vm-cell {
-    flex: 1;
-    padding: 14px 18px;
-    border-right: 1px solid var(--rule);
-    font-family: var(--mono); font-size: 11px;
-    color: var(--ink-3);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-  }
-  .proj-meta-row .vm-cell:last-child { border-right: 0; }
-  .proj-meta-row .vm-cell b {
-    display: block;
-    font-weight: 600;
-    color: var(--ink);
-    font-size: 14px;
-    text-transform: none;
-    letter-spacing: 0;
-    margin-top: 4px;
-  }
-
-  .proj-body {
-    padding: 40px;
-    display: flex; flex-direction: column; gap: 18px;
-  }
-  .proj-status {
-    display: flex; align-items: center; gap: 10px;
-    font-family: var(--mono); font-size: 11px;
-    text-transform: uppercase; letter-spacing: 0.14em;
-    color: var(--ink-3);
-    font-weight: 600;
-  }
-  .proj-status .stat-dot { width: 8px; height: 8px; border-radius: 50%; }
-  .proj-status.shipped .stat-dot { background: var(--accent-4); box-shadow: 0 0 8px var(--accent-4); }
-
-  .proj-body h2 {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: 32px;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
-  }
-  .proj-body p {
-    color: var(--ink-2);
-    font-size: 15px;
-    line-height: 1.7;
-  }
-  .proj-tags { display: flex; gap: 6px; flex-wrap: wrap; }
-  .proj-tags .tag { text-transform: none; letter-spacing: 0.01em; font-weight: 500; }
-
-  .meta-dl {
-    display: grid;
-    grid-template-columns: 120px 1fr;
-    gap: 8px 16px;
-    padding: 16px 0;
-    border-top: 1.5px solid var(--rule);
-    border-bottom: 1.5px solid var(--rule);
-    font-family: var(--mono);
-    font-size: 12px;
-  }
-  .meta-dl dt { color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.12em; }
-  .meta-dl dd { color: var(--ink); }
-
-  .actions-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
-
-  @media (max-width: 980px) {
-    .project, .project.flip { grid-template-columns: 1fr; }
-    .project.flip .proj-media { order: 1; border-left: 0; border-bottom: 1.5px solid var(--ink); }
-    .proj-media { min-height: 300px; border-right: 0; border-bottom: 1.5px solid var(--ink); }
-  }
-</style>
+<link rel="stylesheet" href="/src/studio.css">
+<script type="module" src="/src/site.js"></script>
 </head>
 <body data-page="projects">
-<div id="nav-mount"></div>
+<a class="skip-nav" href="#main">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap masthead-row" aria-label="Main">
+      <a class="masthead-brand" href="/" aria-label="Sylvester Arhin Mensah, home">
+        <img src="/src/identity/mark.svg" width="44" height="44" alt="">
+        <span>Sylvester A. Mensah</span>
+      </a>
 
-<main class="wrap">
+      <details class="palette">
+       <summary aria-label="Color theme" title="Color theme"><i></i><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+       <div class="palette-list">
+        <strong>Color theme</strong>
+        <button type="button" data-mode="auto"><i></i>Auto</button>
+        <button type="button" data-mode="blue"><i></i>Deep blue</button>
+        <button type="button" data-mode="pearl"><i></i>Pearl white</button>
+        <small>Auto follows local time. The page brightens until noon, then fades to deep blue by evening.</small>
+       </div>
+      </details>
+      <a class="masthead-toggle" href="#primary-links" aria-label="Show navigation">
+        <span></span><span></span>
+      </a>
+      <button class="masthead-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-links">
+        <span></span><span></span>
+      </button>
+      <div id="primary-links">
+        <div class="masthead-links">
+          <a href="/"><span>Home</span></a>
+          <a href="/projects.html" aria-current="page"><span>Projects</span></a>
+          <a href="/research.html"><span>Research</span></a>
+          <a href="/teaching.html"><span>Teaching</span></a>
+          <a href="/about.html"><span>About</span></a>
+        </div>
+        <a class="masthead-contact btn" href="/contact.html">
+          <span>Get in touch</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+<main id="main"><section class="wrap lead"><div><h1>Projects<span>.</span></h1><p>Explore the data, code, and decisions behind my models and tools. Start with a radar scene, compare model confidence, or browse a mathematics course library.</p></div>
+ </section><section aria-label="Project catalog" class="wrap catalog">
+ <h2 class="visually-hidden">Project catalog</h2><div class="filters" hidden role="group" aria-label="Filter projects">
+ <button data-filter="" aria-pressed="true">All</button><button data-filter="sar-flood brain-tumor-uncertainty skin-lesion-uncertainty" aria-pressed="false">Machine learning</button><button data-filter="sar-flood tmc-math-hub skin-lesion-uncertainty" aria-pressed="false">Data analysis</button><button data-filter="sar-flood-aws" aria-pressed="false">Cloud engineering</button><button data-filter="tmc-math-hub" aria-pressed="false">Education</button>
+ <span role="status"></span></div>
+ <div class="works"><article id="sar-flood" class="work-item" data-entry="sar-flood">
 
-  <div class="page-hero">
-    <div class="eyebrow">Projects &middot; research, implemented</div>
-    <h1>Where the research <em>ships.</em></h1>
-    <p class="lede">
-      The implementation half of the work. Each project starts from
-      something I studied and ends in code other people can run: a public
-      repo, a released model, results checked against an independent
-      reference. Click any project for the full write-up. Status flags are
-      honest. Shipped means shipped.
-    </p>
-  </div>
+  <a href="/projects/sar-flood/"><div aria-hidden="true" class="cover art-sar-flood"><svg viewBox="0 0 500 310" preserveAspectRatio="xMidYMid slice"><image href="/assets/images/flood-cover.jpg" width="500" height="310"/></svg></div>
+  <div class="eyebrow">Geospatial analysis</div>
+  <h3>Mapping floods from radar<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3></a>
+  <p>I trained a model to spot water in satellite images, then used an independent map of Hurricane Harvey to find the flooding it missed.</p>
+  <a class="text-link" href="/projects/flood-demo.html">Explore flood maps<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+ </article><article id="tmc-math-hub" class="work-item" data-entry="tmc-math-hub">
 
-  <!-- ============================================================
-       1. Sentinel-1 SAR flood-extent pipeline
-       Detail page: /projects/sar-flood/
-       ============================================================ -->
-  <article class="project" id="sar-flood">
-    <div class="proj-media">
-      <div class="proj-thumb">
-        <img src="/assets/images/harvey_validation.png"
-             alt="Four-panel Hurricane Harvey 2017 validation over Houston: Sentinel-1 VV radar input, model predicted flood in red, Copernicus EMS observed flood in blue, and the agreement map with permanent water removed."
-             loading="lazy" />
-      </div>
-      <div class="proj-meta-row">
-        <div class="vm-cell">Model<b>U-Net + ResNet-34</b></div>
-        <div class="vm-cell">Data<b>Sen1Floods11</b></div>
-        <div class="vm-cell">Tools<b>PyTorch, rasterio</b></div>
-      </div>
-    </div>
-    <div class="proj-body">
-      <div class="proj-status shipped"><span class="stat-dot"></span> Shipped &middot; code, model, validation</div>
-      <h2>Sentinel-1 SAR flood-extent pipeline.</h2>
-      <div class="proj-tags">
-        <span class="tag accent">Computer vision</span>
-        <span class="tag blue">Deep learning</span>
-        <span class="tag green">Remote sensing</span>
-      </div>
-      <p>
-        A deep-learning segmentation pipeline that maps flood extent from
-        radar. Trained on Sen1Floods11, validated on Hurricane Harvey over
-        Houston against the Copernicus EMS delineation. Radar sees through
-        cloud and works at night, so it is the data source you can use during
-        an active storm.
-      </p>
-      <dl class="meta-dl">
-        <dt>Benchmark</dt><dd>IoU 0.67 &middot; F1 0.80</dd>
-        <dt>Validation</dt><dd>Harvey 2017, flood-only IoU 0.12</dd>
-        <dt>Model</dt><dd>U-Net, ResNet-34 encoder</dd>
-        <dt>Status</dt><dd>Shipped &middot; public repo + HF model</dd>
-      </dl>
-      <div class="actions-row">
-        <a class="btn primary" href="/projects/sar-flood/">Read the full project &rarr;</a>
-        <a class="btn ghost" href="https://github.com/Governor6191/sar-flood-extent" target="_blank" rel="noopener">Code on GitHub</a>
-      </div>
-    </div>
-  </article>
+  <a href="/projects/tmc-math-hub/"><div aria-hidden="true" class="cover art-tmc-math-hub"><svg viewBox="0 0 500 310" fill="none" preserveAspectRatio="xMidYMid slice"><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(0 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(5.625 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(11.25 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(16.875 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(22.5 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(28.125 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(33.75 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(39.375 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(45 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(50.625 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(56.25 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(61.875 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(67.5 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(73.125 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(78.75 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(84.375 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(90 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(95.625 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(101.25 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(106.875 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(112.5 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(118.125 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(123.75 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(129.375 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(135 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(140.625 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(146.25 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(151.875 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(157.5 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(163.125 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(168.75 250 155)" stroke="#c9ffec" stroke-width="1.6"/><ellipse cx="250" cy="155" rx="185" ry="66" transform="rotate(174.375 250 155)" stroke="#c9ffec" stroke-width="1.6"/></svg></div>
+  <div class="eyebrow">Data organization</div>
+  <h3>TMC Math Hub<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3></a>
+  <p>I built a course library for mathematics students at KNUST, bringing notes, practice questions and mock exams into one place.</p>
+  <a class="text-link" href="/projects/tmc-math-hub/#catalog">Explore the catalog data<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+ </article><article id="skin-lesion-uncertainty" class="work-item" data-entry="skin-lesion-uncertainty">
+  <span id="skin-lesion" class="anchor"></span>
+  <a href="/projects/skin-lesion-uncertainty/"><div aria-hidden="true" class="cover art-skin-lesion-uncertainty"><svg viewBox="0 0 500 310" fill="none" preserveAspectRatio="xMidYMid slice"><circle cx="0" cy="0" r="2.0" fill="#673944"/><circle cx="0" cy="21" r="3.4" fill="#673944"/><circle cx="0" cy="42" r="4.7" fill="#673944"/><circle cx="0" cy="63" r="5.8" fill="#673944"/><circle cx="0" cy="84" r="6.8" fill="#673944"/><circle cx="0" cy="105" r="7.5" fill="#673944"/><circle cx="0" cy="126" r="7.9" fill="#673944"/><circle cx="0" cy="147" r="8.0" fill="#673944"/><circle cx="0" cy="168" r="7.8" fill="#673944"/><circle cx="0" cy="189" r="7.3" fill="#673944"/><circle cx="0" cy="210" r="6.5" fill="#673944"/><circle cx="0" cy="231" r="5.4" fill="#673944"/><circle cx="0" cy="252" r="4.2" fill="#673944"/><circle cx="0" cy="273" r="2.9" fill="#673944"/><circle cx="0" cy="294" r="2.5" fill="#673944"/><circle cx="0" cy="315" r="3.8" fill="#673944"/><circle cx="21" cy="0" r="3.1" fill="#673944"/><circle cx="21" cy="21" r="4.4" fill="#673944"/><circle cx="21" cy="42" r="5.6" fill="#673944"/><circle cx="21" cy="63" r="6.6" fill="#673944"/><circle cx="21" cy="84" r="7.3" fill="#673944"/><circle cx="21" cy="105" r="7.8" fill="#673944"/><circle cx="21" cy="126" r="8.0" fill="#673944"/><circle cx="21" cy="147" r="7.9" fill="#673944"/><circle cx="21" cy="168" r="7.4" fill="#673944"/><circle cx="21" cy="189" r="6.7" fill="#673944"/><circle cx="21" cy="210" r="5.7" fill="#673944"/><circle cx="21" cy="231" r="4.5" fill="#673944"/><circle cx="21" cy="252" r="3.2" fill="#673944"/><circle cx="21" cy="273" r="2.2" fill="#673944"/><circle cx="21" cy="294" r="3.5" fill="#673944"/><circle cx="21" cy="315" r="4.8" fill="#673944"/><circle cx="42" cy="0" r="4.1" fill="#673944"/><circle cx="42" cy="21" r="5.3" fill="#673944"/><circle cx="42" cy="42" r="6.4" fill="#673944"/><circle cx="42" cy="63" r="7.2" fill="#673944"/><circle cx="42" cy="84" r="7.7" fill="#673944"/><circle cx="42" cy="105" r="8.0" fill="#673944"/><circle cx="42" cy="126" r="7.9" fill="#673944"/><circle cx="42" cy="147" r="7.5" fill="#673944"/><circle cx="42" cy="168" r="6.9" fill="#673944"/><circle cx="42" cy="189" r="5.9" fill="#673944"/><circle cx="42" cy="210" r="4.8" fill="#673944"/><circle cx="42" cy="231" r="3.5" fill="#673944"/><circle cx="42" cy="252" r="2.1" fill="#673944"/><circle cx="42" cy="273" r="3.2" fill="#673944"/><circle cx="42" cy="294" r="4.5" fill="#673944"/><circle cx="42" cy="315" r="5.7" fill="#673944"/><circle cx="63" cy="0" r="5.1" fill="#673944"/><circle cx="63" cy="21" r="6.2" fill="#673944"/><circle cx="63" cy="42" r="7.0" fill="#673944"/><circle cx="63" cy="63" r="7.7" fill="#673944"/><circle cx="63" cy="84" r="8.0" fill="#673944"/><circle cx="63" cy="105" r="8.0" fill="#673944"/><circle cx="63" cy="126" r="7.6" fill="#673944"/><circle cx="63" cy="147" r="7.0" fill="#673944"/><circle cx="63" cy="168" r="6.1" fill="#673944"/><circle cx="63" cy="189" r="5.0" fill="#673944"/><circle cx="63" cy="210" r="3.8" fill="#673944"/><circle cx="63" cy="231" r="2.4" fill="#673944"/><circle cx="63" cy="252" r="2.9" fill="#673944"/><circle cx="63" cy="273" r="4.3" fill="#673944"/><circle cx="63" cy="294" r="5.5" fill="#673944"/><circle cx="63" cy="315" r="6.5" fill="#f79b7c"/><circle cx="84" cy="0" r="6.0" fill="#673944"/><circle cx="84" cy="21" r="6.9" fill="#673944"/><circle cx="84" cy="42" r="7.5" fill="#673944"/><circle cx="84" cy="63" r="7.9" fill="#673944"/><circle cx="84" cy="84" r="8.0" fill="#673944"/><circle cx="84" cy="105" r="7.7" fill="#673944"/><circle cx="84" cy="126" r="7.2" fill="#673944"/><circle cx="84" cy="147" r="6.4" fill="#673944"/><circle cx="84" cy="168" r="5.3" fill="#673944"/><circle cx="84" cy="189" r="4.1" fill="#673944"/><circle cx="84" cy="210" r="2.7" fill="#673944"/><circle cx="84" cy="231" r="2.6" fill="#673944"/><circle cx="84" cy="252" r="4.0" fill="#673944"/><circle cx="84" cy="273" r="5.2" fill="#f79b7c"/><circle cx="84" cy="294" r="6.3" fill="#f79b7c"/><circle cx="84" cy="315" r="7.1" fill="#f79b7c"/><circle cx="105" cy="0" r="6.7" fill="#673944"/><circle cx="105" cy="21" r="7.4" fill="#673944"/><circle cx="105" cy="42" r="7.9" fill="#673944"/><circle cx="105" cy="63" r="8.0" fill="#673944"/><circle cx="105" cy="84" r="7.8" fill="#673944"/><circle cx="105" cy="105" r="7.3" fill="#673944"/><circle cx="105" cy="126" r="6.6" fill="#673944"/><circle cx="105" cy="147" r="5.5" fill="#673944"/><circle cx="105" cy="168" r="4.3" fill="#673944"/><circle cx="105" cy="189" r="3.0" fill="#673944"/><circle cx="105" cy="210" r="2.4" fill="#673944"/><circle cx="105" cy="231" r="3.7" fill="#673944"/><circle cx="105" cy="252" r="5.0" fill="#f79b7c"/><circle cx="105" cy="273" r="6.1" fill="#f79b7c"/><circle cx="105" cy="294" r="7.0" fill="#f79b7c"/><circle cx="105" cy="315" r="7.6" fill="#f79b7c"/><circle cx="126" cy="0" r="7.3" fill="#673944"/><circle cx="126" cy="21" r="7.8" fill="#673944"/><circle cx="126" cy="42" r="8.0" fill="#673944"/><circle cx="126" cy="63" r="7.9" fill="#673944"/><circle cx="126" cy="84" r="7.5" fill="#673944"/><circle cx="126" cy="105" r="6.7" fill="#673944"/><circle cx="126" cy="126" r="5.8" fill="#673944"/><circle cx="126" cy="147" r="4.6" fill="#673944"/><circle cx="126" cy="168" r="3.3" fill="#673944"/><circle cx="126" cy="189" r="2.1" fill="#673944"/><circle cx="126" cy="210" r="3.4" fill="#f79b7c"/><circle cx="126" cy="231" r="4.7" fill="#f79b7c"/><circle cx="126" cy="252" r="5.9" fill="#f79b7c"/><circle cx="126" cy="273" r="6.8" fill="#f79b7c"/><circle cx="126" cy="294" r="7.5" fill="#f79b7c"/><circle cx="126" cy="315" r="7.9" fill="#f79b7c"/><circle cx="147" cy="0" r="7.7" fill="#673944"/><circle cx="147" cy="21" r="8.0" fill="#673944"/><circle cx="147" cy="42" r="7.9" fill="#673944"/><circle cx="147" cy="63" r="7.6" fill="#673944"/><circle cx="147" cy="84" r="6.9" fill="#673944"/><circle cx="147" cy="105" r="6.0" fill="#673944"/><circle cx="147" cy="126" r="4.9" fill="#673944"/><circle cx="147" cy="147" r="3.6" fill="#673944"/><circle cx="147" cy="168" r="2.2" fill="#673944"/><circle cx="147" cy="189" r="3.1" fill="#f79b7c"/><circle cx="147" cy="210" r="4.4" fill="#f79b7c"/><circle cx="147" cy="231" r="5.6" fill="#f79b7c"/><circle cx="147" cy="252" r="6.6" fill="#f79b7c"/><circle cx="147" cy="273" r="7.4" fill="#f79b7c"/><circle cx="147" cy="294" r="7.8" fill="#f79b7c"/><circle cx="147" cy="315" r="8.0" fill="#f79b7c"/><circle cx="168" cy="0" r="7.9" fill="#673944"/><circle cx="168" cy="21" r="8.0" fill="#673944"/><circle cx="168" cy="42" r="7.7" fill="#673944"/><circle cx="168" cy="63" r="7.1" fill="#673944"/><circle cx="168" cy="84" r="6.2" fill="#673944"/><circle cx="168" cy="105" r="5.1" fill="#673944"/><circle cx="168" cy="126" r="3.9" fill="#673944"/><circle cx="168" cy="147" r="2.5" fill="#673944"/><circle cx="168" cy="168" r="2.8" fill="#f79b7c"/><circle cx="168" cy="189" r="4.2" fill="#f79b7c"/><circle cx="168" cy="210" r="5.4" fill="#f79b7c"/><circle cx="168" cy="231" r="6.4" fill="#f79b7c"/><circle cx="168" cy="252" r="7.2" fill="#f79b7c"/><circle cx="168" cy="273" r="7.8" fill="#f79b7c"/><circle cx="168" cy="294" r="8.0" fill="#f79b7c"/><circle cx="168" cy="315" r="7.9" fill="#f79b7c"/><circle cx="189" cy="0" r="8.0" fill="#673944"/><circle cx="189" cy="21" r="7.8" fill="#673944"/><circle cx="189" cy="42" r="7.2" fill="#673944"/><circle cx="189" cy="63" r="6.4" fill="#673944"/><circle cx="189" cy="84" r="5.4" fill="#673944"/><circle cx="189" cy="105" r="4.2" fill="#673944"/><circle cx="189" cy="126" r="2.8" fill="#673944"/><circle cx="189" cy="147" r="2.5" fill="#f79b7c"/><circle cx="189" cy="168" r="3.9" fill="#f79b7c"/><circle cx="189" cy="189" r="5.1" fill="#f79b7c"/><circle cx="189" cy="210" r="6.2" fill="#f79b7c"/><circle cx="189" cy="231" r="7.1" fill="#f79b7c"/><circle cx="189" cy="252" r="7.7" fill="#f79b7c"/><circle cx="189" cy="273" r="8.0" fill="#f79b7c"/><circle cx="189" cy="294" r="8.0" fill="#f79b7c"/><circle cx="189" cy="315" r="7.6" fill="#f79b7c"/><circle cx="210" cy="0" r="7.8" fill="#673944"/><circle cx="210" cy="21" r="7.4" fill="#673944"/><circle cx="210" cy="42" r="6.6" fill="#673944"/><circle cx="210" cy="63" r="5.6" fill="#673944"/><circle cx="210" cy="84" r="4.5" fill="#673944"/><circle cx="210" cy="105" r="3.1" fill="#673944"/><circle cx="210" cy="126" r="2.2" fill="#673944"/><circle cx="210" cy="147" r="3.6" fill="#f79b7c"/><circle cx="210" cy="168" r="4.9" fill="#f79b7c"/><circle cx="210" cy="189" r="6.0" fill="#f79b7c"/><circle cx="210" cy="210" r="6.9" fill="#f79b7c"/><circle cx="210" cy="231" r="7.6" fill="#f79b7c"/><circle cx="210" cy="252" r="7.9" fill="#f79b7c"/><circle cx="210" cy="273" r="8.0" fill="#f79b7c"/><circle cx="210" cy="294" r="7.7" fill="#f79b7c"/><circle cx="210" cy="315" r="7.2" fill="#f79b7c"/><circle cx="231" cy="0" r="7.5" fill="#673944"/><circle cx="231" cy="21" r="6.8" fill="#673944"/><circle cx="231" cy="42" r="5.9" fill="#673944"/><circle cx="231" cy="63" r="4.7" fill="#673944"/><circle cx="231" cy="84" r="3.4" fill="#673944"/><circle cx="231" cy="105" r="2.1" fill="#673944"/><circle cx="231" cy="126" r="3.3" fill="#f79b7c"/><circle cx="231" cy="147" r="4.6" fill="#f79b7c"/><circle cx="231" cy="168" r="5.8" fill="#f79b7c"/><circle cx="231" cy="189" r="6.7" fill="#f79b7c"/><circle cx="231" cy="210" r="7.4" fill="#f79b7c"/><circle cx="231" cy="231" r="7.9" fill="#f79b7c"/><circle cx="231" cy="252" r="8.0" fill="#f79b7c"/><circle cx="231" cy="273" r="7.8" fill="#f79b7c"/><circle cx="231" cy="294" r="7.3" fill="#f79b7c"/><circle cx="231" cy="315" r="6.5" fill="#f79b7c"/><circle cx="252" cy="0" r="7.0" fill="#673944"/><circle cx="252" cy="21" r="6.1" fill="#673944"/><circle cx="252" cy="42" r="5.0" fill="#673944"/><circle cx="252" cy="63" r="3.7" fill="#673944"/><circle cx="252" cy="84" r="2.4" fill="#673944"/><circle cx="252" cy="105" r="3.0" fill="#673944"/><circle cx="252" cy="126" r="4.3" fill="#673944"/><circle cx="252" cy="147" r="5.5" fill="#f79b7c"/><circle cx="252" cy="168" r="6.5" fill="#f79b7c"/><circle cx="252" cy="189" r="7.3" fill="#f79b7c"/><circle cx="252" cy="210" r="7.8" fill="#f79b7c"/><circle cx="252" cy="231" r="8.0" fill="#f79b7c"/><circle cx="252" cy="252" r="7.9" fill="#f79b7c"/><circle cx="252" cy="273" r="7.4" fill="#f79b7c"/><circle cx="252" cy="294" r="6.7" fill="#f79b7c"/><circle cx="252" cy="315" r="5.7" fill="#f79b7c"/><circle cx="273" cy="0" r="6.3" fill="#673944"/><circle cx="273" cy="21" r="5.2" fill="#673944"/><circle cx="273" cy="42" r="4.0" fill="#673944"/><circle cx="273" cy="63" r="2.7" fill="#673944"/><circle cx="273" cy="84" r="2.7" fill="#673944"/><circle cx="273" cy="105" r="4.0" fill="#673944"/><circle cx="273" cy="126" r="5.3" fill="#673944"/><circle cx="273" cy="147" r="6.3" fill="#f79b7c"/><circle cx="273" cy="168" r="7.2" fill="#f79b7c"/><circle cx="273" cy="189" r="7.7" fill="#f79b7c"/><circle cx="273" cy="210" r="8.0" fill="#f79b7c"/><circle cx="273" cy="231" r="7.9" fill="#f79b7c"/><circle cx="273" cy="252" r="7.6" fill="#f79b7c"/><circle cx="273" cy="273" r="6.9" fill="#f79b7c"/><circle cx="273" cy="294" r="6.0" fill="#f79b7c"/><circle cx="273" cy="315" r="4.8" fill="#f79b7c"/><circle cx="294" cy="0" r="5.5" fill="#673944"/><circle cx="294" cy="21" r="4.3" fill="#673944"/><circle cx="294" cy="42" r="3.0" fill="#673944"/><circle cx="294" cy="63" r="2.4" fill="#673944"/><circle cx="294" cy="84" r="3.8" fill="#673944"/><circle cx="294" cy="105" r="5.0" fill="#673944"/><circle cx="294" cy="126" r="6.1" fill="#673944"/><circle cx="294" cy="147" r="7.0" fill="#f79b7c"/><circle cx="294" cy="168" r="7.6" fill="#f79b7c"/><circle cx="294" cy="189" r="8.0" fill="#f79b7c"/><circle cx="294" cy="210" r="8.0" fill="#f79b7c"/><circle cx="294" cy="231" r="7.7" fill="#f79b7c"/><circle cx="294" cy="252" r="7.1" fill="#f79b7c"/><circle cx="294" cy="273" r="6.2" fill="#f79b7c"/><circle cx="294" cy="294" r="5.1" fill="#f79b7c"/><circle cx="294" cy="315" r="3.8" fill="#f79b7c"/><circle cx="315" cy="0" r="4.6" fill="#673944"/><circle cx="315" cy="21" r="3.3" fill="#673944"/><circle cx="315" cy="42" r="2.1" fill="#673944"/><circle cx="315" cy="63" r="3.5" fill="#673944"/><circle cx="315" cy="84" r="4.8" fill="#673944"/><circle cx="315" cy="105" r="5.9" fill="#673944"/><circle cx="315" cy="126" r="6.8" fill="#673944"/><circle cx="315" cy="147" r="7.5" fill="#673944"/><circle cx="315" cy="168" r="7.9" fill="#f79b7c"/><circle cx="315" cy="189" r="8.0" fill="#f79b7c"/><circle cx="315" cy="210" r="7.8" fill="#f79b7c"/><circle cx="315" cy="231" r="7.2" fill="#f79b7c"/><circle cx="315" cy="252" r="6.4" fill="#f79b7c"/><circle cx="315" cy="273" r="5.4" fill="#f79b7c"/><circle cx="315" cy="294" r="4.1" fill="#f79b7c"/><circle cx="315" cy="315" r="2.8" fill="#f79b7c"/><circle cx="336" cy="0" r="3.6" fill="#673944"/><circle cx="336" cy="21" r="2.2" fill="#673944"/><circle cx="336" cy="42" r="3.2" fill="#673944"/><circle cx="336" cy="63" r="4.5" fill="#673944"/><circle cx="336" cy="84" r="5.7" fill="#673944"/><circle cx="336" cy="105" r="6.7" fill="#673944"/><circle cx="336" cy="126" r="7.4" fill="#673944"/><circle cx="336" cy="147" r="7.9" fill="#673944"/><circle cx="336" cy="168" r="8.0" fill="#f79b7c"/><circle cx="336" cy="189" r="7.8" fill="#f79b7c"/><circle cx="336" cy="210" r="7.4" fill="#f79b7c"/><circle cx="336" cy="231" r="6.6" fill="#f79b7c"/><circle cx="336" cy="252" r="5.6" fill="#f79b7c"/><circle cx="336" cy="273" r="4.4" fill="#f79b7c"/><circle cx="336" cy="294" r="3.1" fill="#f79b7c"/><circle cx="336" cy="315" r="2.3" fill="#f79b7c"/><circle cx="357" cy="0" r="2.5" fill="#673944"/><circle cx="357" cy="21" r="2.9" fill="#673944"/><circle cx="357" cy="42" r="4.2" fill="#673944"/><circle cx="357" cy="63" r="5.4" fill="#673944"/><circle cx="357" cy="84" r="6.5" fill="#673944"/><circle cx="357" cy="105" r="7.3" fill="#673944"/><circle cx="357" cy="126" r="7.8" fill="#673944"/><circle cx="357" cy="147" r="8.0" fill="#673944"/><circle cx="357" cy="168" r="7.9" fill="#f79b7c"/><circle cx="357" cy="189" r="7.5" fill="#f79b7c"/><circle cx="357" cy="210" r="6.8" fill="#f79b7c"/><circle cx="357" cy="231" r="5.8" fill="#f79b7c"/><circle cx="357" cy="252" r="4.7" fill="#f79b7c"/><circle cx="357" cy="273" r="3.4" fill="#f79b7c"/><circle cx="357" cy="294" r="2.0" fill="#f79b7c"/><circle cx="357" cy="315" r="3.3" fill="#f79b7c"/><circle cx="378" cy="0" r="2.6" fill="#673944"/><circle cx="378" cy="21" r="3.9" fill="#673944"/><circle cx="378" cy="42" r="5.2" fill="#673944"/><circle cx="378" cy="63" r="6.3" fill="#673944"/><circle cx="378" cy="84" r="7.1" fill="#673944"/><circle cx="378" cy="105" r="7.7" fill="#673944"/><circle cx="378" cy="126" r="8.0" fill="#673944"/><circle cx="378" cy="147" r="7.9" fill="#673944"/><circle cx="378" cy="168" r="7.6" fill="#f79b7c"/><circle cx="378" cy="189" r="7.0" fill="#f79b7c"/><circle cx="378" cy="210" r="6.1" fill="#f79b7c"/><circle cx="378" cy="231" r="4.9" fill="#f79b7c"/><circle cx="378" cy="252" r="3.7" fill="#f79b7c"/><circle cx="378" cy="273" r="2.3" fill="#f79b7c"/><circle cx="378" cy="294" r="3.1" fill="#f79b7c"/><circle cx="378" cy="315" r="4.4" fill="#f79b7c"/><circle cx="399" cy="0" r="3.6" fill="#673944"/><circle cx="399" cy="21" r="4.9" fill="#673944"/><circle cx="399" cy="42" r="6.0" fill="#673944"/><circle cx="399" cy="63" r="6.9" fill="#673944"/><circle cx="399" cy="84" r="7.6" fill="#673944"/><circle cx="399" cy="105" r="7.9" fill="#673944"/><circle cx="399" cy="126" r="8.0" fill="#673944"/><circle cx="399" cy="147" r="7.7" fill="#673944"/><circle cx="399" cy="168" r="7.1" fill="#f79b7c"/><circle cx="399" cy="189" r="6.3" fill="#f79b7c"/><circle cx="399" cy="210" r="5.2" fill="#f79b7c"/><circle cx="399" cy="231" r="4.0" fill="#f79b7c"/><circle cx="399" cy="252" r="2.6" fill="#f79b7c"/><circle cx="399" cy="273" r="2.8" fill="#f79b7c"/><circle cx="399" cy="294" r="4.1" fill="#f79b7c"/><circle cx="399" cy="315" r="5.3" fill="#f79b7c"/><circle cx="420" cy="0" r="4.7" fill="#673944"/><circle cx="420" cy="21" r="5.8" fill="#673944"/><circle cx="420" cy="42" r="6.8" fill="#673944"/><circle cx="420" cy="63" r="7.5" fill="#673944"/><circle cx="420" cy="84" r="7.9" fill="#673944"/><circle cx="420" cy="105" r="8.0" fill="#673944"/><circle cx="420" cy="126" r="7.8" fill="#673944"/><circle cx="420" cy="147" r="7.3" fill="#f79b7c"/><circle cx="420" cy="168" r="6.5" fill="#f79b7c"/><circle cx="420" cy="189" r="5.5" fill="#f79b7c"/><circle cx="420" cy="210" r="4.2" fill="#f79b7c"/><circle cx="420" cy="231" r="2.9" fill="#f79b7c"/><circle cx="420" cy="252" r="2.5" fill="#f79b7c"/><circle cx="420" cy="273" r="3.8" fill="#f79b7c"/><circle cx="420" cy="294" r="5.1" fill="#f79b7c"/><circle cx="420" cy="315" r="6.2" fill="#f79b7c"/><circle cx="441" cy="0" r="5.6" fill="#673944"/><circle cx="441" cy="21" r="6.6" fill="#673944"/><circle cx="441" cy="42" r="7.3" fill="#673944"/><circle cx="441" cy="63" r="7.8" fill="#673944"/><circle cx="441" cy="84" r="8.0" fill="#673944"/><circle cx="441" cy="105" r="7.9" fill="#673944"/><circle cx="441" cy="126" r="7.4" fill="#f79b7c"/><circle cx="441" cy="147" r="6.7" fill="#f79b7c"/><circle cx="441" cy="168" r="5.7" fill="#f79b7c"/><circle cx="441" cy="189" r="4.5" fill="#f79b7c"/><circle cx="441" cy="210" r="3.2" fill="#f79b7c"/><circle cx="441" cy="231" r="2.2" fill="#f79b7c"/><circle cx="441" cy="252" r="3.5" fill="#f79b7c"/><circle cx="441" cy="273" r="4.8" fill="#f79b7c"/><circle cx="441" cy="294" r="5.9" fill="#f79b7c"/><circle cx="441" cy="315" r="6.9" fill="#f79b7c"/><circle cx="462" cy="0" r="6.4" fill="#673944"/><circle cx="462" cy="21" r="7.2" fill="#673944"/><circle cx="462" cy="42" r="7.7" fill="#673944"/><circle cx="462" cy="63" r="8.0" fill="#673944"/><circle cx="462" cy="84" r="7.9" fill="#673944"/><circle cx="462" cy="105" r="7.5" fill="#f79b7c"/><circle cx="462" cy="126" r="6.9" fill="#f79b7c"/><circle cx="462" cy="147" r="5.9" fill="#f79b7c"/><circle cx="462" cy="168" r="4.8" fill="#f79b7c"/><circle cx="462" cy="189" r="3.5" fill="#f79b7c"/><circle cx="462" cy="210" r="2.1" fill="#f79b7c"/><circle cx="462" cy="231" r="3.2" fill="#f79b7c"/><circle cx="462" cy="252" r="4.5" fill="#f79b7c"/><circle cx="462" cy="273" r="5.7" fill="#f79b7c"/><circle cx="462" cy="294" r="6.7" fill="#f79b7c"/><circle cx="462" cy="315" r="7.4" fill="#f79b7c"/><circle cx="483" cy="0" r="7.0" fill="#673944"/><circle cx="483" cy="21" r="7.7" fill="#673944"/><circle cx="483" cy="42" r="8.0" fill="#673944"/><circle cx="483" cy="63" r="8.0" fill="#673944"/><circle cx="483" cy="84" r="7.6" fill="#f79b7c"/><circle cx="483" cy="105" r="7.0" fill="#f79b7c"/><circle cx="483" cy="126" r="6.1" fill="#f79b7c"/><circle cx="483" cy="147" r="5.0" fill="#f79b7c"/><circle cx="483" cy="168" r="3.8" fill="#f79b7c"/><circle cx="483" cy="189" r="2.4" fill="#f79b7c"/><circle cx="483" cy="210" r="2.9" fill="#f79b7c"/><circle cx="483" cy="231" r="4.3" fill="#f79b7c"/><circle cx="483" cy="252" r="5.5" fill="#f79b7c"/><circle cx="483" cy="273" r="6.5" fill="#f79b7c"/><circle cx="483" cy="294" r="7.3" fill="#f79b7c"/><circle cx="483" cy="315" r="7.8" fill="#f79b7c"/><circle cx="504" cy="0" r="7.5" fill="#673944"/><circle cx="504" cy="21" r="7.9" fill="#673944"/><circle cx="504" cy="42" r="8.0" fill="#f79b7c"/><circle cx="504" cy="63" r="7.7" fill="#f79b7c"/><circle cx="504" cy="84" r="7.2" fill="#f79b7c"/><circle cx="504" cy="105" r="6.4" fill="#f79b7c"/><circle cx="504" cy="126" r="5.3" fill="#f79b7c"/><circle cx="504" cy="147" r="4.1" fill="#f79b7c"/><circle cx="504" cy="168" r="2.7" fill="#f79b7c"/><circle cx="504" cy="189" r="2.6" fill="#f79b7c"/><circle cx="504" cy="210" r="4.0" fill="#f79b7c"/><circle cx="504" cy="231" r="5.2" fill="#f79b7c"/><circle cx="504" cy="252" r="6.3" fill="#f79b7c"/><circle cx="504" cy="273" r="7.1" fill="#f79b7c"/><circle cx="504" cy="294" r="7.7" fill="#f79b7c"/><circle cx="504" cy="315" r="8.0" fill="#f79b7c"/></svg></div>
+  <div class="eyebrow">Machine learning</div>
+  <h3>Skin lesion classification<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3></a>
+  <p>How often is a model right when it says it’s 90% confident? I compared three ways to estimate confidence on 450 held-out images.</p>
+  <a class="text-link" href="/projects/skin-lesion-uncertainty/#compare">Compare models<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+ </article><article id="brain-tumor-uncertainty" class="work-item" data-entry="brain-tumor-uncertainty">
+  <span id="brain-tumor" class="anchor"></span>
+  <a href="/projects/brain-tumor-uncertainty/"><div aria-hidden="true" class="cover art-brain-tumor-uncertainty"><svg viewBox="60 151 340 211"><image href="/assets/images/brats_uncertainty.png" width="1920" height="480" style="filter:brightness(.88) contrast(2.05)"/><image href="/assets/images/brats_uncertainty.png" width="1920" height="480" x="-1392" style="mix-blend-mode:screen;filter:saturate(2)"/></svg></div>
+  <div class="eyebrow">Machine learning</div>
+  <h3>Uncertainty in brain MRI<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3></a>
+  <p>I trained three models to outline tumor regions on MRI slices and mapped where the models disagreed about the boundary.</p>
+  <a class="text-link" href="/projects/brain-tumor-uncertainty/#compare">Compare models<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+ </article><article id="sar-flood-aws" class="work-item" data-entry="sar-flood-aws">
 
-  <!-- ============================================================
-       2. Serverless SAR flood-extent API on AWS
-       Detail page: /projects/sar-flood-aws/
-       ============================================================ -->
-  <article class="project flip" id="sar-flood-aws">
-    <div class="proj-media">
-      <div class="proj-thumb">
-        <img src="/assets/images/sar_flood_aws_architecture.png"
-             alt="Architecture diagram. A caller uploads a Sentinel-1 scene to S3 via a presigned URL. API Gateway plus a Lambda kicker writes a job to DynamoDB and invokes a SageMaker serverless endpoint. The mask and GeoJSON return through presigned S3 URLs."
-             loading="lazy" />
-      </div>
-      <div class="proj-meta-row">
-        <div class="vm-cell">Inference<b>SageMaker</b></div>
-        <div class="vm-cell">IaC<b>AWS CDK</b></div>
-        <div class="vm-cell">CI/CD<b>GitHub Actions</b></div>
-      </div>
-    </div>
-    <div class="proj-body">
-      <div class="proj-status shipped"><span class="stat-dot"></span> Shipped &middot; live API, IaC, CI/CD</div>
-      <h2>Serverless SAR flood-extent API on AWS.</h2>
-      <div class="proj-tags">
-        <span class="tag accent">MLOps</span>
-        <span class="tag blue">Serverless</span>
-        <span class="tag green">Infrastructure as code</span>
-      </div>
-      <p>
-        The flood model deployed as a live serverless inference API. POST a
-        Sentinel-1 scene, get back a flood mask and GeoJSON polygons. The API
-        is asynchronous because inference can outrun API Gateway's 29 second
-        limit, and SageMaker Serverless scales to zero, so idle cost is zero.
-      </p>
-      <dl class="meta-dl">
-        <dt>Latency</dt><dd>1.2 s warm &middot; 14 s cold</dd>
-        <dt>Cost</dt><dd>$0 idle &middot; under 1 cent / call</dd>
-        <dt>Stack</dt><dd>CDK, SageMaker, Lambda, API Gateway</dd>
-        <dt>Status</dt><dd>Shipped &middot; live web demo</dd>
-      </dl>
-      <div class="actions-row">
-        <a class="btn primary" href="/projects/sar-flood-aws/">Read the full project &rarr;</a>
-        <a class="btn coral" href="/projects/flood-demo.html">Try the live demo</a>
-      </div>
-    </div>
-  </article>
-
-  <!-- ============================================================
-       3. Skin lesion classification with calibrated uncertainty
-       Detail page: /projects/skin-lesion-uncertainty/
-       ============================================================ -->
-  <article class="project" id="skin-lesion">
-    <div class="proj-media">
-      <div class="proj-thumb">
-        <img src="/assets/images/isic_worked_examples.png"
-             alt="Two rows of real ISIC dermoscopy test lesions. Top row: cases where the five-member Deep Ensemble is confident and correct. Bottom row: the lesions where the members disagree most, dark and irregular pigmented lesions that are the genuinely harder cases."
-             loading="lazy" />
-      </div>
-      <div class="proj-meta-row">
-        <div class="vm-cell">Model<b>ResNet-50 ensemble</b></div>
-        <div class="vm-cell">Method<b>Deep Ensembles</b></div>
-        <div class="vm-cell">Tools<b>PyTorch, timm</b></div>
-      </div>
-    </div>
-    <div class="proj-body">
-      <div class="proj-status shipped"><span class="stat-dot"></span> Shipped &middot; code, model, live demo</div>
-      <h2>Skin lesion classification with calibrated uncertainty.</h2>
-      <div class="proj-tags">
-        <span class="tag accent">Computer vision</span>
-        <span class="tag blue">Deep learning</span>
-        <span class="tag green">Uncertainty</span>
-      </div>
-      <p>
-        Benign or malignant from a dermoscopy image, with a calibrated
-        confidence and a measure of how much the ensemble disagrees. The
-        differentiator is calibration reported next to accuracy for every
-        model. One of two applications on a shared uncertainty framework.
-      </p>
-      <dl class="meta-dl">
-        <dt>Discrimination</dt><dd>AUROC 0.993 &middot; acc 0.951</dd>
-        <dt>Calibration</dt><dd>ECE 0.017 &middot; NLL 0.118</dd>
-        <dt>Method</dt><dd>Deep Ensemble (K=5) vs MC Dropout</dd>
-        <dt>Status</dt><dd>Shipped &middot; live Hugging Face Space</dd>
-      </dl>
-      <div class="actions-row">
-        <a class="btn primary" href="/projects/skin-lesion-uncertainty/">Read the full project &rarr;</a>
-        <a class="btn coral" href="https://huggingface.co/spaces/Governor6191/isic-skin-lesion-uncertainty" target="_blank" rel="noopener">Try the live demo</a>
-      </div>
-    </div>
-  </article>
-
-  <!-- ============================================================
-       4. Brain tumor segmentation with per-voxel uncertainty
-       Detail page: /projects/brain-tumor-uncertainty/
-       ============================================================ -->
-  <article class="project flip" id="brain-tumor">
-    <div class="proj-media">
-      <div class="proj-thumb brats">
-        <img src="/assets/images/brats_uncertainty.png"
-             alt="Per-voxel uncertainty for brain tumor segmentation: FLAIR MRI input, predicted tumor mask, expert ground-truth mask, and the per-voxel uncertainty map. The uncertainty concentrates along the tumor boundary and through the heterogeneous core."
-             loading="lazy" />
-      </div>
-      <div class="proj-meta-row">
-        <div class="vm-cell">Model<b>2D-slice U-Net</b></div>
-        <div class="vm-cell">Method<b>Deep Ensembles</b></div>
-        <div class="vm-cell">Data<b>BraTS 2020</b></div>
-      </div>
-    </div>
-    <div class="proj-body">
-      <div class="proj-status shipped"><span class="stat-dot"></span> Shipped &middot; code and results public</div>
-      <h2>Brain tumor segmentation with per-voxel uncertainty.</h2>
-      <div class="proj-tags">
-        <span class="tag accent">Computer vision</span>
-        <span class="tag blue">Medical segmentation</span>
-        <span class="tag green">Uncertainty</span>
-      </div>
-      <p>
-        Tumor masks from multi-modal MRI, with an uncertainty value on every
-        voxel. The second application on the same framework, and the proof
-        that the shared core is reusable: same uncertainty engine and
-        calibration suite, only the model differs.
-      </p>
-      <dl class="meta-dl">
-        <dt>Overlap</dt><dd>Dice 0.828 &middot; IoU 0.708</dd>
-        <dt>Calibration</dt><dd>per-voxel ECE 0.0044</dd>
-        <dt>Data</dt><dd>BraTS 2020 &middot; 368 patients</dd>
-        <dt>Status</dt><dd>Shipped &middot; code + results public</dd>
-      </dl>
-      <div class="actions-row">
-        <a class="btn primary" href="/projects/brain-tumor-uncertainty/">Read the full project &rarr;</a>
-        <a class="btn ghost" href="https://github.com/Governor6191/medical-imaging-uncertainty" target="_blank" rel="noopener">Code on GitHub</a>
-      </div>
-    </div>
-  </article>
-
-</main>
-
-<div id="foot-mount"></div>
-
-<script src="chrome.js"></script>
+  <a href="/projects/sar-flood-aws/"><div aria-hidden="true" class="cover art-sar-flood-aws"><svg viewBox="0 0 500 310" fill="none" preserveAspectRatio="xMidYMid slice"><path transform="translate(0 0)" d="M128 85 250 26 372 85 250 144Z" stroke="#0733ab" stroke-width="2" fill="#2752f5"/><path transform="translate(0 17)" d="M128 85 250 26 372 85 250 144Z" stroke="#0733ab" stroke-width="2" fill="none"/><path transform="translate(0 34)" d="M128 85 250 26 372 85 250 144Z" stroke="#0733ab" stroke-width="2" fill="none"/><path transform="translate(0 51)" d="M128 85 250 26 372 85 250 144Z" stroke="#0733ab" stroke-width="2" fill="none"/><path transform="translate(0 68)" d="M128 85 250 26 372 85 250 144Z" stroke="#0733ab" stroke-width="2" fill="none"/><path transform="translate(0 85)" d="M128 85 250 26 372 85 250 144Z" stroke="#0733ab" stroke-width="2" fill="none"/><path transform="translate(0 102)" d="M128 85 250 26 372 85 250 144Z" stroke="#0733ab" stroke-width="2" fill="none"/><path transform="translate(0 119)" d="M128 85 250 26 372 85 250 144Z" stroke="#0733ab" stroke-width="2" fill="none"/></svg></div>
+  <div class="eyebrow">Cloud engineering</div>
+  <h3>A flood mapping API on AWS<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3></a>
+  <p>I deployed the radar model as an asynchronous service and checked whether the cloud and local versions returned the same map.</p>
+  <div class="tags"><span>SageMaker</span><span>Lambda</span><span>Docker</span><span>AWS CDK</span></div>
+ </article></div></section></main>
+<footer class="wrap end">
+<div class="reach"><div><span class="status"><i></i>Open to Summer 2027 roles</span><h2>Get in touch</h2><div class="email-row"><a href="mailto:mensahsylvesterarhin@gmail.com">mensahsylvesterarhin@gmail.com</a><button type="button" data-copy="mensahsylvesterarhin@gmail.com" aria-label="Copy email address"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg></button><span role="status"></span></div></div><div class="footer-links"><a class="social-icon" title="GitHub" aria-label="GitHub" href="https://github.com/Governor6191"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16">
+  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+</svg></a><a class="social-icon" title="LinkedIn" aria-label="LinkedIn" href="https://www.linkedin.com/in/mensah-sylvester-arhin-62a2b6242/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-linkedin" viewBox="0 0 16 16">
+  <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
+</svg></a><a class="text-link" href="/contact.html">Contact<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></div>
+<div class="copyright"><span>© 2026 Sylvester Arhin Mensah</span><a href="#">Back to top ↑</a></div>
+</footer>
 </body>
 </html>
