@@ -19,6 +19,7 @@ const glyphs = {
   rotate: 'M9 5 6 8l3 3M6 8h7c11 0 12 9-1 9C3 17 0 13 4 10',
   copy: 'M9 9h11v12H9zM15 6V3H4v12h2',
   close: 'M5 5l14 14M5 19 19 5',
+  reset: 'M4 4v6h6M4.5 10a8 8 0 1 1 1.6 7',
   plus: 'M4 12h16M12 4v16',
   minus: 'M4 12h16',
 }
@@ -140,7 +141,7 @@ export function shell({ page, title, description, path, body, demo = false }) {
 <link rel="stylesheet" href="/src/site.css">
 ${path.includes('tmc-math-hub') ? '<link rel="stylesheet" href="/src/catalog.css">' : ''}
 ${demo ? '<link rel="stylesheet" href="/src/explorer/style.css">' : ''}
-<link rel="stylesheet" href="/src/studio.css">
+<link rel="stylesheet" href="/src/studio.css">${page === 'home' || page === 'about' ? '\n<link rel="stylesheet" href="/src/globe.css">\n<script type="module" src="/src/globe.js"></script>' : ''}
 <script type="module" src="/src/site.js"></script>
 </head>
 <body data-page="${page}">

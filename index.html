@@ -29,6 +29,8 @@
 
 
 <link rel="stylesheet" href="/src/studio.css">
+<link rel="stylesheet" href="/src/globe.css">
+<script type="module" src="/src/globe.js"></script>
 <script type="module" src="/src/site.js"></script>
 </head>
 <body data-page="home">
@@ -188,14 +190,31 @@
  <h3>Principal component analysis<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3></a>
  <p>I coauthored an unpublished research manuscript on principal component analysis (PCA).</p><div class="meta">Coauthored · Unpublished</div>
  </article></div></section>
- <section id="about" class="wrap block home-about"><div class="orbit"><svg class="journey" viewBox="0 0 420 284" aria-hidden="true" fill="none">
+ <section id="about" class="wrap block home-about"><div class="orbit"><div class="journey" role="group" aria-label="My academic journey">
+  <svg class="journey-static" viewBox="0 0 420 284" aria-hidden="true" fill="none">
  <defs><radialGradient id="earth" cx="38%" cy="21%" r="80%"><stop stop-color="currentColor" stop-opacity=".34"/><stop offset=".7" stop-color="currentColor" stop-opacity=".06"/><stop offset="1" stop-color="currentColor" stop-opacity=".27"/></radialGradient></defs>
  <g transform="translate(210 142) rotate(-21)" stroke="currentColor" stroke-opacity=".38"><circle r="115" fill="url(#earth)"/><ellipse rx="115.0" ry="115"/><ellipse rx="113.6" ry="115"/><ellipse rx="109.5" ry="115"/><ellipse rx="102.8" ry="115"/><ellipse rx="93.6" ry="115"/><ellipse rx="82.2" ry="115"/><ellipse rx="68.8" ry="115"/><ellipse rx="53.7" ry="115"/><ellipse rx="37.4" ry="115"/><ellipse rx="20.1" ry="115"/><ellipse cx="0" cy="-95" rx="64.8" ry="11.0"/><ellipse cx="0" cy="-76" rx="86.3" ry="14.7"/><ellipse cx="0" cy="-57" rx="99.9" ry="17.0"/><ellipse cx="0" cy="-38" rx="108.5" ry="18.5"/><ellipse cx="0" cy="-19" rx="113.4" ry="19.3"/><ellipse cx="0" cy="0" rx="115.0" ry="19.6"/><ellipse cx="0" cy="19" rx="113.4" ry="19.3"/><ellipse cx="0" cy="38" rx="108.5" ry="18.5"/><ellipse cx="0" cy="57" rx="99.9" ry="17.0"/><ellipse cx="0" cy="76" rx="86.3" ry="14.7"/><ellipse cx="0" cy="95" rx="64.8" ry="11.0"/>
  <ellipse rx="183" ry="56" stroke-dasharray="3 6"/><ellipse rx="163" ry="47" opacity=".55"/></g>
  <path d="M292 170 Q223 19 125 109" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="6 4"/>
  <circle cx="292" cy="170" r="14" fill="var(--glow)"/><circle cx="292" cy="170" r="7" fill="var(--ink)"/><circle cx="292" cy="170" r="4" fill="var(--paper)"/><circle cx="125" cy="109" r="14" fill="var(--glow)"/><circle cx="125" cy="109" r="7" fill="var(--ink)"/><circle cx="125" cy="109" r="4" fill="var(--paper)"/>
  <g fill="var(--ink)" font-size="14" font-weight="730"><text x="26" y="103">Starkville</text><text x="315" y="184">Kumasi</text></g>
- </svg></div>
+ </svg>
+  <div class="globe" hidden>
+    <div class="globe-map">
+      <canvas role="slider" tabindex="0" aria-label="Rotate globe" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="-45" aria-describedby="globe-help"></canvas>
+      <button type="button" class="globe-city" data-city="kumasi" data-lat="6.69" data-lon="-1.62" aria-label="Explore Kumasi, Kwame Nkrumah University of Science and Technology" aria-pressed="false" aria-controls="globe-caption"><i></i>Kumasi</button><button type="button" class="globe-city" data-city="starkville" data-lat="33.46" data-lon="-88.82" aria-label="Explore Starkville, Mississippi State University" aria-pressed="false" aria-controls="globe-caption"><i></i>Starkville</button>
+    </div>
+    <span class="visually-hidden" id="globe-help">Drag or use the arrow keys to rotate. Home resets the view. Select a city to explore its degree.</span>
+    <div class="globe-bar">
+      <button type="button" class="circle globe-toggle" aria-label="Pause globe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8.5 5.5v13m7-13v13"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 5v14l11-7Z"/></svg></button>
+      <div id="globe-caption" aria-live="polite" aria-atomic="true">
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 5 6 8l3 3M6 8h7c11 0 12 9-1 9C3 17 0 13 4 10"/></svg> Drag to rotate</span>
+        <a hidden href="/about.html#education-kumasi"><strong>KNUST <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></strong>BSc in Mathematics</a><a hidden href="/about.html#education-starkville"><strong>Mississippi State <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></strong>PhD in Mathematical Sciences</a>
+      </div>
+      <button type="button" class="circle globe-reset" aria-label="Reset globe" title="Reset globe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 1.6 7"/></svg></button>
+    </div>
+  </div>
+</div></div>
  <div><h2>About me</h2><p>I’m a PhD student in Mathematical Sciences at Mississippi State University, focused on applied mathematics and statistics. I studied mathematics at Kwame Nkrumah University of Science and Technology in Kumasi, Ghana, where I first worked on routing problems.</p><div class="actions"><a class="text-link" href="/about.html">Experience and education<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="text-link" href="/teaching.html">Teaching<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></div></section></main>
 <footer class="wrap end">
 <div class="reach"><div><span class="status"><i></i>Open to Summer 2027 roles</span><h2>Get in touch</h2><div class="email-row"><a href="mailto:mensahsylvesterarhin@gmail.com">mensahsylvesterarhin@gmail.com</a><button type="button" data-copy="mensahsylvesterarhin@gmail.com" aria-label="Copy email address"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg></button><span role="status"></span></div></div><div class="footer-links"><a class="social-icon" title="GitHub" aria-label="GitHub" href="https://github.com/Governor6191"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16">

@@ -17,12 +17,14 @@
     {
       "title": "PhD in Mathematical Sciences",
       "org": "Mississippi State University",
+      "place": { "id": "starkville", "city": "Starkville", "label": "Mississippi State", "lat": 33.46, "lon": -88.82 },
       "dates": "Aug 2024 – May 2029 (expected)",
       "text": "I focus on applied mathematics and statistics, with coursework in regression, numerical analysis, scientific computing, optimization and machine learning."
     },
     {
       "title": "BSc in Mathematics",
       "org": "Kwame Nkrumah University of Science and Technology",
+      "place": { "id": "kumasi", "city": "Kumasi", "label": "KNUST", "lat": 6.69, "lon": -1.62 },
       "dates": "Aug 2023",
       "text": "I studied stochastic and financial modeling, statistics, dynamical systems and scientific computing. My undergraduate thesis explored ambulance routing in Kumasi, Ghana."
     }

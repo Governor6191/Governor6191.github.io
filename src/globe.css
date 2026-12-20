@@ -1,0 +1,170 @@
+.journey {
+  position: relative;
+  container-type: inline-size;
+  min-width: 0;
+}
+.journey-static {
+  display: block;
+  width: 100%;
+  aspect-ratio: 100 / 72;
+  margin-bottom: 60px;
+}
+.globe-map {
+  --inset: 18%;
+  width: 100%;
+  aspect-ratio: 100 / 72;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.globe-map canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  border-radius: 24px;
+}
+.globe-map canvas:active {
+  cursor: grabbing;
+}
+.globe-city {
+  position: absolute;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: clamp(12px, 3.25cqw, 15px);
+  font-weight: 730;
+  color: #f7fbff;
+  background: linear-gradient(150deg, #183e71f7, #041838fa);
+  box-shadow:
+    0 5px 14px #001e552b,
+    inset 0 1px 1px #ffffff35;
+  border: 1px solid #a5daff8c;
+  border-radius: 30px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+  touch-action: manipulation;
+}
+.globe-city::after {
+  content: '';
+  position: absolute;
+  inset: -5px 0;
+}
+.globe-city[data-city='starkville'] {
+  left: 0;
+  top: var(--inset);
+  --pin: #82f9ff;
+}
+.globe-city[data-city='kumasi'] {
+  right: 0;
+  top: calc(100% - var(--inset));
+  --pin: #ffc67a;
+}
+.globe-city i {
+  width: 8px;
+  height: 8px;
+  background: var(--pin);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--pin), transparent 45%);
+  border-radius: 50%;
+}
+.globe-city:hover,
+.globe-city[aria-pressed='true'] {
+  border-color: var(--pin);
+  box-shadow:
+    0 0 0 2px #0b3160,
+    0 5px 18px #17448547;
+}
+.globe-bar {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: center;
+  min-height: 60px;
+  max-width: 318px;
+  margin: auto;
+  text-align: center;
+  color: var(--ink);
+}
+.globe-bar .circle {
+  width: 40px;
+  height: 40px;
+  background-color: var(--glass);
+  border-color: var(--line);
+  touch-action: manipulation;
+}
+.globe-bar .circle:is(:hover, :focus-visible) {
+  background: var(--button);
+  color: white;
+}
+.globe-toggle[data-playing='true'] svg:last-child,
+.globe-toggle[data-playing='false'] svg:first-child {
+  display: none;
+}
+#globe-caption {
+  line-height: 1.4;
+  font-size: 13px;
+  font-weight: 560;
+}
+#globe-caption span,
+#globe-caption strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+}
+#globe-caption strong {
+  font-weight: 780;
+}
+#globe-caption a {
+  display: grid;
+  align-content: center;
+  min-height: 44px;
+  padding-inline: 4px;
+  text-wrap: balance;
+}
+#globe-caption strong svg {
+  width: 15px;
+  height: 15px;
+}
+#globe-caption a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.event[id^='education-'] {
+  scroll-margin-block: 12vh;
+}
+.event[id^='education-']:target {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--glow);
+}
+@container (width < 400px) {
+  .globe-map {
+    --inset: 12%;
+  }
+}
+@container (width < 320px) {
+  .globe-map {
+    --inset: 8%;
+  }
+  .globe-city {
+    padding-inline: 9px;
+    gap: 5px;
+  }
+  #globe-caption {
+    font-size: 12px;
+  }
+}
+@media print {
+  .globe {
+    display: none;
+  }
+  .journey-static {
+    display: block !important;
+    margin: 0;
+  }
+}

@@ -124,15 +124,15 @@ export function researchArt(id) {
   if (id === 'sample-referrals') return hubs()
   if (id === 'pca') return axes()
 }
-// A schematic academic journey. Longitude meridians are projected on a sphere.
-export function journey() {
+// Keep the static illustration available without a canvas or JavaScript.
+export function journeyFallback() {
   const meridians = seq(10, (i) => `<ellipse rx="${(115 * Math.cos(i * 0.155)).toFixed(1)}" ry="115"/>`)
   const latitudes = seq(11, (i) => {
     const y = (i - 5) * 19,
       r = Math.sqrt(115 ** 2 - y ** 2)
     return `<ellipse cx="0" cy="${y}" rx="${r.toFixed(1)}" ry="${(r * 0.17).toFixed(1)}"/>`
   })
-  return `<svg class="journey" viewBox="0 0 420 284" aria-hidden="true" fill="none">
+  return `<svg class="journey-static" viewBox="0 0 420 284" aria-hidden="true" fill="none">
  <defs><radialGradient id="earth" cx="38%" cy="21%" r="80%"><stop stop-color="currentColor" stop-opacity=".34"/><stop offset=".7" stop-color="currentColor" stop-opacity=".06"/><stop offset="1" stop-color="currentColor" stop-opacity=".27"/></radialGradient></defs>
  <g transform="translate(210 142) rotate(-21)" stroke="currentColor" stroke-opacity=".38"><circle r="115" fill="url(#earth)"/>${meridians}${latitudes}
  <ellipse rx="183" ry="56" stroke-dasharray="3 6"/><ellipse rx="163" ry="47" opacity=".55"/></g>

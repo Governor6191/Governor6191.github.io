@@ -16,7 +16,7 @@ import {
   contactLine,
 } from './src/layout.mjs'
 import { catalogActivity } from './src/catalog.mjs'
-import { journey } from './src/graphics.mjs'
+import { journeyFallback } from './src/graphics.mjs'
 import { art } from './src/art.mjs'
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const { featured, featuredResearch, pages, projectFilters, figures, researchNotes, traffic } = JSON.parse(
@@ -50,6 +50,25 @@ const researchList = (list = research) =>
  <p>${e(p.summary)}</p><div class="meta">${e(p.status)}</div>
  </article>`,
   )}</div>`
+const stops = data.education.filter(row => row.place).reverse()
+const journey = () => `<div class="journey" role="group" aria-label="My academic journey">
+  ${journeyFallback()}
+  <div class="globe" hidden>
+    <div class="globe-map">
+      <canvas role="slider" tabindex="0" aria-label="Rotate globe" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="-45" aria-describedby="globe-help"></canvas>
+      ${html(stops, ({ place, org }) => `<button type="button" class="globe-city" data-city="${e(place.id)}" data-lat="${place.lat}" data-lon="${place.lon}" aria-label="Explore ${e(place.city)}, ${e(org)}" aria-pressed="false" aria-controls="globe-caption"><i></i>${e(place.city)}</button>`)}
+    </div>
+    <span class="visually-hidden" id="globe-help">Drag or use the arrow keys to rotate. Home resets the view. Select a city to explore its degree.</span>
+    <div class="globe-bar">
+      <button type="button" class="circle globe-toggle" aria-label="Pause globe">${icon('pause')}${icon('play')}</button>
+      <div id="globe-caption" aria-live="polite" aria-atomic="true">
+        <span>${icon('rotate')} Drag to rotate</span>
+        ${html(stops, ({ place, title }) => `<a hidden href="/about.html#education-${e(place.id)}"><strong>${e(place.label)} ${icon('diagonal')}</strong>${e(title)}</a>`)}
+      </div>
+      <button type="button" class="circle globe-reset" aria-label="Reset globe" title="Reset globe">${icon('reset')}</button>
+    </div>
+  </div>
+</div>`
 const home = () =>
   hero() +
   `<section id="work" class="wrap block">${heading('Selected work', '/projects.html', 'All projects')}${cards(featured.map((id) => entries.find((p) => p.id === id)))}</section>
@@ -86,7 +105,7 @@ const allResearch = () =>
 const trafficIntro = () =>
   `<p class="deck">Change the traffic density on either side of a queue. This illustration uses the fitted free-flow speed of ${traffic.freeSpeed} mph and jam density of ${traffic.jamDensity} vehicles per mile per lane from my course paper. The slider settings are hypothetical.</p>`
 const timeline = (title, list) =>
-  `<section class="block wrap two-col timeline"><div><h2>${title}</h2>${title === 'Education' ? journey() : ''}</div><div class="history">${html(list, (row) => `<article class="event"><div class="meta">${e(row.dates)}</div><h3>${e(row.title)}</h3><strong>${e(row.org)}</strong><p>${e(row.text)}</p></article>`)}</div></section>`
+  `<section class="block wrap two-col timeline"><div><h2>${title}</h2>${title === 'Education' ? journey() : ''}</div><div class="history">${html(list, (row) => `<article class="event"${row.place ? ` id="education-${e(row.place.id)}"` : ''}><div class="meta">${e(row.dates)}</div><h3>${e(row.title)}</h3><strong>${e(row.org)}</strong><p>${e(row.text)}</p></article>`)}</div></section>`
 const cvPanel = () =>
   `<section class="wrap block two-col" id="cv"><h2>Download CVs</h2><div class="cv-list">${cvs()}</div></section>`
 
