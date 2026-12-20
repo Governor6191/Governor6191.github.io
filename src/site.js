@@ -1,5 +1,6 @@
 import { initNav } from './navigation.js'
 initNav()
+if (document.querySelector('[data-illustration]')) import('./illustrations.js').then(({ initCovers }) => initCovers())
 const filters = document.querySelector('.filters')
 if (filters) {
   const buttons = filters.querySelectorAll('button'),

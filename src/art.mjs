@@ -3,32 +3,41 @@ import { researchArt } from './graphics.mjs'
 export function art(id) {
   let content = ''
   if (id === 'sar-flood') {
-    content = `<svg viewBox="0 0 500 310" preserveAspectRatio="xMidYMid slice"><image href="/assets/images/flood-cover.jpg" width="500" height="310"/></svg>`
+    const map =
+      '<image href="/assets/images/flood-cover.jpg" width="500" height="310" preserveAspectRatio="xMidYMid slice"/>'
+    content = `<svg viewBox="0 0 500 310" preserveAspectRatio="xMidYMid slice">
+      <clipPath id="map-sweep"><rect width="500" height="310"/></clipPath>
+      <g style="filter:grayscale(1) brightness(.85)">${map}</g>
+      <g clip-path="url(#map-sweep)">${map}</g>
+      <path class="scan" d="M0 0V310" transform="translate(510)" stroke="#aff" stroke-width="3"/>
+    </svg>`
   } else if (id === 'brain-tumor-uncertainty') {
-    content = `<svg viewBox="60 151 340 211"><image href="/assets/images/brats_uncertainty.png" width="1920" height="480" style="filter:brightness(.88) contrast(2.05)"/><image href="/assets/images/brats_uncertainty.png" width="1920" height="480" x="-1392" style="mix-blend-mode:screen;filter:saturate(2)"/></svg>`
+    content = `<svg viewBox="60 151 340 211">
+      <clipPath id="mri-sweep"><rect x="60" y="151" width="340" height="211"/></clipPath>
+      <image href="/assets/images/brats_uncertainty.png" width="1920" height="480" style="filter:brightness(.88) contrast(2.05)"/>
+      <image href="/assets/images/brats_uncertainty.png" width="1920" height="480" x="-1392" clip-path="url(#mri-sweep)" style="mix-blend-mode:screen;filter:saturate(2)"/>
+      <path class="scan" d="M0 151V362" transform="translate(410)" stroke="#9de8ff" stroke-width="1.7"/>
+    </svg>`
   } else {
     const n = (count, fn) => Array.from({ length: count }, (_, i) => fn(i)).join('')
-    if (['aco', 'sample-referrals', 'pca'].includes(id)) content = researchArt(id)
-    else if (id === 'lwr') {
-      content = n(42, (i) => {
-        let x = i * 20 - 150
-        const wave = 303 - i * 5
-        return `<path d="M${x} 380 Q${x + 122} ${wave} ${x + 145} ${wave - 56} T${x + 170} ${wave - 178} L${x + 375} -200" stroke="${i % 4 === 1 ? '#aaf8ff' : '#76b8ff'}" opacity=".85" stroke-width="1.8"/>
-      <circle cx="${x + 145}" cy="${wave - 56}" r="5" fill="#ffbe79"/><circle cx="${x + 159}" cy="${wave - 97}" r="3.4" fill="#fff"/>`
-      })
-    } else if (id === 'sar-flood-aws') {
+    if (['lwr', 'aco', 'sample-referrals', 'pca'].includes(id)) content = researchArt(id)
+    else if (id === 'sar-flood-aws') {
       content = n(
         8,
         (i) =>
           `<path transform="translate(0 ${i * 17})" d="M128 85 250 26 372 85 250 144Z" stroke="#0733ab" stroke-width="2" fill="${i === 0 ? '#2752f5' : 'none'}"/>`,
       )
     } else if (id === 'skin-lesion-uncertainty') {
-      content = n(25, (i) =>
-        n(
-          16,
-          (j) =>
-            `<circle cx="${i * 21}" cy="${j * 21}" r="${(2 + 6 * Math.abs(Math.sin(0.18 * i + j * 0.23))).toFixed(1)}" fill="${j < 14 - i * 0.5 + 3 * Math.cos(i / 3) ? '#673944' : '#f79b7c'}"/>`,
-        ),
+      content = n(
+        25,
+        (i) =>
+          '<g>' +
+          n(
+            16,
+            (j) =>
+              `<circle cx="${i * 21}" cy="${j * 21}" r="${(2 + 6 * Math.abs(Math.sin(0.18 * i + j * 0.23))).toFixed(1)}" fill="${j < 14 - i * 0.5 + 3 * Math.cos(i / 3) ? '#673944' : '#f79b7c'}"/>`,
+          ) +
+          '</g>',
       )
     } else {
       content = n(
@@ -39,5 +48,5 @@ export function art(id) {
     }
     content = `<svg viewBox="0 0 500 310" fill="none" preserveAspectRatio="xMidYMid slice">${content}</svg>`
   }
-  return `<div aria-hidden="true" class="cover art-${id}">${content}</div>`
+  return `<div aria-hidden="true" data-illustration="${id}" class="cover art-${id}">${content}</div>`
 }

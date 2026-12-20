@@ -681,6 +681,58 @@ body {
 .work-item:hover .cover svg {
   transform: scale(1.045);
 }
+.work-item:has(.cover-motion) > a:first-of-type {
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-drag: none;
+}
+.cover-motion {
+  position: absolute;
+  touch-action: manipulation;
+  top: 24px;
+  left: 24px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: white;
+  border: 1px solid #ffffff6b;
+  border-radius: 50%;
+  background: #03172cbf;
+  backdrop-filter: blur(9px);
+  box-shadow: 0 2px 8px #0002;
+  transition: opacity .2s, background .2s;
+}
+.cover-motion::before {
+  content: '';
+  width: 10px;
+  height: 12px;
+  box-sizing: border-box;
+  border-inline: 3px solid;
+}
+.cover-motion[data-still="true"]::before {
+  margin-left: 3px;
+  border: 0;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.cover-motion:hover, .cover-motion:focus-visible {
+  background: #00233f;
+  outline-color: white;
+}
+@media (hover: hover) and (pointer: fine) {
+  .work-item:not(:hover):not(:focus-within) .cover-motion[data-still="false"] {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-item:has(.cover-motion):is(:hover, :focus-within),
+  .work-item:has(.cover-motion):is(:hover, :focus-within) .cover svg {
+    transform: none;
+  }
+}
+@media print {
+  .cover-motion { display: none; }
+}
 .art-aco {
   background: radial-gradient(ellipse at 60% 30%, #0f777b, #072536);
 }
