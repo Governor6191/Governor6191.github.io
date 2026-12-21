@@ -161,6 +161,11 @@ class CVPage:
 
     def work(self, items):
         for code, description in items:
+            if code == "treasury-pca":
+                self.entry("U.S. Treasury yield curve modeling", date="GitHub",
+                           href="https://github.com/Governor6191/treasury-pca")
+                self.paragraph(description)
+                continue
             group, item = WORK[code]
             url = urljoin(CV["website"], f"{group}/{code}/")
             if code == "tmc-math-hub":
@@ -202,7 +207,7 @@ def generate(category):
     pdf.setSubject(SITE["description"])
     data = CV[category]
     if category == "professional":
-        p = CVPage(pdf, category, 1, 10.15, 9.25)
+        p = CVPage(pdf, category, 1, 10.15, 7.7)
         p.paragraph(data["profile"])
         p.education()
         p.skills(5)
@@ -211,7 +216,7 @@ def generate(category):
         p.roles("Relevant experience", data["experience"])
         p.finish("Professional")
     else:
-        p = CVPage(pdf, category, 1, 10.55, 10.25)
+        p = CVPage(pdf, category, 1, 10.55, 8.8)
         p.paragraph(data["profile"])
         p.education(data["education"])
         p.section("Mathematical research")

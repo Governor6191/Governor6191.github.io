@@ -1,11 +1,15 @@
 {
   "website": "https://governor6191.github.io/",
   "professional": {
-    "profile": "PhD student focusing on applied mathematics and statistics. I use Python and SQL to clean and combine data, build predictive models and check how performance changes across populations and settings.",
+    "profile": "PhD student in Mathematical Sciences focusing on applied mathematics and statistics. I use Python and SQL to build and validate models for financial data, medical images and satellite imagery.",
     "work": [
       [
+        "treasury-pca",
+        "Modeled eight Treasury yields with constrained principal component analysis (PCA). On 228 daily changes in 2026, the model preserved a five-year spread exactly and explained 97.28% of overall variation."
+      ],
+      [
         "sar-flood",
-        "Trained a U-Net on 3,759 radar scenes. Across 105 hand-labeled test scenes, water-class F1 was 0.80. I grouped errors by land cover in Houston and found the lowest flood recall in built-up areas."
+        "Trained a U-Net on 3,759 radar scenes. Water-class F1 was 0.80 on 105 hand-labeled test scenes. In Houston, flood recall was lowest in built-up areas."
       ],
       [
         "skin-lesion-uncertainty",
@@ -17,7 +21,7 @@
       ],
       [
         "sar-flood-aws",
-        "Built an asynchronous inference service with SageMaker and Lambda. I verified that the API and local model agreed on every pixel of a test crop and monitored latency and errors in CloudWatch."
+        "Built an asynchronous API with SageMaker and Lambda. Verified pixel-level agreement on a test crop and monitored latency and errors in CloudWatch."
       ]
     ],
     "experience": {
@@ -46,6 +50,10 @@
       ["pca", ""]
     ],
     "projects": [
+      [
+        "treasury-pca",
+        "Evaluated three-factor PCA on 228 daily yield changes in 2026. It explained 98.33% of curve variation but only 33.75% of variation in a five-year spread. Constraining one factor preserved the spread exactly at a cost of 1.05 percentage points in overall fit."
+      ],
       [
         "sar-flood",
         "Trained a U-Net on 3,759 Sentinel-1 radar scenes. On 105 hand-labeled test scenes, water-class F1 was 0.80. On an independent Hurricane Harvey map, flood-only F1 was 0.22 after excluding permanent water. I analyzed the errors by land cover."
