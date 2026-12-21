@@ -1,0 +1,74 @@
+.cover.art-treasury-pca {
+  background: #061a38;
+}
+.work-item.spotlight {
+  grid-column: 1 / -1;
+  padding-bottom: 15px;
+}
+.spotlight .spotlight-copy {
+  padding: 0 8px 10px;
+}
+.spotlight .spotlight-copy :is(h3, .eyebrow) {
+  margin-inline: 0;
+}
+.spotlight .spotlight-copy .eyebrow {
+  line-height: 1.6;
+  color: var(--blue);
+}
+.spotlight-copy p {
+  color: var(--ink);
+}
+.spotlight-copy .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 750;
+  color: var(--blue);
+}
+@media (min-width: 861px) {
+  .work-item.spotlight {
+    container-type: inline-size;
+  }
+  /* Center the toggle on the top corner of the 48%-wide illustration. */
+  .spotlight .cover-motion {
+    top: calc(50% - 14.88cqw + 9px);
+  }
+  .work-item.spotlight > a:first-of-type {
+    display: grid;
+    grid-template-columns: 48% 1fr;
+    gap: clamp(26px, 3.5vw, 62px);
+    align-items: center;
+  }
+  .spotlight .spotlight-copy {
+    padding: 20px clamp(14px, 2.5vw, 44px) 20px 0;
+    max-width: 600px;
+  }
+  .spotlight .spotlight-copy .eyebrow {
+    margin-block: 0 14px;
+  }
+  .spotlight h3 {
+    font-size: clamp(28px, 3vw, 48px);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  .spotlight-copy p {
+    font-size: clamp(16px, 1.21vw, 20px);
+    margin: 18px 0 23px;
+  }
+}
+@media (min-width: 641px) and (max-width: 860px) {
+  .work-item.spotlight {
+    grid-column: auto;
+  }
+}
+@media (max-width: 640px) {
+  #work .spotlight-copy {
+    text-align: center;
+  }
+  #work .spotlight-copy .eyebrow {
+    font-size: 11px;
+  }
+  #work .spotlight-copy p {
+    text-wrap: pretty;
+  }
+}

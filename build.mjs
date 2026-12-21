@@ -18,8 +18,9 @@ import {
 import { catalogActivity } from './src/catalog.mjs'
 import { journeyFallback } from './src/graphics.mjs'
 import { art } from './src/art.mjs'
+import { treasuryLab } from './src/treasury/view.mjs'
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
-const { featured, featuredResearch, pages, projectFilters, figures, researchNotes, traffic } = JSON.parse(
+const { featured, spotlight, featuredResearch, pages, projectFilters, figures, researchNotes, traffic } = JSON.parse(
   readFileSync('src/content/pages.json', 'utf8'),
 )
 const { projects, research } = data
@@ -34,12 +35,27 @@ const legacy = { 'skin-lesion-uncertainty': 'skin-lesion', 'brain-tumor-uncertai
 const item = (p) => `<article id="${p.id}" class="work-item" data-entry="${p.id}">
   ${legacy[p.id] ? anchor(legacy[p.id]) : ''}
   <a href="${url(p)}">${art(p.id)}
-  <div class="eyebrow">${e(p.category)}</div>
+  <div class="eyebrow">${p.id === spotlight ? 'Featured · ' : ''}${e(p.category)}</div>
   <h3>${e(p.title)}${icon('diagonal')}</h3></a>
   <p>${e(p.summary)}</p>
-  ${p.id === 'sar-flood' ? link('/projects/flood-demo.html', 'Explore flood maps') : p.id === 'lwr' ? link('/research/lwr/#simulation', 'Simulate traffic') : p.id.includes('uncertainty') ? link(url(p) + '#compare', 'Compare models') : p.id === 'tmc-math-hub' ? link(url(p) + '#catalog', 'Explore the catalog data') : tags(p)}
+  ${p.id === 'treasury-pca' ? link(url(p) + '#compare', 'Compare yield curves') : p.id === 'sar-flood' ? link('/projects/flood-demo.html', 'Explore flood maps') : p.id === 'lwr' ? link('/research/lwr/#simulation', 'Simulate traffic') : p.id.includes('uncertainty') ? link(url(p) + '#compare', 'Compare models') : p.id === 'tmc-math-hub' ? link(url(p) + '#catalog', 'Explore the catalog data') : tags(p)}
  </article>`
 const cards = (list) => `<div class="works">${html(list, item)}</div>`
+const spotlightCard = (p) => `<article id="${p.id}" class="work-item spotlight" data-entry="${p.id}">
+  <a href="${url(p)}">
+    ${art(p.id)}
+    <div class="spotlight-copy">
+      <div class="eyebrow">Featured project · ${e(p.category)}</div>
+      <h3>${e(p.title)}${icon('diagonal')}</h3>
+      <p>${e(p.summary)}</p>
+      <span class="text-link">Explore the project ${icon('arrow')}</span>
+    </div>
+  </a>
+</article>`
+const selected = () => `<div class="works">${html(featured, id => {
+  const project = projects.find(p=>p.id===id)
+  return id === spotlight ? spotlightCard(project) : item(project)
+})}</div>`
 
 const researchList = (list = research) =>
   `<div class="works research-list">${html(
@@ -71,7 +87,7 @@ const journey = () => `<div class="journey" role="group" aria-label="My academic
 </div>`
 const home = () =>
   hero() +
-  `<section id="work" class="wrap block">${heading('Selected work', '/projects.html', 'All projects')}${cards(featured.map((id) => entries.find((p) => p.id === id)))}</section>
+  `<section id="work" class="wrap block">${heading('Selected work', '/projects.html', 'All projects')}${selected()}</section>
  <section id="research" class="wrap block">${heading('Research', '/research.html', 'All research')}${researchList(featuredResearch.map((id) => research.find((p) => p.id === id)))}</section>
  <section id="about" class="wrap block home-about"><div class="orbit">${journey()}</div>
  <div><h2>About me</h2><p>${e(data.bio[0])}</p><div class="actions">${link('/about.html', 'Experience and education')}${link('/teaching.html', 'Teaching')}</div></div></section>`
@@ -175,14 +191,14 @@ function detail(p) {
       i ? 'text-link' : 'btn primary',
     ),
   )
-  return `<article class="wrap story">
+  return `<article class="wrap story${id === 'treasury-pca' ? ' treasury-story' : ''}">
   <header><a class="back text-link" href="/${category}.html">${icon('left')} All ${category}</a>
   <div class="eyebrow">${e(p.category)}${p.status ? ' · ' + e(p.status) : ''}</div>
   <h1>${e(p.title)}<span>.</span></h1>
   <p>${e(p.summary)}</p>
   ${links ? `<div class="actions" id="links">${id === 'lwr' ? '' : anchor('code')}${anchor('reproduce')}${links}</div>` : ''}
   </header>
-  ${metricRow(p)}
+  ${id === 'treasury-pca' ? treasuryLab() : metricRow(p)}
   ${id === 'tmc-math-hub' ? catalogActivity() : ''}
   ${demo ? `<section id="compare" class="experiment"><h2>Compare models</h2><div data-demo="${demo}"></div></section>` : ''}
   ${id === 'lwr' ? `<section id="simulation" class="experiment"><h2>Simulate a traffic wave</h2>${trafficIntro()}${simulator()}</section>` : ''}

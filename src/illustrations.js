@@ -110,7 +110,24 @@ function layers(svg) {
     })
 }
 
+function treasury(svg) {
+  const path = svg.querySelector('#tb-observed')
+  const cursor = svg.querySelector('.tb-cursor')
+  const point = svg.querySelector('.tb-focus')
+  const fits = [svg.querySelector('.fit-0'),svg.querySelector('.fit-1')]
+  const length = path.getTotalLength()
+  return time => {
+    const position = path.getPointAtLength(length * (0.5 - 0.5 * Math.cos(tau * time)))
+    transform(cursor, 'translate(' + position.x + ')')
+    transform(point, 'translate(0 ' + position.y + ')')
+    const alternate = smooth((time-.43)/.07) - smooth((time-.93)/.07)
+    attr(fits[0], 'opacity', Math.max(0, 1 - alternate * 2))
+    attr(fits[1], 'opacity', Math.max(0, alternate * 2 - 1))
+  }
+}
+
 const scenes = {
+  'treasury-pca': [9, treasury],
   aco: [9.5, drive],
   lwr: [6, traffic],
   pca: [9, project],

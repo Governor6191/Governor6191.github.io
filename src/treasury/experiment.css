@@ -1,0 +1,574 @@
+.treasury-story header {
+  padding-block: 32px 38px;
+}
+.treasury-story header .back {
+  margin-bottom: 32px;
+}
+.treasury-story h1 {
+  font-size: clamp(42px, 5vw, 72px);
+  max-width: none;
+  text-wrap: balance;
+}
+.treasury-story header p {
+  max-width: 73ch;
+  font-size: clamp(17px, 1.4vw, 22px);
+  margin-top: 18px;
+}
+.treasury-story header .actions {
+  margin-top: 22px;
+}
+.treasury-story header .actions .btn svg {
+  transform: rotate(90deg);
+}
+.yield-lab {
+  --ink: #f1f8ff;
+  --muted: #c0d5ed;
+  --blue: #83eaff;
+  --line: #8fabdb47;
+  color: var(--ink);
+  color-scheme: dark;
+  background:
+    radial-gradient(ellipse 55% 95% at 28% 30%, #0a3974, transparent),
+    linear-gradient(146deg, #061e44, #041229 78%);
+  box-shadow:
+    var(--shadow),
+    inset 0 1px 1px #95daff63;
+  border: 1px solid #afdeff52;
+  border-radius: 28px;
+  padding: clamp(22px, 2.6vw, 38px);
+  font-variant-numeric: tabular-nums;
+  scroll-margin-top: 10px;
+}
+.yield-lab :focus-visible {
+  outline: 3px solid #a7f2ff;
+  outline-offset: 3px;
+}
+.yield-top,
+.history-head,
+.date-legend,
+.date-nav,
+.return-worst,
+.yield-key,
+.yield-readout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.yield-top,
+.history-head,
+.date-legend {
+  justify-content: space-between;
+}
+.yield-top h2 {
+  font-size: clamp(24px, 2.25vw, 34px);
+  letter-spacing: -0.045em;
+}
+.date-nav time {
+  font: 500 15px var(--mono);
+  min-width: 12ch;
+  text-align: center;
+}
+.date-nav button,
+.return-worst,
+.model-options button {
+  background: #85b8ff10;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-height: 42px;
+  color: var(--ink);
+}
+.date-nav button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  border-radius: 50%;
+}
+.date-nav button:disabled {
+  opacity: 0.4;
+}
+.yield-lab button:not(:disabled):hover {
+  border-color: var(--blue);
+}
+.yield-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.52fr) minmax(322px, 1fr);
+  gap: 4%;
+  margin-block: 30px;
+  align-items: center;
+}
+.yield-figure {
+  min-width: 0;
+}
+.yield-key,
+.yield-readout,
+.history-head {
+  font-size: 14px;
+  font-weight: 600;
+}
+.yield-key {
+  gap: 20px;
+}
+.yield-key small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+.yield-key span::before {
+  display: inline-block;
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: #6bf1ff;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+.yield-key span + span::before {
+  background: #ffca79;
+  border-radius: 1px;
+}
+.yield-chart {
+  touch-action: pan-y pinch-zoom;
+  cursor: crosshair;
+  user-select: none;
+  margin: 10px 0 15px;
+  border-radius: 12px;
+}
+.yield-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.yield-readout {
+  justify-content: center;
+  gap: clamp(12px, 1.7vw, 26px);
+  color: #cfdef1;
+}
+.yield-readout b,
+.yield-readout strong {
+  font: 500 15px var(--mono);
+  color: #fff;
+}
+.yield-readout strong {
+  color: #83f3ff;
+}
+.yield-readout span:last-child strong {
+  color: #ffd085;
+}
+.yield-measures {
+  border-left: 1px solid var(--line);
+  padding-left: 8%;
+}
+.model-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.model-options button {
+  font-size: 14px;
+  font-weight: 680;
+  padding: 8px 5px;
+  min-height: 46px;
+  line-height: 1.3;
+}
+.model-options [aria-pressed='true'] {
+  background: #b0f3ff;
+  color: #051b3a;
+  border-color: white;
+}
+.yield-measures p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.yield-measures .model-note {
+  margin-top: 13px;
+  min-height: 4.5em;
+}
+.yield-measures h3 {
+  font-size: 19px;
+  letter-spacing: -0.025em;
+  margin-bottom: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.yield-measures h3 small {
+  font-size: 14px;
+  font-weight: 500;
+}
+.yield-stat {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.32fr;
+  gap: 7px;
+  margin-top: 18px;
+}
+.yield-stat > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: end;
+  gap: 5px;
+}
+.yield-stat dt {
+  font-size: 12px;
+  color: #cae1fa;
+  line-height: 1.3;
+}
+.yield-stat dd {
+  font: 500 clamp(19px, 1.65vw, 25px) var(--mono);
+  color: #83f3ff;
+}
+.yield-stat > div:nth-child(2) dd {
+  color: #ffd085;
+}
+.yield-stat > div:last-child dd {
+  color: #fff;
+}
+.yield-history {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.history-head label span {
+  color: var(--muted);
+  font-weight: 500;
+}
+.return-worst {
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 24px;
+  font-size: 13px;
+}
+.return-worst svg {
+  width: 15px;
+  height: 15px;
+}
+.date-track {
+  position: relative;
+  margin-top: 6px;
+  height: 52px;
+}
+.date-track svg {
+  position: absolute;
+  left: 10px;
+  width: calc(100% - 20px);
+  top: 4px;
+  height: 36px;
+}
+.date-track input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  margin: 0;
+  cursor: ew-resize;
+}
+.date-track input::-webkit-slider-runnable-track {
+  height: 3px;
+  background: #beddf678;
+  transform: translateY(14px);
+  border-radius: 3px;
+}
+.date-track input::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: #127de9;
+  margin-top: -8px;
+  box-shadow:
+    0 0 0 4px #51c8ff40,
+    0 2px 7px #001234;
+}
+.date-track input::-moz-range-thumb {
+  background: #127de9;
+  border-radius: 50%;
+  border: 4px solid white;
+}
+.date-track input::-moz-range-track {
+  height: 3px;
+  background: #beddf678;
+}
+.date-legend {
+  color: var(--muted);
+  font: 12px var(--mono);
+  margin-top: 4px;
+}
+.lab-tools {
+  position: relative;
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.day-table summary,
+.copy-view {
+  color: var(--blue);
+  font-weight: 650;
+  font-size: 14px;
+  min-height: 42px;
+  line-height: 42px;
+  width: fit-content;
+}
+.copy-view {
+  position: absolute;
+  top: 10px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.copy-view svg {
+  width: 16px;
+  height: 16px;
+}
+.copy-view:hover,
+.day-table summary:hover {
+  color: white;
+}
+.view-url {
+  width: 100%;
+  border-radius: 10px;
+  padding: 9px 12px;
+  color: var(--ink);
+  background: #071328;
+  border: 1px solid var(--line);
+}
+.treasury-story table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+.day-table table {
+  font-size: 14px;
+  margin: 20px auto 0;
+  max-width: 650px;
+}
+.day-table caption {
+  color: var(--muted);
+  padding-bottom: 12px;
+}
+.treasury-story :is(th, td) {
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  padding: 10px 6px;
+}
+.treasury-story th:first-child {
+  text-align: left;
+}
+.yield-caption {
+  margin: 18px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.65;
+  max-width: 94ch;
+}
+.yield-scores {
+  padding-block: clamp(46px, 5vw, 80px);
+  border-bottom: 1px solid var(--line);
+}
+.yield-scores h2 {
+  margin-top: 14px;
+  font-size: clamp(30px, 3vw, 44px);
+}
+.yield-scores p {
+  margin-top: 18px;
+  line-height: 1.65;
+  font-size: clamp(16px, 1.32vw, 20px);
+  max-width: 74ch;
+}
+.yield-scores table {
+  margin-block: 24px 18px;
+}
+.yield-scores thead th {
+  font-size: 14px;
+  color: var(--muted);
+}
+.yield-scores tbody th {
+  font-weight: 680;
+}
+.yield-scores td {
+  font-family: var(--mono);
+}
+.yield-scores td span {
+  display: block;
+  position: relative;
+  padding-block: 5px 10px;
+}
+.yield-scores td span::before {
+  content: '';
+  position: absolute;
+  height: 4px;
+  inset: auto 0 0;
+  background: linear-gradient(90deg, var(--blue) var(--score), var(--line) var(--score));
+  border-radius: 20px;
+}
+.yield-scores :is(th, td):is(:nth-child(2), :nth-child(3)) {
+  width: 22%;
+  padding-inline: 3%;
+}
+.yield-scores .score-help {
+  font-size: 15px;
+  color: var(--muted);
+}
+.yield-scores .actions {
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+@media (max-width: 930px) {
+  .yield-split {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .yield-measures {
+    padding: 0;
+    border: 0;
+  }
+  .model-options {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .yield-measures .model-note {
+    min-height: 0;
+    margin-bottom: 16px;
+  }
+  .yield-stat {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .yield-figure {
+    width: 100%;
+    max-width: 640px;
+    margin: auto;
+  }
+}
+@media (max-width: 640px) {
+  .treasury-story header {
+    padding-block: 24px 30px;
+  }
+  .treasury-story header .back {
+    margin-bottom: 24px;
+  }
+  .treasury-story header .actions {
+    gap: 16px 18px;
+  }
+  .treasury-story header .actions .btn {
+    width: 100%;
+  }
+  .treasury-story header .eyebrow {
+    line-height: 1.55;
+  }
+  .yield-lab {
+    padding: 22px 15px 18px;
+    border-radius: 20px;
+    margin-inline: -7px;
+  }
+  .yield-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+  .date-nav {
+    justify-content: space-between;
+  }
+  .yield-top h2 {
+    text-align: center;
+  }
+  .yield-split {
+    margin-block: 18px;
+    gap: 20px;
+  }
+  .yield-key,
+  .yield-readout {
+    font-size: 12px;
+    gap: 10px;
+  }
+  .yield-key small {
+    font-size: 11px;
+  }
+  .yield-key span::before {
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+  }
+  .yield-readout b,
+  .yield-readout strong {
+    font-size: 13px;
+  }
+  .model-options {
+    grid-template-columns: 1fr 1fr;
+  }
+  .model-options button {
+    font-size: 13px;
+  }
+  .yield-measures .model-note {
+    font-size: 13px;
+    min-height: 3em;
+  }
+  .yield-measures h3 {
+    font-size: 18px;
+    padding-top: 14px;
+  }
+  .yield-measures p {
+    font-size: 13px;
+  }
+  .yield-stat {
+    grid-template-columns: 1fr 1fr 1.2fr;
+    margin-top: 12px;
+  }
+  .yield-stat dd {
+    font-size: 18px;
+  }
+  .yield-stat dt {
+    font-size: 11px;
+  }
+  .history-head {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .history-head span {
+    display: block;
+    font-size: 12px;
+  }
+  .return-worst {
+    font-size: 12px;
+    white-space: nowrap;
+    padding-inline: 10px;
+  }
+  .day-table table {
+    font-size: 13px;
+  }
+  .day-table summary,
+  .copy-view {
+    font-size: 12px;
+  }
+  .date-legend {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .treasury-story header .eyebrow {
+    text-wrap: balance;
+  }
+  .yield-scores table,
+  .yield-scores thead th {
+    font-size: clamp(12px, 3.1vw, 14px);
+  }
+  .yield-scores table {
+    table-layout: fixed;
+  }
+  .yield-scores :is(th, td):is(:nth-child(2), :nth-child(3)) {
+    width: 23%;
+    padding-inline: 3px;
+  }
+  .yield-scores th:first-child {
+    width: 32%;
+    padding-left: 0;
+  }
+  .yield-scores td:last-child,
+  .yield-scores th:last-child {
+    padding-inline: 2px 0;
+  }
+  .yield-scores table small {
+    font-size: inherit;
+  }
+}

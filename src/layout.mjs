@@ -142,7 +142,7 @@ export function shell({ page, title, description, path, body, demo = false }) {
 ${path.includes('tmc-math-hub') ? '<link rel="stylesheet" href="/src/catalog.css">' : ''}
 ${demo ? '<link rel="stylesheet" href="/src/explorer/style.css">' : ''}
 <link rel="stylesheet" href="/src/studio.css">${page === 'home' || page === 'about' ? '\n<link rel="stylesheet" href="/src/globe.css">\n<script type="module" src="/src/globe.js"></script>' : ''}
-<script type="module" src="/src/site.js"></script>
+${page === 'home' || path === '/projects.html' ? '<link rel="stylesheet" href="/src/treasury/spotlight.css">\n' : ''}${path === '/projects/treasury-pca/' ? '<link rel="stylesheet" href="/src/treasury/experiment.css">\n<script type="module" src="/src/treasury/explorer.js"></script>\n' : ''}<script type="module" src="/src/site.js"></script>
 </head>
 <body data-page="${page}">
 ${navigation(page)}

@@ -1,10 +1,11 @@
 {
-  "featured": ["sar-flood", "tmc-math-hub", "brain-tumor-uncertainty"],
+  "featured": ["treasury-pca", "sar-flood", "tmc-math-hub", "brain-tumor-uncertainty"],
+  "spotlight": "treasury-pca",
   "featuredResearch": ["lwr","aco","pca"],
   "pages": {
     "projects": {
       "title": "Projects",
-      "summary": "Explore the data, code, and decisions behind my models and tools. Start with a radar scene, compare model confidence, or browse a mathematics course library."
+      "summary": "Explore the data, code and decisions behind my work. Rebuild a Treasury yield curve, compare flood maps or investigate where medical imaging models disagree."
     },
     "research": {
       "title": "Research",
@@ -28,8 +29,9 @@
     }
   },
   "projectFilters": {
-    "Machine learning": ["sar-flood", "brain-tumor-uncertainty", "skin-lesion-uncertainty"],
-    "Data analysis": ["sar-flood", "tmc-math-hub", "skin-lesion-uncertainty"],
+    "Quantitative modeling": ["treasury-pca"],
+    "Machine learning": ["treasury-pca", "sar-flood", "brain-tumor-uncertainty", "skin-lesion-uncertainty"],
+    "Data analysis": ["treasury-pca", "sar-flood", "tmc-math-hub", "skin-lesion-uncertainty"],
     "Cloud engineering": ["sar-flood-aws"],
     "Education": ["tmc-math-hub"]
   },

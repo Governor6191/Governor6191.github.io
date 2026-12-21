@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What PCA misses in Treasury yields · Sylvester Arhin Mensah</title>
+<meta name="description" content="I compressed eight daily yield changes into three numbers. Ordinary PCA captured 98.33% of the overall variation but just 33.75% for a five‑year spread.">
+<meta name="author" content="Sylvester Arhin Mensah">
+<link rel="canonical" href="https://governor6191.github.io/projects/treasury-pca/">
+<meta property="og:title" content="What PCA misses in Treasury yields · Sylvester Arhin Mensah">
+<meta property="og:description" content="I compressed eight daily yield changes into three numbers. Ordinary PCA captured 98.33% of the overall variation but just 33.75% for a five‑year spread.">
+<meta property="og:type" content="website">
+<meta property="og:image:alt" content="Sylvester Arhin Mensah, data science, machine learning and applied mathematics">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://governor6191.github.io/projects/treasury-pca/">
+<meta property="og:image" content="https://governor6191.github.io/og/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What PCA misses in Treasury yields · Sylvester Arhin Mensah">
+<meta name="twitter:description" content="I compressed eight daily yield changes into three numbers. Ordinary PCA captured 98.33% of the overall variation but just 33.75% for a five‑year spread.">
+<meta name="twitter:image" content="https://governor6191.github.io/og/og-image.png">
+<meta name="theme-color" content="#060e20">
+<script src="/src/color.js"></script>
+<link rel="icon" href="/src/identity/mark.svg">
+<link rel="preload" as="font" href="/src/identity/manrope.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/design.css">
+<link rel="stylesheet" href="/src/pages.css">
+<link rel="stylesheet" href="/src/site.css">
+
+
+<link rel="stylesheet" href="/src/studio.css">
+<link rel="stylesheet" href="/src/treasury/experiment.css">
+<script type="module" src="/src/treasury/explorer.js"></script>
+<script type="module" src="/src/site.js"></script>
+</head>
+<body data-page="projects">
+<a class="skip-nav" href="#main">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap masthead-row" aria-label="Main">
+      <a class="masthead-brand" href="/" aria-label="Sylvester Arhin Mensah, home">
+        <img src="/src/identity/mark.svg" width="44" height="44" alt="">
+        <span>Sylvester A. Mensah</span>
+      </a>
+
+      <details class="palette">
+       <summary aria-label="Color theme" title="Color theme"><i></i><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+       <div class="palette-list">
+        <strong>Color theme</strong>
+        <button type="button" data-mode="auto"><i></i>Auto</button>
+        <button type="button" data-mode="blue"><i></i>Deep blue</button>
+        <button type="button" data-mode="pearl"><i></i>Pearl white</button>
+        <small>Auto follows local time. The page brightens until noon, then fades to deep blue by evening.</small>
+       </div>
+      </details>
+      <a class="masthead-toggle" href="#primary-links" aria-label="Show navigation">
+        <span></span><span></span>
+      </a>
+      <button class="masthead-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-links">
+        <span></span><span></span>
+      </button>
+      <div id="primary-links">
+        <div class="masthead-links">
+          <a href="/"><span>Home</span></a>
+          <a href="/projects.html" aria-current="page"><span>Projects</span></a>
+          <a href="/research.html"><span>Research</span></a>
+          <a href="/teaching.html"><span>Teaching</span></a>
+          <a href="/about.html"><span>About</span></a>
+        </div>
+        <a class="masthead-contact btn" href="/contact.html">
+          <span>Get in touch</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+<main id="main"><article class="wrap story treasury-story">
+  <header><a class="back text-link" href="/projects.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg> All projects</a>
+  <div class="eyebrow">Quantitative modeling · Jan–Nov 2026</div>
+  <h1>What PCA misses in Treasury yields<span>.</span></h1>
+  <p>I compressed eight daily yield changes into three numbers. Ordinary PCA captured 98.33% of the overall variation but just 33.75% for a five‑year spread.</p>
+  <div class="actions" id="links"><span id="code" class="anchor"></span><span id="reproduce" class="anchor"></span><a class="btn primary" href="#compare">Explore 228 days<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="text-link" href="https://github.com/Governor6191/treasury-pca">Source code<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Governor6191/treasury-pca/blob/main/Treasury-PCA.ipynb">Study notebook<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </header>
+  <section id="compare" class="yield-lab" aria-labelledby="yield-title">
+    <div class="yield-top"><h2 id="yield-title">Daily yield changes</h2>
+    <div class="date-nav">
+     <button type="button" data-step="-1" aria-label="Previous observation" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+     <time datetime="2026-11-23">Nov 23, 2026</time>
+     <button type="button" data-step="1" aria-label="Next observation" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+    </div></div>
+    <div class="yield-split">
+      <div class="yield-figure">
+        <div class="yield-key"><span>Observed</span><span>Rebuilt</span><small>Basis points</small></div>
+        <div class="yield-chart"><svg viewBox="0 0 620 270" role="img" aria-label="Observed and reconstructed yield changes in basis points on Nov 23, 2026. Values follow in the data table." stroke-linejoin="round">
+    <defs><linearGradient id="yield-fill" x2="0" y2="1">
+      <stop stop-color="#32dfff" stop-opacity=".26"/><stop offset="1" stop-color="#0880ef" stop-opacity="0"/>
+    </linearGradient></defs>
+    <g fill="#bfd6f2" font-size="14" font-family="IBM Plex Mono,monospace">
+    <path d="M36 234H600" stroke="#b9ddff29"/>
+    <text x="26" y="238" text-anchor="end">-4</text><path d="M36 191.2H600" stroke="#b9ddff29"/>
+    <text x="26" y="195.2" text-anchor="end">-2</text><path d="M36 148.4H600" stroke="#afdaf599"/>
+    <text x="26" y="152.4" text-anchor="end">0</text><path d="M36 105.6H600" stroke="#b9ddff29"/>
+    <text x="26" y="109.6" text-anchor="end">2</text><path d="M36 62.8H600" stroke="#b9ddff29"/>
+    <text x="26" y="66.8" text-anchor="end">4</text><path d="M36 20H600" stroke="#b9ddff29"/>
+    <text x="26" y="24" text-anchor="end">6</text>
+    <path d="M36 20V234" stroke="#a9dcff32" stroke-dasharray="4 4"/>
+      <text text-anchor="middle" x="36" y="260">1Y</text><path d="M116.57142857142857 20V234" stroke="#a9dcff32" stroke-dasharray="4 4"/>
+      <text text-anchor="middle" x="116.57142857142857" y="260">2Y</text><path d="M197.14285714285714 20V234" stroke="#a9dcff32" stroke-dasharray="4 4"/>
+      <text text-anchor="middle" x="197.14285714285714" y="260">3Y</text><path d="M277.7142857142857 20V234" stroke="#a9dcff32" stroke-dasharray="4 4"/>
+      <text text-anchor="middle" x="277.7142857142857" y="260">5Y</text><path d="M358.2857142857143 20V234" stroke="#a9dcff32" stroke-dasharray="4 4"/>
+      <text text-anchor="middle" x="358.2857142857143" y="260">7Y</text><path d="M438.85714285714283 20V234" stroke="#a9dcff32" stroke-dasharray="4 4"/>
+      <text text-anchor="middle" x="438.85714285714283" y="260">10Y</text><path d="M519.4285714285714 20V234" stroke="#a9dcff32" stroke-dasharray="4 4"/>
+      <text text-anchor="middle" x="519.4285714285714" y="260">20Y</text><path d="M600 20V234" stroke="#a9dcff32" stroke-dasharray="4 4"/>
+      <text text-anchor="middle" x="600" y="260">30Y</text>
+    </g>
+    <rect class="inspect-band" x="263.7142857142857" y="5" width="28" height="240" rx="8" fill="#78eaff" fill-opacity=".12"/>
+    <polygon points="36,20 116.57,148.4 197.14,62.8 277.71,84.2 358.29,127 438.86,148.4 519.43,169.8 600,191.2 600,234 36,234" fill="url(#yield-fill)"/>
+    <polyline points="36,20 116.57,148.4 197.14,62.8 277.71,84.2 358.29,127 438.86,148.4 519.43,169.8 600,191.2" stroke="#69edff" stroke-width="3" fill="none"/>
+    <polyline points="36,61.08 116.57,66.85 197.14,90.03 277.71,113.59 358.29,130.49 438.86,149.22 519.43,171.77 600,176.45" stroke="#ffca79" stroke-width="2.8" stroke-dasharray="7 4" fill="none"/>
+    <circle class="measured" cx="36" cy="20" r="5.5" fill="#6bf1ff" stroke="#063352" stroke-width="1.6"/>
+    <rect x="32.3" y="57.38028529999999" width="7.4" height="7.4" rx=".75" fill="#ffca79" stroke="#542d07" stroke-width="1.2"/><circle class="measured" cx="116.57142857142857" cy="148.4" r="5.5" fill="#6bf1ff" stroke="#063352" stroke-width="1.6"/>
+    <rect x="112.87142857142857" y="63.145289722" width="7.4" height="7.4" rx=".75" fill="#ffca79" stroke="#542d07" stroke-width="1.2"/><circle class="measured" cx="197.14285714285714" cy="62.8" r="5.5" fill="#6bf1ff" stroke="#063352" stroke-width="1.6"/>
+    <rect x="193.44285714285715" y="86.334531738" width="7.4" height="7.4" rx=".75" fill="#ffca79" stroke="#542d07" stroke-width="1.2"/><circle class="measured" cx="277.7142857142857" cy="84.2" r="5.5" fill="#6bf1ff" stroke="#063352" stroke-width="1.6"/>
+    <rect x="274.01428571428573" y="109.89288780199999" width="7.4" height="7.4" rx=".75" fill="#ffca79" stroke="#542d07" stroke-width="1.2"/><circle class="measured" cx="358.2857142857143" cy="127" r="5.5" fill="#6bf1ff" stroke="#063352" stroke-width="1.6"/>
+    <rect x="354.5857142857143" y="126.793591516" width="7.4" height="7.4" rx=".75" fill="#ffca79" stroke="#542d07" stroke-width="1.2"/><circle class="measured" cx="438.85714285714283" cy="148.4" r="5.5" fill="#6bf1ff" stroke="#063352" stroke-width="1.6"/>
+    <rect x="435.15714285714284" y="145.51592507600003" width="7.4" height="7.4" rx=".75" fill="#ffca79" stroke="#542d07" stroke-width="1.2"/><circle class="measured" cx="519.4285714285714" cy="169.8" r="5.5" fill="#6bf1ff" stroke="#063352" stroke-width="1.6"/>
+    <rect x="515.7285714285714" y="168.073835634" width="7.4" height="7.4" rx=".75" fill="#ffca79" stroke="#542d07" stroke-width="1.2"/><circle class="measured" cx="600" cy="191.2" r="5.5" fill="#6bf1ff" stroke="#063352" stroke-width="1.6"/>
+    <rect x="596.3" y="172.75080627600002" width="7.4" height="7.4" rx=".75" fill="#ffca79" stroke="#542d07" stroke-width="1.2"/>
+    </svg></div>
+        <div class="yield-readout"><b>5Y</b> <span>Observed <strong>+3.00</strong></span>
+    <span>Rebuilt <strong>+1.63</strong></span></div>
+      </div>
+      <div class="yield-measures">
+        <div class="model-options" role="group" aria-label="Reconstruction method" hidden><button type="button" data-model="pca3" aria-pressed="true">Ordinary PCA</button><button type="button" data-model="protected3" aria-pressed="false">Constrained PCA</button><button type="button" data-model="pca4" aria-pressed="false">Four-factor PCA</button><button type="button" data-model="anchors3" aria-pressed="false">Direct storage</button></div>
+        <noscript>Ordinary PCA · Three factors</noscript>
+        <p class="model-note">Three factors follow the main patterns across all eight maturities.</p>
+        <h3>Five-year spread change <small>(bp)</small></h3>
+        <p>5Y change − ½ × (2Y change + 10Y change)</p>
+        <dl class="yield-stat"><div><dt>Observed</dt><dd>+3.00</dd></div>
+  <div><dt>Rebuilt</dt><dd>−0.26</dd></div>
+  <div><dt>Absolute error</dt><dd>3.26</dd></div></dl>
+      </div>
+    </div>
+    <div class="yield-history" hidden>
+      <div class="history-head">
+        <label for="yield-day">Absolute spread error <span>· Ordinary PCA (bp)</span></label>
+        <button type="button" class="return-worst" title="Show the largest ordinary PCA spread error"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 1.6 7"/></svg> Largest miss</button>
+      </div>
+      <div class="date-track">
+        <svg preserveAspectRatio="none" viewBox="-.5 0 228 38" aria-hidden="true"><path d="M0 38v-3.9M1 38v-9.8M2 38v-1.4M3 38v-4.5M4 38v-2.5M5 38v-9.0M6 38v-17.6M7 38v-10.6M8 38v-5.5M9 38v-11.3M10 38v-13.2M11 38v-4.3M12 38v-5.9M13 38v-8.2M14 38v-9.6M15 38v-11.2M16 38v-7.1M17 38v-4.2M18 38v-1.3M19 38v-15.7M20 38v-8.3M21 38v-7.9M22 38v-6.4M23 38v-11.5M24 38v-3.7M25 38v-3.4M26 38v-2.2M27 38v-13.3M28 38v-1.0M29 38v-10.1M30 38v-6.5M31 38v-17.8M32 38v-2.8M33 38v-1.4M34 38v-4.1M35 38v-15.9M36 38v-18.5M37 38v-5.7M38 38v-9.0M39 38v-15.9M40 38v-17.6M41 38v-6.9M42 38v-7.2M43 38v-14.6M44 38v-9.5M45 38v-2.0M46 38v-6.5M47 38v-14.7M48 38v-5.0M49 38v-12.2M50 38v-7.8M51 38v-1.6M52 38v-3.7M53 38v-7.2M54 38v-8.8M55 38v-13.3M56 38v-7.0M57 38v-3.3M58 38v-10.8M59 38v-8.6M60 38v-6.7M61 38v-18.4M62 38v-6.5M63 38v-1.7M64 38v-6.5M65 38v-6.5M66 38v-14.4M67 38v-5.2M68 38v-3.4M69 38v-5.2M70 38v-10.0M71 38v-7.6M72 38v-20.3M73 38v-2.0M74 38v-16.7M75 38v-9.3M76 38v-7.5M77 38v-4.4M78 38v-4.9M79 38v-2.7M80 38v-10.1M81 38v-1.2M82 38v-3.9M83 38v-8.4M84 38v-10.1M85 38v-18.5M86 38v-14.4M87 38v-7.1M88 38v-9.6M89 38v-4.9M90 38v-3.9M91 38v-12.1M92 38v-16.1M93 38v-6.7M94 38v-9.0M95 38v-22.7M96 38v-11.5M97 38v-13.5M98 38v-5.3M99 38v-25.1M100 38v-8.9M101 38v-5.7M102 38v-13.9M103 38v-3.1M104 38v-9.1M105 38v-5.8M106 38v-3.2M107 38v-6.8M108 38v-1.7M109 38v-18.1M110 38v-2.4M111 38v-9.6M112 38v-11.9M113 38v-15.2M114 38v-16.1M115 38v-2.3M116 38v-9.9M117 38v-8.8M118 38v-27.0M119 38v-18.4M120 38v-7.2M121 38v-4.6M122 38v-8.7M123 38v-10.2M124 38v-13.1M125 38v-4.8M126 38v-6.7M127 38v-10.5M128 38v-19.6M129 38v-6.4M130 38v-5.5M131 38v-12.0M132 38v-8.0M133 38v-8.3M134 38v-6.9M135 38v-3.1M136 38v-6.8M137 38v-3.2M138 38v-8.2M139 38v-6.6M140 38v-8.4M141 38v-5.0M142 38v-6.9M143 38v-7.6M144 38v-3.2M145 38v-8.4M146 38v-5.8M147 38v-1.2M148 38v-10.1M149 38v-5.8M150 38v-3.2M151 38v-14.5M152 38v-12.7M153 38v-10.4M154 38v-4.9M155 38v-2.1M156 38v-7.5M157 38v-11.0M158 38v-12.4M159 38v-14.0M160 38v-12.3M161 38v-3.9M162 38v-14.0M163 38v-7.7M164 38v-3.7M165 38v-2.4M166 38v-4.2M167 38v-6.7M168 38v-14.5M169 38v-12.9M170 38v-6.0M171 38v-13.0M172 38v-1.3M173 38v-8.9M174 38v-10.8M175 38v-1.8M176 38v-3.8M177 38v-12.3M178 38v-5.8M179 38v-11.2M180 38v-1.4M181 38v-24.6M182 38v-11.6M183 38v-5.6M184 38v-2.5M185 38v-7.6M186 38v-10.6M187 38v-9.0M188 38v-8.7M189 38v-4.9M190 38v-20.5M191 38v-32.6M192 38v-1.2M193 38v-9.4M194 38v-9.1M195 38v-1.3M196 38v-3.3M197 38v-15.0M198 38v-1.1M199 38v-6.9M200 38v-3.1M201 38v-10.1M202 38v-10.8M203 38v-2.2M204 38v-24.0M205 38v-20.7M206 38v-9.6M207 38v-1.8M208 38v-19.3M209 38v-7.0M210 38v-9.2M211 38v-2.4M212 38v-11.2M213 38v-14.8M214 38v-5.0M215 38v-15.1M216 38v-2.7M217 38v-11.5M218 38v-4.3M219 38v-2.4M220 38v-9.3M221 38v-15.1M222 38v-14.1M223 38v-37.0M224 38v-34.8M225 38v-1.0M226 38v-2.1M227 38v-1.6" stroke="#69c9ff" stroke-width=".65"/></svg>
+        <input id="yield-day" type="range" min="0" max="227" value="223" aria-label="Observation date" aria-valuetext="Nov 23, 2026">
+      </div>
+      <div class="date-legend"><span>Jan 2026</span><span class="date-count"></span><span>Nov 2026</span></div>
+    </div>
+    <div class="visually-hidden" role="status"></div>
+    <div class="lab-tools">
+    <button type="button" class="copy-view" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg> <span>Copy view link</span></button>
+    <details class="day-table"><summary>All eight maturities</summary>
+      <table><caption>Daily changes in basis points</caption><thead><tr><th>Maturity</th><th>Observed</th><th>Rebuilt</th></tr></thead>
+      <tbody><tr><th scope="row">1 year</th><td>+6.00</td><td>+4.08</td></tr><tr><th scope="row">2 years</th><td>0.00</td><td>+3.81</td></tr><tr><th scope="row">3 years</th><td>+4.00</td><td>+2.73</td></tr><tr><th scope="row">5 years</th><td>+3.00</td><td>+1.63</td></tr><tr><th scope="row">7 years</th><td>+1.00</td><td>+0.84</td></tr><tr><th scope="row">10 years</th><td>0.00</td><td>−0.04</td></tr><tr><th scope="row">20 years</th><td>−1.00</td><td>−1.09</td></tr><tr><th scope="row">30 years</th><td>−2.00</td><td>−1.31</td></tr></tbody></table>
+    </details>
+    </div>
+    <input class="view-url" aria-label="Link to this view" type="text" readonly hidden>
+  </section>
+  <p class="yield-caption">November 23 was ordinary three-factor PCA’s largest spread miss. The observed spread rose 3 basis points, but the model showed a fall of 0.26. Try constrained PCA on that date. One basis point (bp) is 0.01 percentage point of yield.</p>
+  <section class="yield-scores" aria-labelledby="score-title">
+    <div class="eyebrow">January–November 2026 · 228 days</div>
+    <h2 id="score-title">What did exact recovery cost?</h2>
+    <p>Keeping one factor for the spread reduced overall fit from 98.33% to 97.28%. Storing the two-, five- and ten-year changes directly also recovered the spread exactly, but retained less of the whole curve.</p>
+    <table>
+      <caption class="visually-hidden">Reconstruction scores over all evaluation dates</caption>
+      <thead><tr><th scope="col">Method</th><th scope="col">Curve R²</th><th scope="col">Spread R²</th><th scope="col">Spread RMSE <small>(bp)</small></th></tr></thead>
+      <tbody><tr data-method="pca3"><th scope="row">Ordinary PCA</th><td><span style="--score:98.33183387664194%">98.33%</span></td><td><span style="--score:33.749214142315864%">33.75%</span></td><td>0.903</td></tr><tr data-method="protected3"><th scope="row">Constrained PCA</th><td><span style="--score:97.27701721519001%">97.28%</span></td><td><span style="--score:100%">100%</span></td><td>0.000</td></tr><tr data-method="pca4"><th scope="row">Four-factor PCA</th><td><span style="--score:99.03737867532719%">99.04%</span></td><td><span style="--score:65.44532230556807%">65.45%</span></td><td>0.652</td></tr><tr data-method="anchors3"><th scope="row">Direct storage</th><td><span style="--score:92.87739130443758%">92.88%</span></td><td><span style="--score:100%">100%</span></td><td>0.000</td></tr></tbody>
+    </table>
+    <p class="score-help">R² measures the share of variation recovered. Higher is better. Root mean squared error (RMSE) measures the size of spread errors in basis points. Lower is better.</p>
+    <div class="actions"><a class="text-link" href="https://github.com/Governor6191/treasury-pca/blob/01066144e502cf566c567141fd39eb638f5ff4f4/results/daily.csv">Daily results<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Governor6191/treasury-pca/blob/01066144e502cf566c567141fd39eb638f5ff4f4/PROTOCOL.md">Evaluation design<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Governor6191/treasury-pca/blob/01066144e502cf566c567141fd39eb638f5ff4f4/results/summary.json">Full estimates<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </section>
+
+
+
+  <div class="study-body"><div class="story-tools"><div class="tags"><span>Python</span><span>NumPy</span><span>Linear algebra</span><span>Time series</span></div></div>
+  <div><section><h2>Why three numbers?</h2><p>Principal component analysis (PCA) finds directions that capture as much variation as possible. I fitted those directions to the previous 504 daily changes in U.S. Treasury par yields. Each day I used three scores to reconstruct that day’s observations at eight maturities, from one to 30 years. This tests compression. It says nothing about tomorrow’s yields.</p></section><section><h2>One factor for the spread</h2><p>I reserved one direction for the five-year change minus the average of the two- and ten-year changes. I then fitted two principal components perpendicular to that direction. Errors at individual maturities can still be large, but they cancel in this spread by construction.</p></section><section><h2>Where the cost fell</h2><p>Preserving the spread cost 1.05 percentage points of overall fit. The one-year yield accounted for 84% of that net cost. Its root mean squared error rose from 0.47 to 1.35 basis points. Preserving one spread also gave no guarantee of improving other spreads.</p></section><section><h2>How stable was the estimate?</h2><p>I resampled paired errors in blocks of ten consecutive observations to keep nearby days together. Across 2,000 bootstrap samples, the 95% interval for the loss in overall fit was 0.71 to 1.46 percentage points. That interval describes the fitted models and the period I tested.</p></section>
+
+  </div></div>
+
+  <a class="next-story" href="/projects/sar-flood/"><span class="meta">Next project</span><strong>Mapping floods from radar <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></strong></a>
+ </article></main>
+<footer class="wrap end">
+<div class="reach"><div><span class="status"><i></i>Open to Summer 2027 roles</span><h2>Get in touch</h2><div class="email-row"><a href="mailto:mensahsylvesterarhin@gmail.com">mensahsylvesterarhin@gmail.com</a><button type="button" data-copy="mensahsylvesterarhin@gmail.com" aria-label="Copy email address"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg></button><span role="status"></span></div></div><div class="footer-links"><a class="social-icon" title="GitHub" aria-label="GitHub" href="https://github.com/Governor6191"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16">
+  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+</svg></a><a class="social-icon" title="LinkedIn" aria-label="LinkedIn" href="https://www.linkedin.com/in/mensah-sylvester-arhin-62a2b6242/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-linkedin" viewBox="0 0 16 16">
+  <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
+</svg></a><a class="text-link" href="/contact.html">Contact<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></div>
+<div class="copyright"><span>© 2026 Sylvester Arhin Mensah</span><a href="#">Back to top ↑</a></div>
+</footer>
+</body>
+</html>

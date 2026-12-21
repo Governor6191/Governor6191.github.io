@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import { data } from './src/layout.mjs'
 import { scenes } from './src/explorer/scenes.js'
 import { brats, isic } from './src/explorer/results.js'
+import { evaluate, models, spread, worst } from './src/treasury/model.js'
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const root = 'https://governor6191.github.io'
 const read = (f) => readFileSync(f, 'utf8')
@@ -133,6 +134,28 @@ for (const dataset of [isic, brats])
     }
 linked('/projects/sample/harvey_houston_crop.tif')
 linked('/research/lwr/lwr-ma8213-report.pdf')
+const { days } = JSON.parse(read('src/content/treasury.json'))
+assert.equal(days.length, 228)
+for (const [i, day] of days.entries()) {
+  assert(day.date >= '2026-01-02' && day.date <= '2026-11-30')
+  assert(!i || day.date > days[i-1].date)
+  for (const key of ['observed', ...Object.keys(models)]) {
+    assert(day[key].length === 8 && day[key].every(Number.isFinite))
+  }
+  for (const key of ['protected3', 'anchors3']) {
+    assert(Math.abs(spread(day.observed) - spread(day[key])) < 1e-7)
+  }
+}
+const scores = evaluate(days)
+assert.equal(days[worst(days, 'pca3')].date, '2026-11-23')
+assert.equal(scores.pca3.curve_r2_pct.toFixed(2), '98.33')
+assert.equal(scores.pca3.target_r2_pct.toFixed(2), '33.75')
+assert.equal(scores.protected3.curve_r2_pct.toFixed(2), '97.28')
+assert.equal((scores.pca3.curve_r2_pct - scores.protected3.curve_r2_pct).toFixed(2), '1.05')
+linked('/projects/treasury-pca/#compare')
+for (const page of ['index.html', 'projects.html']) {
+  assert(read(page).includes('href="/projects/treasury-pca/"'))
+}
 assert(
   readFileSync('assets/cv/professional.pdf').equals(readFileSync('cv/sylvester-arhin-mensah-cv.pdf')),
   'CV mismatch. Run npm run build.',

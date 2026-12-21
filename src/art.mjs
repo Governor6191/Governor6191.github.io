@@ -1,8 +1,12 @@
 import { researchArt } from './graphics.mjs'
+import { treasuryCover } from './treasury/cover.mjs'
+import { example } from './treasury/view.mjs'
 // Decorative project covers. Scientific plots on the detail pages retain their original colors and axes.
 export function art(id) {
   let content = ''
-  if (id === 'sar-flood') {
+  if (id === 'treasury-pca') {
+    content = treasuryCover(example)
+  } else if (id === 'sar-flood') {
     const map =
       '<image href="/assets/images/flood-cover.jpg" width="500" height="310" preserveAspectRatio="xMidYMid slice"/>'
     content = `<svg viewBox="0 0 500 310" preserveAspectRatio="xMidYMid slice">

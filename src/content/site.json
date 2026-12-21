@@ -105,6 +105,38 @@
   ],
   "projects": [
     {
+      "id": "treasury-pca",
+      "title": "What PCA misses in Treasury yields",
+      "category": "Quantitative modeling",
+      "status": "Jan–Nov 2026",
+      "summary": "I compressed eight daily yield changes into three numbers. Ordinary PCA captured 98.33% of the overall variation but just 33.75% for a five‑year spread.",
+      "tags": ["Python", "NumPy", "Linear algebra", "Time series"],
+      "sections": [
+        {
+          "title": "Why three numbers?",
+          "text": "Principal component analysis (PCA) finds directions that capture as much variation as possible. I fitted those directions to the previous 504 daily changes in U.S. Treasury par yields. Each day I used three scores to reconstruct that day’s observations at eight maturities, from one to 30 years. This tests compression. It says nothing about tomorrow’s yields."
+        },
+        {
+          "title": "One factor for the spread",
+          "text": "I reserved one direction for the five-year change minus the average of the two- and ten-year changes. I then fitted two principal components perpendicular to that direction. Errors at individual maturities can still be large, but they cancel in this spread by construction."
+        },
+        {
+          "title": "Where the cost fell",
+          "text": "Preserving the spread cost 1.05 percentage points of overall fit. The one-year yield accounted for 84% of that net cost. Its root mean squared error rose from 0.47 to 1.35 basis points. Preserving one spread also gave no guarantee of improving other spreads."
+        },
+        {
+          "title": "How stable was the estimate?",
+          "text": "I resampled paired errors in blocks of ten consecutive observations to keep nearby days together. Across 2,000 bootstrap samples, the 95% interval for the loss in overall fit was 0.71 to 1.46 percentage points. That interval describes the fitted models and the period I tested."
+        }
+      ],
+      "metrics": [],
+      "links": [
+        { "label": "Explore 228 days", "href": "#compare" },
+        { "label": "Source code", "href": "https://github.com/Governor6191/treasury-pca" },
+        { "label": "Study notebook", "href": "https://github.com/Governor6191/treasury-pca/blob/main/Treasury-PCA.ipynb" }
+      ]
+    },
+    {
       "id": "sar-flood",
       "title": "Mapping floods from radar",
       "category": "Geospatial analysis",
